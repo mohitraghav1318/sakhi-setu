@@ -111,3 +111,107 @@ export const validateResetPasswordInput = ({ token, newPassword }) => {
 
   return errors;
 };
+
+// ---------- Marketplace (seller profile + products) ----------
+// `partial: true` (PATCH) checks only the fields that are present.
+
+export const PRODUCT_UNITS = ["PIECE", "KG", "GRAM", "LITRE", "DOZEN", "PACKET", "METER"];
+export const SELLER_PRODUCT_STATUSES = ["ACTIVE", "HIDDEN"]; // REMOVED only via DELETE
+
+const WHATSAPP_REGEX = /^[6-9]\d{9}$/;
+
+// "+91 98765 43210" / "919876543210" / "09876543210" -> "9876543210".
+export function normalizeWhatsappNumber(raw) {
+  if (typeof raw !== "string" && typeof raw !== "number") return "";
+  let digits = String(raw).replace(/[\s-]/g, "");
+  if (digits.startsWith("+91")) digits = digits.slice(3);
+  else if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+  else if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
+  return digits;
+}
+
+const isPresent = (value) => value !== undefined;
+
+function checkText(errors, value, { label, min = 0, max, required }) {
+  if (!isPresent(value) || value === null || (typeof value === "string" && value.trim() === "")) {
+    if (required) errors.push(`${label} is required.`);
+    return;
+  }
+  if (typeof value !== "string") {
+    errors.push(`${label} must be text.`);
+    return;
+  }
+  const length = value.trim().length;
+  if (length < min || length > max) {
+    errors.push(`${label} must be between ${min} and ${max} characters.`);
+  }
+}
+
+function checkInteger(errors, value, { label, min, max, required }) {
+  if (!isPresent(value)) {
+    if (required) errors.push(`${label} is required.`);
+    return;
+  }
+  if (!Number.isInteger(value) || value < min || (max !== undefined && value > max)) {
+    errors.push(
+      max !== undefined
+        ? `${label} must be a whole number between ${min} and ${max}.`
+        : `${label} must be a whole number of at least ${min}.`
+    );
+  }
+}
+
+function checkBoolean(errors, value, label) {
+  if (isPresent(value) && typeof value !== "boolean") {
+    errors.push(`${label} must be true or false.`);
+  }
+}
+
+export function validateSellerProfileInput(body = {}, { partial = false } = {}) {
+  const { shopName, bio, whatsappNumber, showPhone, district, state } = body;
+  const errors = [];
+
+  checkText(errors, shopName, { label: "Shop name", min: 2, max: 60, required: !partial || isPresent(shopName) });
+  if (isPresent(bio) && bio !== null) {
+    if (typeof bio !== "string") errors.push("Bio must be text.");
+    else if (bio.trim().length > 300) errors.push("Bio must be at most 300 characters.");
+  }
+  if (!partial || isPresent(whatsappNumber)) {
+    if (!WHATSAPP_REGEX.test(normalizeWhatsappNumber(whatsappNumber))) {
+      errors.push("Enter a valid 10-digit Indian mobile number for WhatsApp.");
+    }
+  }
+  checkBoolean(errors, showPhone, "Show phone");
+  // On create, district/state may be omitted (they default to the user's own).
+  if (isPresent(district)) checkText(errors, district, { label: "District", min: 1, max: 100, required: true });
+  if (isPresent(state)) checkText(errors, state, { label: "State", min: 1, max: 100, required: true });
+
+  return errors;
+}
+
+export function validateProductInput(body = {}, { partial = false } = {}) {
+  const { title, description, category, price, unit, minOrderQty, isAvailable, status } = body;
+  const errors = [];
+  const required = (value) => !partial || isPresent(value);
+
+  checkText(errors, title, { label: "Title", min: 3, max: 100, required: required(title) });
+  checkText(errors, description, { label: "Description", min: 10, max: 2000, required: required(description) });
+  if (required(category) && !VALID_OCCUPATIONS.includes(category)) {
+    errors.push("A valid category must be selected.");
+  }
+  checkInteger(errors, price, { label: "Price", min: 1, max: 1000000, required: !partial });
+  if (required(unit) && !PRODUCT_UNITS.includes(unit)) {
+    errors.push("A valid unit must be selected.");
+  }
+  checkInteger(errors, minOrderQty, { label: "Minimum order quantity", min: 1 });
+  checkBoolean(errors, isAvailable, "Available");
+  if (isPresent(status) && !SELLER_PRODUCT_STATUSES.includes(status)) {
+    errors.push(
+      status === "REMOVED"
+        ? "To remove a product, delete it instead."
+        : "Status must be ACTIVE or HIDDEN."
+    );
+  }
+
+  return errors;
+}

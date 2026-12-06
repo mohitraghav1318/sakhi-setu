@@ -7,6 +7,7 @@ import errorHandler from "./middleware/errorHandler.js";
 import courseRoutes from "./routes/course.routes.js";
 import communityRoutes from "./routes/community.routes.js";
 import aiRoutes from "./routes/ai.routes.js";
+import sellerRoutes from "./routes/seller.routes.js";
 
 const app = express();
 app.set("trust proxy", 1);
@@ -26,6 +27,7 @@ app.use("/api/users", userRoutes);
 app.use("/api/courses", courseRoutes);
 app.use("/api", communityRoutes);
 app.use("/api/admin/ai", aiRoutes);
+app.use("/api/seller", sellerRoutes);
 
 app.get("/", (req, res) => {
   res.send("Rural Women Helper API is running.");

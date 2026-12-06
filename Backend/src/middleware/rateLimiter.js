@@ -42,3 +42,9 @@ export const notesLimiter = buildLimiter({
   max: 20,
   message: "Too many upload requests. Please try again later.",
 });
+
+export const imageUploadLimiter = buildLimiter({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 30,
+  message: "Too many image uploads. Please try again in 15 minutes.",
+});
