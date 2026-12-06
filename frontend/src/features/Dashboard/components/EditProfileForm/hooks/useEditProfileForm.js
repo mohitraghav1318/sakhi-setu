@@ -23,7 +23,12 @@ export function useEditProfileForm(user, onSuccess) {
     setError(null);
 
     try {
-      const response = await updateProfile(formValues);
+      // shgName/occupation are optional on the User model (BUYER accounts have
+      // none); don't send empty strings, which the API rejects as invalid.
+      const payload = { ...formValues };
+      if (!payload.shgName) delete payload.shgName;
+      if (!payload.occupation) delete payload.occupation;
+      const response = await updateProfile(payload);
       onSuccess(response.data);
     } catch (err) {
       setError(err.message || "Could not save changes. Please try again.");

@@ -22,7 +22,7 @@ export const registerUser = asyncHandler(async (req, res) => {
     name: name.trim(),
     email: normalizedEmail,
     password,
-    shgName: shgName.trim(),
+    shgName: shgName?.trim(),
     district: district.trim(),
     state: state.trim(),
     occupation,

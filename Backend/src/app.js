@@ -3,7 +3,6 @@ import cookieParser from "cookie-parser";
 import cors from "cors";
 import authRoutes from "./routes/auth.routes.js";
 import userRoutes from "./routes/user.routes.js";
-import interestRoutes from "./routes/interest.routes.js";
 import errorHandler from "./middleware/errorHandler.js";
 import courseRoutes from "./routes/course.routes.js";
 import communityRoutes from "./routes/community.routes.js";
@@ -23,11 +22,6 @@ app.use(cookieParser());
 
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
-app.use("/api/interests", interestRoutes);
-
-app.use("/api/auth", authRoutes);
-app.use("/api/users", userRoutes);
-app.use("/api/interests", interestRoutes);
 
 app.use("/api/courses", courseRoutes);
 app.use("/api", communityRoutes);

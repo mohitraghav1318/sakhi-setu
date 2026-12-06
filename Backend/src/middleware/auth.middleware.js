@@ -18,12 +18,18 @@ export const protect = asyncHandler(async (req, res, next) => {
     throw new ApiError(401, "Session expired or invalid. Please log in again.");
   }
 
-  const user = await prisma.user.findUnique({
+  const found = await prisma.user.findUnique({
     where: { id: decoded.userId },
-    select: SAFE_USER_SELECT,
+    select: { ...SAFE_USER_SELECT, tokenVersion: true },
   });
-  if (!user) {
+  if (!found) {
     throw new ApiError(401, "User no longer exists.");
+  }
+
+  // Password reset / admin reset bump tokenVersion; older tokens are revoked.
+  const { tokenVersion, ...user } = found;
+  if (decoded.tokenVersion !== tokenVersion) {
+    throw new ApiError(401, "Session expired or invalid. Please log in again.");
   }
 
   req.user = user;
