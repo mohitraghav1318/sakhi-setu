@@ -1,0 +1,18 @@
+{
+  "PIECE": "Piece",
+  "KG": "Kilogram (kg)",
+  "GRAM": "Gram (g)",
+  "LITRE": "Litre",
+  "DOZEN": "Dozen",
+  "PACKET": "Packet",
+  "METER": "Metre",
+  "per": {
+    "PIECE": "₹{price} / piece",
+    "KG": "₹{price} / kg",
+    "GRAM": "₹{price} / g",
+    "LITRE": "₹{price} / litre",
+    "DOZEN": "₹{price} / dozen",
+    "PACKET": "₹{price} / packet",
+    "METER": "₹{price} / metre"
+  }
+}

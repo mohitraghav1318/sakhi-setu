@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import EditProfileForm from "./components/EditProfileForm/EditProfileForm";
 import EnrolledCourses from "./components/EnrolledCourses/EnrolledCourses";
+import MyShopCard from "./components/MyShopCard/MyShopCard";
 import { useDashboard } from "./hooks/useDashboard";
 import { useDashboardEnrollments } from "./hooks/useDashboardEnrollments";
 import { useAdminStats } from "@/features/AdminCourses/hooks/useAdminStats";
@@ -276,6 +277,9 @@ export default function Dashboard() {
                   </div>
                 </section>
               )}
+
+              {/* My Shop entry point (SHG members only) */}
+              {user.role === "SHG_MEMBER" && <MyShopCard />}
 
               {/* Enrolled Courses (only for regular users) */}
               {!isAdmin && (

@@ -35,3 +35,50 @@
   font-size: 0.8rem;
   color: var(--color-error);
 }
+
+.prefixWrap {
+  display: flex;
+  align-items: stretch;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface);
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:focus-within {
+    border-color: var(--color-indigo);
+    box-shadow: 0 0 0 3px rgba(36, 68, 107, 0.12);
+  }
+}
+
+.prefix {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.85rem;
+  background: var(--color-bg);
+  border-right: 1.5px solid var(--color-border);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.inputWithPrefix {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  border-radius: 0;
+
+  &:focus {
+    box-shadow: none;
+  }
+}
+
+.input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.hintText {
+  font-size: 0.8rem;
+  color: var(--color-ink);
+  opacity: 0.7;
+}

@@ -9,6 +9,7 @@ import { useAuth } from "@/context/AuthContext";
 
 export default function Navbar() {
   const t = useTranslations("common");
+  const tShop = useTranslations("myShop");
   const { user, isLoading, logout } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
@@ -56,6 +57,11 @@ export default function Navbar() {
                 <Link href="/dashboard" className={styles.navLink}>
                   {t("dashboard")}
                 </Link>
+                {user.role === "SHG_MEMBER" && (
+                  <Link href="/my-shop" className={styles.navLink}>
+                    {tShop("nav")}
+                  </Link>
+                )}
                 {user.role === "ADMIN" && (
                   <Link href="/admin/courses" className={styles.adminBadge}>
                     {t("adminPanel")}
@@ -142,6 +148,11 @@ export default function Navbar() {
                 <Link href="/dashboard" className={styles.drawerLink} onClick={closeMenu}>
                   {t("dashboard")}
                 </Link>
+                {user.role === "SHG_MEMBER" && (
+                  <Link href="/my-shop" className={styles.drawerLink} onClick={closeMenu}>
+                    {tShop("nav")}
+                  </Link>
+                )}
                 {user.role === "ADMIN" && (
                   <Link href="/admin/courses" className={styles.drawerLink} onClick={closeMenu}>
                     {t("adminPanel")}

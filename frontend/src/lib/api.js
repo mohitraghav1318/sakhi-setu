@@ -1,5 +1,14 @@
 const API_URL = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/$/, "");
 
+// Builds the Error thrown for a non-2xx response. `message` is unchanged for
+// existing callers; `status` and `errors` (the validation list, or []) are extra.
+function toApiError(res, data) {
+  const error = new Error(data?.message || "Something went wrong. Please try again.");
+  error.status = res.status;
+  error.errors = Array.isArray(data?.errors) ? data.errors : [];
+  return error;
+}
+
 export async function apiFetch(path, options = {}) {
   const res = await fetch(`${API_URL}${path}`, {
     credentials: "include", // sends/receives the httpOnly JWT cookie
@@ -12,10 +21,7 @@ export async function apiFetch(path, options = {}) {
 
   const data = await res.json().catch(() => null);
 
-  if (!res.ok) {
-    const message = data?.message || "Something went wrong. Please try again.";
-    throw new Error(message);
-  }
+  if (!res.ok) throw toApiError(res, data);
 
   return data;
 }
@@ -32,10 +38,7 @@ export async function apiFetchForm(path, formData, options = {}) {
 
   const data = await res.json().catch(() => null);
 
-  if (!res.ok) {
-    const message = data?.message || "Something went wrong. Please try again.";
-    throw new Error(message);
-  }
+  if (!res.ok) throw toApiError(res, data);
 
   return data;
 }

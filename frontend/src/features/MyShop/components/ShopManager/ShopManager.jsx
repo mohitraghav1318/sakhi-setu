@@ -1,0 +1,156 @@
+"use client";
+
+import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { MapPin, PackageOpen, Pencil, Plus, ShieldAlert, Store } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import FormMessage from "@/components/FormMessage/FormMessage";
+import ShopForm from "../ShopForm/ShopForm";
+import ProductCard from "../ProductCard/ProductCard";
+import StatusScreen from "../StatusScreen/StatusScreen";
+import ApiErrorMessage from "../ApiErrorMessage/ApiErrorMessage";
+import { NEW_PRODUCT_PATH, countProducts } from "../../data/myShop.data";
+import { useShopManager } from "./hooks/useShopManager";
+import styles from "./ShopManager.module.scss";
+
+export default function ShopManager({ profile, user, onProfileSaved }) {
+  const t = useTranslations("myShop.manager");
+  const tShopForm = useTranslations("myShop.shopForm");
+  const tStates = useTranslations("states");
+  const [isEditingShop, setIsEditingShop] = useState(false);
+  const [savedNotice, setSavedNotice] = useState(false);
+  const { products, listState, reload, busyIds, actionError, toggleStatus, toggleStock, removeProduct } =
+    useShopManager();
+
+  const isSuspended = profile.status === "SUSPENDED";
+  const counts = countProducts(products);
+  const stateText = tStates.has(profile.state) ? tStates(profile.state) : profile.state;
+
+  function handleShopSaved(updated) {
+    onProfileSaved(updated);
+    setIsEditingShop(false);
+    setSavedNotice(true);
+  }
+
+  if (isEditingShop) {
+    return (
+      <section className={styles.panel}>
+        <h1 className={styles.panelTitle}>{tShopForm("editTitle")}</h1>
+        <ShopForm
+          mode="edit"
+          profile={profile}
+          user={user}
+          onSaved={handleShopSaved}
+          onCancel={() => setIsEditingShop(false)}
+        />
+      </section>
+    );
+  }
+
+  return (
+    <div className={styles.manager}>
+      <header className={styles.header}>
+        <div className={styles.headerIcon} aria-hidden="true">
+          <Store size={28} />
+        </div>
+        <div className={styles.headerInfo}>
+          <div className={styles.titleRow}>
+            <h1 className={styles.shopName}>{profile.shopName}</h1>
+            <span className={`${styles.badge} ${isSuspended ? styles.badgeSuspended : styles.badgeActive}`}>
+              {t(`status${profile.status}`)}
+            </span>
+          </div>
+          <p className={styles.location}>
+            <MapPin size={16} aria-hidden="true" />
+            {profile.district}, {stateText}
+          </p>
+          {listState === "ready" && (
+            <p className={styles.counts}>
+              {t("counts", { total: counts.total, active: counts.active, hidden: counts.hidden })}
+            </p>
+          )}
+        </div>
+        <button
+          type="button"
+          className={styles.editShopBtn}
+          onClick={() => {
+            setSavedNotice(false);
+            setIsEditingShop(true);
+          }}
+          disabled={isSuspended}
+        >
+          <Pencil size={16} aria-hidden="true" />
+          {t("editShop")}
+        </button>
+      </header>
+
+      {savedNotice && <FormMessage type="success" message={t("shopSaved")} />}
+
+      {isSuspended && (
+        <div className={styles.suspended} role="status">
+          <ShieldAlert size={24} aria-hidden="true" />
+          <div>
+            <strong>{t("suspendedTitle")}</strong>
+            <p>{t("suspendedText")}</p>
+          </div>
+        </div>
+      )}
+
+      {isSuspended ? (
+        <span className={`${styles.addBtn} ${styles.addBtnDisabled}`} aria-disabled="true">
+          <Plus size={22} aria-hidden="true" />
+          {t("addProduct")}
+        </span>
+      ) : (
+        <Link href={NEW_PRODUCT_PATH} className={styles.addBtn}>
+          <Plus size={22} aria-hidden="true" />
+          {t("addProduct")}
+        </Link>
+      )}
+
+      <section aria-labelledby="my-products-title" className={styles.productsSection}>
+        <h2 id="my-products-title" className={styles.sectionTitle}>
+          {t("productsTitle")}
+        </h2>
+
+        <ApiErrorMessage error={actionError} />
+
+        {listState === "loading" && <StatusScreen status="loading" />}
+        {listState === "error" && <StatusScreen status="error" onRetry={reload} />}
+
+        {listState === "ready" && products.length === 0 && (
+          <div className={styles.empty}>
+            <div className={styles.emptyIcon} aria-hidden="true">
+              <PackageOpen size={44} />
+            </div>
+            <h3 className={styles.emptyTitle}>{t("emptyTitle")}</h3>
+            <p className={styles.emptyText}>{t("emptyText")}</p>
+            {!isSuspended && (
+              <Link href={NEW_PRODUCT_PATH} className={styles.addBtn}>
+                <Plus size={22} aria-hidden="true" />
+                {t("emptyCta")}
+              </Link>
+            )}
+          </div>
+        )}
+
+        {listState === "ready" && products.length > 0 && (
+          <ul className={styles.grid}>
+            {products.map((product) => (
+              <li key={product.id}>
+                <ProductCard
+                  product={product}
+                  disabled={isSuspended}
+                  isBusy={busyIds.includes(product.id)}
+                  onToggleStatus={toggleStatus}
+                  onToggleStock={toggleStock}
+                  onDelete={removeProduct}
+                />
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
+  );
+}
