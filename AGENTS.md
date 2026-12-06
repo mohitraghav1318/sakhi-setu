@@ -16,7 +16,7 @@ The SHG Marketplace (seller profiles, products, inquiries, BUYER role, buy reque
 
 ## Setup
 
-- Backend `.env`: `DATABASE_URL`, `JWT_SECRET`, `CLIENT_URL` (CORS origin, default `http://localhost:3000`). Optional: `PORT` (5000), `JWT_EXPIRES_IN` (7d), `FRONTEND_URL` (password-reset link base), `SMTP_EMAIL`/`SMTP_APP_PASSWORD`, `GEMINI_API_KEY`, `AI_MODEL`, `AI_ENABLED`, `AI_TIMEOUT_MS`. For Marketplace Phase 1b (not yet used): `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`.
+- Backend `.env`: `DATABASE_URL`, `JWT_SECRET`, `CLIENT_URL` (CORS origin, default `http://localhost:3000`). Optional: `PORT` (5000), `JWT_EXPIRES_IN` (7d), `FRONTEND_URL` (password-reset link base), `SMTP_EMAIL`/`SMTP_APP_PASSWORD`, `GEMINI_API_KEY`, `AI_MODEL`, `AI_ENABLED`, `AI_TIMEOUT_MS`. Product images: `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` (active; without them `uploadImage` throws a 503 "Image upload is not configured."). Never print their values.
 - `frontend/.env`: `NEXT_PUBLIC_API_URL` (local `http://localhost:5000`).
 - Auth is an httpOnly `token` cookie. Use `frontend/src/lib/api.js` (`credentials: "include"`) instead of bespoke fetch calls.
 - Prisma 7: the DB URL comes from `Backend/prisma.config.ts`, not `schema.prisma`. The generated client goes to `Backend/src/generated/prisma` (gitignored); run `npx prisma generate` after schema changes. There is no seed command: `Backend/prisma/seed.js` is a stale copy of the admin-promotion script.
@@ -31,6 +31,7 @@ Backend, from `Backend/`:
 - `node scripts/promoteToAdmin.js <email>` after registering that user. The DB has a partial unique index allowing exactly one ADMIN, despite the script's `>= 4` guard; promoting a second one fails.
 - `node scripts/resetAdminPassword.js` with `NEW_ADMIN_EMAIL` and `NEW_ADMIN_PASSWORD`; it increments `tokenVersion`, and `protect` rejects any JWT whose `tokenVersion` no longer matches (401), so existing sessions end. The forgot/reset-password flow does the same.
 - `node scripts/addDoubtDemoContent.js [courseId]` writes demo lesson `content` (default course 6) for the doubt bot.
+- `node scripts/testCloudinaryUpload.js` uploads a 1x1 PNG to Cloudinary folder `lms/test`, prints its url/publicId, then deletes it (expects `Delete result: ok`).
 
 Frontend, from `frontend/`:
 
@@ -47,5 +48,6 @@ Frontend, from `frontend/`:
 - i18n: locales are `hi` (default) and `en`. Messages are split by namespace under `src/messages/{hi,en}/`; every new namespace must be added to the `namespaces` array in `src/i18n/request.js`, and both locales need the file. Use `Link` / `useRouter` from `@/i18n/navigation`, not `next/link` / `next/navigation`, for locale-aware routing.
 - Validation is hand-written in `Backend/src/utils/validators.js` (it returns string arrays). `zod` is a dependency but is deliberately not used; follow the hand-written pattern for marketplace code too.
 - Marketplace Phase 1 (done) removed the duplicate mounts and the dead interest code, added `User.phone`, made `shgName`/`occupation` nullable (register still requires them until Phase 4), added the `BUYER` role and the marketplace models. Code reading `user.shgName`/`user.occupation` must handle `null`.
-- Nothing persists files yet: notes upload uses multer `memoryStorage` and keeps only the extracted text (Cloudinary arrives in Phase 1b).
+- Uploads never touch disk (multer `memoryStorage`). Notes upload keeps only the extracted text. Product images go to Cloudinary: `src/middleware/uploadImages.js` (`uploadImages` middleware / `parseImageUpload`; field `images`, max 4 files, 2 MB each, jpg/jpeg/png/webp checked by extension **and** mimetype) → `src/services/upload.service.js` (`uploadImage(buffer, { folder = "lms/products" })` → `{ url, publicId }`, resized to max 1200px with `quality: auto`; `deleteImage(publicId)` logs and never throws). Store `publicId` in `ProductImage`.
+- Unknown `/api/*` routes return JSON 404 `{ success: false, message: "Route not found" }`; mount new routers in `app.js` above that handler.
 - The `one_admin_only` partial unique index exists only in migration SQL (`20260905163436_one_admin_only`), not in `schema.prisma`. Check every new migration's SQL to make sure it doesn't drop that index.

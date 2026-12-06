@@ -31,6 +31,11 @@ app.get("/", (req, res) => {
   res.send("Rural Women Helper API is running.");
 });
 
+// JSON 404 for unknown API routes (must stay after every router, before errorHandler).
+app.use("/api", (req, res) => {
+  res.status(404).json({ success: false, message: "Route not found" });
+});
+
 app.use(errorHandler);
 
 export default app;
