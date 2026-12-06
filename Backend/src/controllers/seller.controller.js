@@ -1,6 +1,10 @@
 import asyncHandler from "../utils/asyncHandler.js";
 import ApiError from "../utils/ApiError.js";
-import { validateProductInput, validateSellerProfileInput } from "../utils/validators.js";
+import {
+  validateInquiryStatus,
+  validateProductInput,
+  validateSellerProfileInput,
+} from "../utils/validators.js";
 import {
   createSellerProfile,
   getMySellerProfile,
@@ -16,6 +20,7 @@ import {
   removeProductImage,
   updateProduct,
 } from "../services/product.service.js";
+import { listSellerInquiries, updateSellerInquiryStatus } from "../services/inquiry.service.js";
 
 function parseId(value, label) {
   const id = Number(value);
@@ -110,4 +115,22 @@ export const deleteMyProductImage = asyncHandler(async (req, res) => {
   const seller = await getSellerForUser(req.user.id, { requireActive: true });
   const images = await removeProductImage(seller.id, productId, imageId);
   return res.status(200).json({ success: true, data: images });
+});
+
+// ---------- Inquiries inbox (allowed while SUSPENDED: these are customers' messages) ----------
+
+export const listMyInquiries = asyncHandler(async (req, res) => {
+  const { status } = req.query;
+  if (status !== undefined && status !== "") assertValid(validateInquiryStatus(status));
+  const seller = await getSellerForUser(req.user.id);
+  const inquiries = await listSellerInquiries(seller.id, status || undefined);
+  return res.status(200).json({ success: true, data: inquiries });
+});
+
+export const updateMyInquiry = asyncHandler(async (req, res) => {
+  const inquiryId = parseId(req.params.inquiryId, "inquiry id");
+  assertValid(validateInquiryStatus(req.body?.status));
+  const seller = await getSellerForUser(req.user.id);
+  const inquiry = await updateSellerInquiryStatus(seller.id, inquiryId, req.body.status);
+  return res.status(200).json({ success: true, data: inquiry });
 });

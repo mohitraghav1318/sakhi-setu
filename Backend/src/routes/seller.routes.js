@@ -9,7 +9,9 @@ import {
   deleteMyProductImage,
   getMyProduct,
   getMyProfile,
+  listMyInquiries,
   listMyProducts,
+  updateMyInquiry,
   updateMyProduct,
   updateMyProfile,
   uploadMyProductImages,
@@ -32,5 +34,8 @@ router.delete("/products/:productId", deleteMyProduct);
 
 router.post("/products/:productId/images", imageUploadLimiter, uploadImages, uploadMyProductImages);
 router.delete("/products/:productId/images/:imageId", deleteMyProductImage);
+
+router.get("/inquiries", listMyInquiries);
+router.patch("/inquiries/:inquiryId", updateMyInquiry);
 
 export default router;

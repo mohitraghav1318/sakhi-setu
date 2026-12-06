@@ -215,3 +215,79 @@ export function validateProductInput(body = {}, { partial = false } = {}) {
 
   return errors;
 }
+
+// ---------- Marketplace (public browse + inquiries) ----------
+
+export const MARKETPLACE_SORTS = ["newest", "price_asc", "price_desc"];
+export const MARKETPLACE_MAX_LIMIT = 24;
+export const INQUIRY_STATUSES = ["NEW", "CONTACTED", "CLOSED"];
+
+const POSITIVE_INT_REGEX = /^\d+$/;
+
+// "3" or 3 -> 3; anything else (0, "1.5", "abc", [..]) -> null.
+export function toPositiveInt(value) {
+  if (typeof value !== "string" && typeof value !== "number") return null;
+  const text = String(value).trim();
+  if (!POSITIVE_INT_REGEX.test(text)) return null;
+  const n = Number(text);
+  return Number.isSafeInteger(n) && n >= 1 ? n : null;
+}
+
+// Query params arrive as strings; a repeated key (?q=a&q=b) arrives as an array and is rejected.
+function checkQueryText(errors, value, label, max) {
+  if (value === undefined) return;
+  if (typeof value !== "string") errors.push(`${label} must be text.`);
+  else if (value.trim().length > max) errors.push(`${label} must be at most ${max} characters.`);
+}
+
+export function validateMarketplaceQuery(query = {}) {
+  const { q, category, state, district, sort, page, limit } = query;
+  const errors = [];
+
+  checkQueryText(errors, q, "Search text", 100);
+  checkQueryText(errors, state, "State", 100);
+  checkQueryText(errors, district, "District", 100);
+  if (category !== undefined && category !== "" && !VALID_OCCUPATIONS.includes(category)) {
+    errors.push("A valid category must be selected.");
+  }
+  if (sort !== undefined && sort !== "" && !MARKETPLACE_SORTS.includes(sort)) {
+    errors.push("Sort must be newest, price_asc or price_desc.");
+  }
+  if (page !== undefined && page !== "" && toPositiveInt(page) === null) {
+    errors.push("Page must be a whole number of at least 1.");
+  }
+  if (limit !== undefined && limit !== "") {
+    const n = toPositiveInt(limit);
+    if (n === null || n > MARKETPLACE_MAX_LIMIT) {
+      errors.push(`Limit must be a whole number between 1 and ${MARKETPLACE_MAX_LIMIT}.`);
+    }
+  }
+
+  return errors;
+}
+
+export function validateInquiryInput(body = {}) {
+  const { productId, sellerId, buyerName, buyerPhone, message } = body;
+  const errors = [];
+  const hasProduct = productId !== undefined && productId !== null && productId !== "";
+  const hasSeller = sellerId !== undefined && sellerId !== null && sellerId !== "";
+
+  if (hasProduct === hasSeller) {
+    errors.push("Send exactly one of productId or sellerId.");
+  } else if (hasProduct && toPositiveInt(productId) === null) {
+    errors.push("Invalid product id.");
+  } else if (hasSeller && toPositiveInt(sellerId) === null) {
+    errors.push("Invalid seller id.");
+  }
+  checkText(errors, buyerName, { label: "Name", min: 2, max: 60, required: true });
+  if (!WHATSAPP_REGEX.test(normalizeWhatsappNumber(buyerPhone))) {
+    errors.push("Enter a valid 10-digit Indian mobile number.");
+  }
+  checkText(errors, message, { label: "Message", min: 5, max: 500, required: true });
+
+  return errors;
+}
+
+export function validateInquiryStatus(status) {
+  return INQUIRY_STATUSES.includes(status) ? [] : ["Status must be NEW, CONTACTED or CLOSED."];
+}

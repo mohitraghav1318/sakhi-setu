@@ -48,3 +48,9 @@ export const imageUploadLimiter = buildLimiter({
   max: 30,
   message: "Too many image uploads. Please try again in 15 minutes.",
 });
+
+export const inquiryLimiter = buildLimiter({
+  windowMs: 60 * 60 * 1000, // 1 hour
+  max: 5,
+  message: "Too many inquiries. Please try again in an hour.",
+});
