@@ -1,6 +1,7 @@
 import prisma from "../config/db.js";
 import ApiError from "../utils/ApiError.js";
-import { BUY_REQUEST_MAX_OPEN, startOfTodayUtc } from "../utils/validators.js";
+import { BUY_REQUEST_MAX_OPEN } from "../utils/validators.js";
+import { startOfTodayIndia } from "../utils/dates.js";
 
 // Explicit allow-lists. The buyer block is ONLY name + phone (never email, id or other User fields),
 // and only the board routes (SHG_MEMBER / ADMIN viewers) use it.
@@ -22,11 +23,12 @@ const BOARD_SELECT = { ...OWN_SELECT, buyer: { select: { name: true, phone: true
 
 const ORDER_BY = [{ createdAt: "desc" }, { id: "desc" }];
 
-// Board visibility: OPEN, and neededBy unset or not before today (UTC day).
+// Board visibility: OPEN, and neededBy unset or not before today (Asia/Kolkata calendar day).
+// Used by both the board list and the detail check.
 function boardWhere(now = new Date()) {
   return {
     status: "OPEN",
-    OR: [{ neededBy: null }, { neededBy: { gte: startOfTodayUtc(now) } }],
+    OR: [{ neededBy: null }, { neededBy: { gte: startOfTodayIndia(now) } }],
   };
 }
 

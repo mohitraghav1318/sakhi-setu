@@ -31,6 +31,7 @@ Backend, from `Backend/`:
 - `node scripts/promoteToAdmin.js <email>` after registering that user. The DB has a partial unique index allowing exactly one ADMIN, despite the script's `>= 4` guard; promoting a second one fails.
 - `node scripts/resetAdminPassword.js` with `NEW_ADMIN_EMAIL` and `NEW_ADMIN_PASSWORD`; it increments `tokenVersion`, and `protect` rejects any JWT whose `tokenVersion` no longer matches (401), so existing sessions end. The forgot/reset-password flow does the same.
 - `node scripts/addDoubtDemoContent.js [courseId]` writes demo lesson `content` (default course 6) for the doubt bot.
+- `node scripts/cleanupTestData.js` is a **dry run** that lists the marketplace test users (`mkt-test-<name>+<yyyymmdd>@example.com`) and the rows that cascade from them (shops, products, images, inquiries, buy requests, enrollments, posts/comments), plus per-table counts. Add `--confirm` to delete Cloudinary images first and then the users. It never touches the ADMIN, user 30 (Mohit's "Ctrl Fc" shop) or any non-matching user. Never run `--confirm` unless Mohit asks.
 - `node scripts/testCloudinaryUpload.js` uploads a 1x1 PNG to Cloudinary folder `lms/test`, prints its url/publicId, then deletes it (expects `Delete result: ok`).
 
 Frontend, from `frontend/`:
@@ -43,7 +44,7 @@ Frontend, from `frontend/`:
 ## Conventions / gotchas
 
 - API responses use `{ success: true, data }`; errors throw `ApiError` inside `asyncHandler`, and `errorHandler` returns `{ success: false, message, errors }`. Preserve this shape.
-- Auth is cookie JWT via `protect` / `restrictTo`; admin routes include `/api/admin/ai` and course mutations/admin stats. `POST /api/courses/:courseId/ask` is enrollment-gated (ADMIN bypasses).
+- Auth is cookie JWT via `protect` / `restrictTo`; admin routes include `/api/admin/ai`, `/api/admin/marketplace` (Phase 5a moderation + stats) and course mutations/`GET /api/courses/admin/stats`. `POST /api/courses/:courseId/ask` is enrollment-gated (ADMIN bypasses).
 - Doubt-bot grounding is `Lesson.content` — manually supplied or admin-uploaded notes, max 5000 chars — **not** YouTube transcripts. `src/services/aiCourse.service.js` is the shared Gemini client; keep PII out of prompts and preserve the `AI_ENABLED` kill switch.
 - i18n: locales are `hi` (default) and `en`. Messages are split by namespace under `src/messages/{hi,en}/`; every new namespace must be added to the `namespaces` array in `src/i18n/request.js`, and both locales need the file. Use `Link` / `useRouter` from `@/i18n/navigation`, not `next/link` / `next/navigation`, for locale-aware routing.
 - Validation is hand-written in `Backend/src/utils/validators.js` (it returns string arrays). `zod` is a dependency but is deliberately not used; follow the hand-written pattern for marketplace code too.

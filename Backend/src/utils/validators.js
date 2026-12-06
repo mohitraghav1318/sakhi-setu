@@ -1,5 +1,6 @@
 // validators file — updated validateRegisterInput only
 import { VALID_OCCUPATIONS } from "../constants/occupations.js"; // adjust path to your structure
+import { startOfTodayIndia } from "./dates.js";
 
 
 export const isValidEmail = (email) => {
@@ -317,11 +318,6 @@ export const BUY_REQUEST_MAX_OPEN = 20;
 const DATE_PREFIX_REGEX = /^(\d{4})-(\d{2})-(\d{2})(?:$|T)/;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-// Start of the current UTC day. `neededBy` is stored as UTC midnight of the chosen date.
-export function startOfTodayUtc(now = new Date()) {
-  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-}
-
 // "2026-12-20" or an ISO datetime -> UTC midnight of that calendar date; invalid -> null.
 // The date part is taken as written, so the client's calendar day is kept.
 export function parseNeededBy(value) {
@@ -353,7 +349,7 @@ export function validateBuyRequestInput(body = {}, { now = new Date() } = {}) {
   if (isPresent(state)) checkText(errors, state, { label: "State", min: 1, max: 100, required: true });
   if (!isBlank(neededBy)) {
     const date = parseNeededBy(neededBy);
-    const today = startOfTodayUtc(now);
+    const today = startOfTodayIndia(now);
     if (!date) errors.push("Needed-by date must be a valid date (YYYY-MM-DD).");
     else if (date < today) errors.push("Needed-by date cannot be in the past.");
     else if (date.getTime() > today.getTime() + 365 * DAY_MS) errors.push("Needed-by date must be within one year.");
@@ -383,6 +379,44 @@ export function validateBuyRequestQuery(query = {}) {
     const n = toPositiveInt(limit);
     if (n === null || n > BUY_REQUEST_MAX_LIMIT) {
       errors.push(`Limit must be a whole number between 1 and ${BUY_REQUEST_MAX_LIMIT}.`);
+    }
+  }
+
+  return errors;
+}
+
+// ---------- Admin marketplace moderation ----------
+
+export const ADMIN_LIST_MAX_LIMIT = 50;
+export const SELLER_STATUSES = ["ACTIVE", "SUSPENDED"];
+export const ADMIN_PRODUCT_STATUSES = ["ACTIVE", "HIDDEN", "REMOVED"]; // the admin may remove
+export const ADMIN_PRODUCT_LIST_STATUSES = ["ACTIVE", "HIDDEN"]; // REMOVED is never listed
+
+const listOf = (values) => `${values.slice(0, -1).join(", ")} or ${values[values.length - 1]}`;
+
+export function validateStatusValue(status, allowed) {
+  return allowed.includes(status) ? [] : [`Status must be ${listOf(allowed)}.`];
+}
+
+// `statuses`: allowed values of ?status=. `withCategory`: whether ?category= is accepted.
+export function validateAdminListQuery(query = {}, { statuses, withCategory = false } = {}) {
+  const { q, status, category, page, limit } = query;
+  const errors = [];
+
+  checkQueryText(errors, q, "Search text", 100);
+  if (status !== undefined && status !== "" && !statuses.includes(status)) {
+    errors.push(`Status must be ${listOf(statuses)}.`);
+  }
+  if (withCategory && category !== undefined && category !== "" && !VALID_OCCUPATIONS.includes(category)) {
+    errors.push("A valid category must be selected.");
+  }
+  if (page !== undefined && page !== "" && toPositiveInt(page) === null) {
+    errors.push("Page must be a whole number of at least 1.");
+  }
+  if (limit !== undefined && limit !== "") {
+    const n = toPositiveInt(limit);
+    if (n === null || n > ADMIN_LIST_MAX_LIMIT) {
+      errors.push(`Limit must be a whole number between 1 and ${ADMIN_LIST_MAX_LIMIT}.`);
     }
   }
 
