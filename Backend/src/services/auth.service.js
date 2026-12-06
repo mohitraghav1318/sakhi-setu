@@ -3,6 +3,7 @@ import prisma from "../config/db.js";
 import ApiError from "../utils/ApiError.js";
 import { generateResetToken, hashToken } from "../utils/token.js";
 import { sendEmail } from "../utils/mailer.js";
+import { SAFE_USER_SELECT } from "./user.service.js";
 
 const RESET_TOKEN_EXPIRY_MS = 30 * 60 * 1000; // 30 minutes
 
@@ -12,7 +13,7 @@ export const findUserByEmail = async (email) => {
   return prisma.user.findUnique({ where: { email } });
 };
 
-export const createUser = async ({ name, email, password, shgName, district, state, occupation }) => {
+export const createUser = async ({ name, email, password, role, phone, shgName, district, state, occupation }) => {
   const existingUser = await findUserByEmail(email);
   if (existingUser) {
     throw new ApiError(409, "An account with this email already exists.");
@@ -25,24 +26,14 @@ export const createUser = async ({ name, email, password, shgName, district, sta
       name,
       email,
       password: hashedPassword,
+      phone,
       shgName,
       district,
       state,
       occupation,
-      role: "SHG_MEMBER",
+      role, // SHG_MEMBER or BUYER only (validated); never ADMIN
     },
-    select: {
-      id: true,
-      name: true,
-      email: true,
-      role: true,
-      shgName: true,
-      district: true,
-      state: true,
-      occupation: true,
-      points: true,
-      createdAt: true,
-    },
+    select: SAFE_USER_SELECT,
   });
 
   return user;
@@ -65,6 +56,7 @@ export const validateUserCredentials = async (email, password) => {
   name: user.name,
   email: user.email,
   role: user.role,
+  phone: user.phone,
   shgName: user.shgName,
   district: user.district,
   state: user.state,

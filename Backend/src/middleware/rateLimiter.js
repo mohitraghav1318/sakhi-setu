@@ -54,3 +54,9 @@ export const inquiryLimiter = buildLimiter({
   max: 5,
   message: "Too many inquiries. Please try again in an hour.",
 });
+
+export const buyRequestLimiter = buildLimiter({
+  windowMs: 60 * 60 * 1000, // 1 hour
+  max: 10,
+  message: "Too many buy requests. Please try again in an hour.",
+});

@@ -8,6 +8,7 @@ const SAFE_USER_SELECT = {
   name: true,
   email: true,
   role: true,
+  phone: true,
   points: true,
   shgName: true,
   district: true,
@@ -19,7 +20,7 @@ const SAFE_USER_SELECT = {
 // Updates a user's editable profile fields.
 // All fields are optional — a user might only fix one mistake (e.g. wrong district)
 // without resending everything else. Prisma skips "undefined" fields automatically.
-export const updateUserProfile = async (userId, { name, shgName, district, state, occupation }) => {
+export const updateUserProfile = async (userId, { name, phone, shgName, district, state, occupation }) => {
   if (occupation !== undefined && !VALID_OCCUPATIONS.includes(occupation)) {
     throw new ApiError(400, "Invalid occupation selected.");
   }
@@ -28,6 +29,7 @@ export const updateUserProfile = async (userId, { name, shgName, district, state
     where: { id: userId },
     data: {
       name,
+      phone,
       shgName,
       district,
       state,

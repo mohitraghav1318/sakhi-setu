@@ -292,6 +292,11 @@ export const enrollInCourse = asyncHandler(async (req, res) => {
     throw new ApiError(403, "Admins cannot enroll in courses.");
   }
 
+  // D3: buyer accounts only post buy requests; courses are for SHG members.
+  if (req.user.role === "BUYER") {
+    throw new ApiError(403, "Buyer accounts cannot enroll in courses.");
+  }
+
   const course = await prisma.course.findUnique({
     where: { id: courseId },
   });

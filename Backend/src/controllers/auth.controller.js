@@ -1,6 +1,6 @@
 import asyncHandler from "../utils/asyncHandler.js";
 import ApiError from "../utils/ApiError.js";
-import { validateRegisterInput, validateLoginInput } from "../utils/validators.js";
+import { validateRegisterInput, validateLoginInput, normalizeWhatsappNumber } from "../utils/validators.js";
 import { createUser, validateUserCredentials } from "../services/auth.service.js";
 import { generateToken } from "../utils/jwt.js";
 import { getCookieOptions } from "../utils/cookieOptions.js";
@@ -9,23 +9,30 @@ import { requestPasswordReset, resetPassword as resetPasswordService } from "../
 
 // register controller
 export const registerUser = asyncHandler(async (req, res) => {
-  const { name, email, password, shgName, district, state, occupation } = req.body;
+  const body = req.body && typeof req.body === "object" ? req.body : {};
 
-  const validationErrors = validateRegisterInput(req.body);
+  const validationErrors = validateRegisterInput(body);
   if (validationErrors.length > 0) {
     throw new ApiError(400, "Validation failed", validationErrors);
   }
 
-  const normalizedEmail = email.trim().toLowerCase();
+  const { name, email, password, shgName, district, state, occupation, phone } = body;
+  const role = body.role || "SHG_MEMBER"; // validated: SHG_MEMBER or BUYER, never ADMIN
+  const isBuyer = role === "BUYER";
+  const normalizedPhone =
+    typeof phone === "string" || typeof phone === "number" ? normalizeWhatsappNumber(phone) : "";
 
   const user = await createUser({
     name: name.trim(),
-    email: normalizedEmail,
+    email: email.trim().toLowerCase(),
     password,
-    shgName: shgName?.trim(),
+    role,
+    phone: normalizedPhone || null,
+    // A buyer never has SHG fields, even if the client sends them.
+    shgName: isBuyer ? null : shgName.trim(),
+    occupation: isBuyer ? null : occupation,
     district: district.trim(),
     state: state.trim(),
-    occupation,
   });
 
   // Auto-login on register — new user always starts at tokenVersion 0 (schema default)

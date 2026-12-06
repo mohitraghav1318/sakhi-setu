@@ -9,6 +9,7 @@ import communityRoutes from "./routes/community.routes.js";
 import aiRoutes from "./routes/ai.routes.js";
 import sellerRoutes from "./routes/seller.routes.js";
 import marketplaceRoutes from "./routes/marketplace.routes.js";
+import buyRequestRoutes from "./routes/buyRequest.routes.js";
 
 const app = express();
 app.set("trust proxy", 1);
@@ -30,6 +31,7 @@ app.use("/api", communityRoutes);
 app.use("/api/admin/ai", aiRoutes);
 app.use("/api/seller", sellerRoutes);
 app.use("/api/marketplace", marketplaceRoutes);
+app.use("/api/buy-requests", buyRequestRoutes);
 
 app.get("/", (req, res) => {
   res.send("Rural Women Helper API is running.");

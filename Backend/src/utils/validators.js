@@ -13,37 +13,47 @@ export const isValidPassword = (password) => {
 };
 
 
-export const validateRegisterInput = ({
-  name,
-  email,
-  password,
-  shgName,
-  district,
-  state,
-  occupation,
-}) => {
+export const REGISTER_ROLES = ["SHG_MEMBER", "BUYER"]; // ADMIN can never be self-assigned
+
+const isBlank = (value) => value === undefined || value === null || (typeof value === "string" && value.trim() === "");
+const hasText = (value, min = 1) => typeof value === "string" && value.trim().length >= min;
+
+// `role` defaults to SHG_MEMBER. SHG_MEMBER: current rules + optional phone.
+// BUYER: phone required; shgName/occupation are ignored (stored as null).
+export const validateRegisterInput = (body = {}) => {
+  const { name, email, password, shgName, district, state, occupation, phone } = body;
+  const role = body.role === undefined || body.role === null || body.role === "" ? "SHG_MEMBER" : body.role;
   const errors = [];
 
-  if (!name || name.trim().length < 2) {
+  if (!REGISTER_ROLES.includes(role)) {
+    errors.push("Role must be SHG_MEMBER or BUYER.");
+    return errors;
+  }
+  if (!hasText(name, 2)) {
     errors.push("Name must be at least 2 characters long.");
   }
-  if (!email || !isValidEmail(email)) {
+  if (typeof email !== "string" || !isValidEmail(email)) {
     errors.push("A valid email is required.");
   }
   if (!password || !isValidPassword(password)) {
     errors.push("Password must be at least 8 characters long.");
   }
-  if (!shgName || shgName.trim().length < 2) {
+  if (role === "SHG_MEMBER" && !hasText(shgName, 2)) {
     errors.push("SHG name is required.");
   }
-  if (!district || district.trim().length === 0) {
+  if (!hasText(district)) {
     errors.push("District is required.");
   }
-  if (!state || state.trim().length === 0) {
+  if (!hasText(state)) {
     errors.push("State is required.");
   }
-  if (!occupation || !VALID_OCCUPATIONS.includes(occupation)) {
+  if (role === "SHG_MEMBER" && (!occupation || !VALID_OCCUPATIONS.includes(occupation))) {
     errors.push("A valid occupation must be selected.");
+  }
+  if (role === "BUYER" && isBlank(phone)) {
+    errors.push("Phone number is required.");
+  } else if (!isBlank(phone) && !WHATSAPP_REGEX.test(normalizeWhatsappNumber(phone))) {
+    errors.push("Enter a valid 10-digit Indian mobile number.");
   }
 
   return errors;
@@ -63,17 +73,16 @@ export const validateLoginInput = ({ email, password }) => {
 };
 
 
-// Validates a profile update request.
-// Unlike onboarding, ALL fields are optional here — user may update
-// just one field (e.g. only "bio") without sending the rest.
-// We only check the type/shape of fields that are actually present.
-export function validateProfileUpdateInput({ name, shgName, district, state, occupation }) {
+// Validates a profile update request (partial: only fields that are present).
+// BUYER: shgName/occupation are ignored by the controller, and phone cannot be cleared.
+// SHG_MEMBER: phone is optional; null or "" clears it.
+export function validateProfileUpdateInput({ name, shgName, district, state, occupation, phone }, { role } = {}) {
   const errors = [];
 
   if (name !== undefined && (typeof name !== "string" || name.trim().length < 2)) {
     errors.push("Name must be at least 2 characters long.");
   }
-  if (shgName !== undefined && (typeof shgName !== "string" || shgName.trim().length < 2)) {
+  if (role !== "BUYER" && shgName !== undefined && (typeof shgName !== "string" || shgName.trim().length < 2)) {
     errors.push("SHG name must be at least 2 characters long.");
   }
   if (district !== undefined && typeof district !== "string") {
@@ -82,8 +91,15 @@ export function validateProfileUpdateInput({ name, shgName, district, state, occ
   if (state !== undefined && typeof state !== "string") {
     errors.push("State must be text.");
   }
-  if (occupation !== undefined && !VALID_OCCUPATIONS.includes(occupation)) {
+  if (role !== "BUYER" && occupation !== undefined && !VALID_OCCUPATIONS.includes(occupation)) {
     errors.push("Invalid occupation selected.");
+  }
+  if (phone !== undefined) {
+    if (isBlank(phone)) {
+      if (role === "BUYER") errors.push("Phone number is required.");
+    } else if (!WHATSAPP_REGEX.test(normalizeWhatsappNumber(phone))) {
+      errors.push("Enter a valid 10-digit Indian mobile number.");
+    }
   }
 
   return errors;
@@ -290,4 +306,85 @@ export function validateInquiryInput(body = {}) {
 
 export function validateInquiryStatus(status) {
   return INQUIRY_STATUSES.includes(status) ? [] : ["Status must be NEW, CONTACTED or CLOSED."];
+}
+
+// ---------- Buy requests ----------
+
+export const BUY_REQUEST_STATUSES = ["OPEN", "CLOSED"];
+export const BUY_REQUEST_MAX_LIMIT = 24;
+export const BUY_REQUEST_MAX_OPEN = 20;
+
+const DATE_PREFIX_REGEX = /^(\d{4})-(\d{2})-(\d{2})(?:$|T)/;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+// Start of the current UTC day. `neededBy` is stored as UTC midnight of the chosen date.
+export function startOfTodayUtc(now = new Date()) {
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+}
+
+// "2026-12-20" or an ISO datetime -> UTC midnight of that calendar date; invalid -> null.
+// The date part is taken as written, so the client's calendar day is kept.
+export function parseNeededBy(value) {
+  if (typeof value !== "string") return null;
+  const match = DATE_PREFIX_REGEX.exec(value.trim());
+  if (!match) return null;
+  if (value.trim().length > 10 && Number.isNaN(Date.parse(value.trim()))) return null;
+  const [, y, m, d] = match.map(Number);
+  const date = new Date(Date.UTC(y, m - 1, d));
+  if (date.getUTCFullYear() !== y || date.getUTCMonth() !== m - 1 || date.getUTCDate() !== d) return null;
+  return date;
+}
+
+export function validateBuyRequestInput(body = {}, { now = new Date() } = {}) {
+  const { title, description, category, quantity, unit, district, state, neededBy } = body;
+  const errors = [];
+
+  checkText(errors, title, { label: "Title", min: 5, max: 100, required: true });
+  checkText(errors, description, { label: "Description", min: 10, max: 1000, required: true });
+  if (!VALID_OCCUPATIONS.includes(category)) {
+    errors.push("A valid category must be selected.");
+  }
+  checkInteger(errors, quantity, { label: "Quantity", min: 1, max: 1000000, required: true });
+  if (!PRODUCT_UNITS.includes(unit)) {
+    errors.push("A valid unit must be selected.");
+  }
+  // Omitted district/state default to the buyer's own.
+  if (isPresent(district)) checkText(errors, district, { label: "District", min: 1, max: 100, required: true });
+  if (isPresent(state)) checkText(errors, state, { label: "State", min: 1, max: 100, required: true });
+  if (!isBlank(neededBy)) {
+    const date = parseNeededBy(neededBy);
+    const today = startOfTodayUtc(now);
+    if (!date) errors.push("Needed-by date must be a valid date (YYYY-MM-DD).");
+    else if (date < today) errors.push("Needed-by date cannot be in the past.");
+    else if (date.getTime() > today.getTime() + 365 * DAY_MS) errors.push("Needed-by date must be within one year.");
+  }
+
+  return errors;
+}
+
+export function validateBuyRequestStatus(status) {
+  return BUY_REQUEST_STATUSES.includes(status) ? [] : ["Status must be OPEN or CLOSED."];
+}
+
+export function validateBuyRequestQuery(query = {}) {
+  const { q, category, state, district, page, limit } = query;
+  const errors = [];
+
+  checkQueryText(errors, q, "Search text", 100);
+  checkQueryText(errors, state, "State", 100);
+  checkQueryText(errors, district, "District", 100);
+  if (category !== undefined && category !== "" && !VALID_OCCUPATIONS.includes(category)) {
+    errors.push("A valid category must be selected.");
+  }
+  if (page !== undefined && page !== "" && toPositiveInt(page) === null) {
+    errors.push("Page must be a whole number of at least 1.");
+  }
+  if (limit !== undefined && limit !== "") {
+    const n = toPositiveInt(limit);
+    if (n === null || n > BUY_REQUEST_MAX_LIMIT) {
+      errors.push(`Limit must be a whole number between 1 and ${BUY_REQUEST_MAX_LIMIT}.`);
+    }
+  }
+
+  return errors;
 }
