@@ -76,5 +76,29 @@
     "noDate": "कोई तारीख नहीं",
     "close": "बंद करें",
     "reopen": "फिर खोलें"
+  },
+  "demo": {
+    "title": "डेमो डेटा",
+    "description": "प्रस्तुति के लिए बनाए गए नमूना खाते, दुकानें, सामान और माँगें (ईमेल @demo-lms.in पर खत्म)। असली उपयोगकर्ताओं को कभी नहीं छुआ जाता।",
+    "loading": "लोड हो रहा है...",
+    "counts": {
+      "users": "उपयोगकर्ता",
+      "shops": "दुकानें",
+      "products": "सामान",
+      "images": "फ़ोटो",
+      "inquiries": "पूछताछ",
+      "buyRequests": "खरीद की माँगें",
+      "enrollments": "नामांकन",
+      "posts": "पोस्ट"
+    },
+    "deleteAll": "सारा डेमो डेटा हटाएँ",
+    "confirmWarning": "इससे {users} डेमो खाते और उनकी सारी दुकानें, सामान, फ़ोटो, पूछताछ, माँगें और पोस्ट हमेशा के लिए हट जाएँगी।",
+    "confirmLabel": "पक्का करने के लिए {word} लिखें",
+    "confirmDelete": "हमेशा के लिए हटाएँ",
+    "deleting": "हटाया जा रहा है...",
+    "cancel": "रद्द करें",
+    "deletedResult": "हटाए गए: {users} उपयोगकर्ता, {shops} दुकानें, {products} सामान, {images} फ़ोटो, {inquiries} पूछताछ, {buyRequests} खरीद की माँगें, {enrollments} नामांकन और {posts} पोस्ट।",
+    "empty": "कोई डेमो डेटा नहीं",
+    "emptyHint": "इसे फिर से जोड़ने के लिए Backend/ में <code>node scripts/seedDemoData.js</code> चलाएँ।"
   }
 }

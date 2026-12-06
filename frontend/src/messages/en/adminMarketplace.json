@@ -76,5 +76,29 @@
     "noDate": "No date",
     "close": "Close",
     "reopen": "Reopen"
+  },
+  "demo": {
+    "title": "Demo data",
+    "description": "Sample accounts, shops, products and requests made for presentations (emails ending in @demo-lms.in). Real users are never touched.",
+    "loading": "Loading...",
+    "counts": {
+      "users": "Users",
+      "shops": "Shops",
+      "products": "Products",
+      "images": "Photos",
+      "inquiries": "Inquiries",
+      "buyRequests": "Buy requests",
+      "enrollments": "Enrollments",
+      "posts": "Posts"
+    },
+    "deleteAll": "Delete all demo data",
+    "confirmWarning": "This permanently deletes {users} demo accounts with all their shops, products, photos, inquiries, requests and posts.",
+    "confirmLabel": "Type {word} to confirm",
+    "confirmDelete": "Delete permanently",
+    "deleting": "Deleting...",
+    "cancel": "Cancel",
+    "deletedResult": "Deleted {users} users, {shops} shops, {products} products, {images} photos, {inquiries} inquiries, {buyRequests} buy requests, {enrollments} enrollments and {posts} posts.",
+    "empty": "No demo data",
+    "emptyHint": "Run <code>node scripts/seedDemoData.js</code> in Backend/ to add it again."
   }
 }

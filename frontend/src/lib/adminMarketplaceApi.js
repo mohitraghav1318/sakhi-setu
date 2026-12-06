@@ -29,3 +29,8 @@ export const setSellerStatus = (id, status) => patchStatus(`${BASE}/sellers/${en
 export const setProductStatus = (id, status) => patchStatus(`${BASE}/products/${encodeURIComponent(id)}`, status);
 // status: OPEN | CLOSED
 export const setBuyRequestStatus = (id, status) => patchStatus(`${BASE}/buy-requests/${encodeURIComponent(id)}`, status);
+
+// Demo data (users with an @demo-lms.in email): counts → { users, shops, products, images, inquiries,
+// buyRequests, enrollments, posts, comments }; delete → { deleted: <same counts> }.
+export const getDemoDataCounts = () => apiFetch(`${BASE}/demo-data`, { method: "GET" });
+export const deleteDemoData = () => apiFetch(`${BASE}/demo-data`, { method: "DELETE" });

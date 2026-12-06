@@ -18,6 +18,7 @@ import {
   setProductStatus,
   setSellerStatus,
 } from "../services/adminMarketplace.service.js";
+import { deleteDemoData, getDemoDataCounts } from "../services/demoData.service.js";
 
 function parseId(value, label) {
   const id = toPositiveInt(value);
@@ -92,4 +93,15 @@ export const patchBuyRequest = asyncHandler(async (req, res) => {
   assertValid(validateStatusValue(status, BUY_REQUEST_STATUSES));
   const request = await setBuyRequestStatus(requestId, status);
   return res.status(200).json({ success: true, data: request });
+});
+
+// Demo data (users with an @demo-lms.in email, created by scripts/seedDemoData.js).
+export const getDemoData = asyncHandler(async (req, res) => {
+  const counts = await getDemoDataCounts();
+  return res.status(200).json({ success: true, data: counts });
+});
+
+export const removeDemoData = asyncHandler(async (req, res) => {
+  const deleted = await deleteDemoData();
+  return res.status(200).json({ success: true, data: { deleted } });
 });

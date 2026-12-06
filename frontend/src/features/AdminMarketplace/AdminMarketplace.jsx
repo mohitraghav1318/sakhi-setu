@@ -13,6 +13,7 @@ import StatsCards from "./components/StatsCards";
 import SellersTab from "./components/SellersTab";
 import ProductsTab from "./components/ProductsTab";
 import BuyRequestsTab from "./components/BuyRequestsTab";
+import DemoDataCard from "./components/DemoDataCard";
 import styles from "./AdminMarketplace.module.scss";
 
 const PANELS = { sellers: SellersTab, products: ProductsTab, buyRequests: BuyRequestsTab };
@@ -23,6 +24,7 @@ export default function AdminMarketplace() {
   const isAdmin = user?.role === "ADMIN";
   const [tab, setTab] = useState("sellers");
   const [statsReload, setStatsReload] = useState(0);
+  const [listReload, setListReload] = useState(0);
   const stats = useMarketplaceStats({ enabled: isAdmin, reloadKey: statsReload });
 
   if (isLoading) {
@@ -79,9 +81,16 @@ export default function AdminMarketplace() {
         </div>
 
         <section id="admin-market-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
-          {/* key: each tab starts with fresh filters */}
-          <Panel key={tab} onChanged={() => setStatsReload((n) => n + 1)} />
+          {/* key: each tab starts with fresh filters; a demo-data delete remounts it too */}
+          <Panel key={`${tab}-${listReload}`} onChanged={() => setStatsReload((n) => n + 1)} />
         </section>
+
+        <DemoDataCard
+          onDeleted={() => {
+            setStatsReload((n) => n + 1);
+            setListReload((n) => n + 1);
+          }}
+        />
       </div>
     </main>
   );
