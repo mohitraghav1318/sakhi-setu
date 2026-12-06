@@ -1,0 +1,149 @@
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem 1.1rem;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border-top: 4px solid var(--color-leaf);
+
+  @media (min-width: 640px) {
+    padding: 1.5rem;
+  }
+}
+
+.title {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--color-indigo-deep);
+}
+
+.buttons {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 56px;
+  padding: 0 1rem;
+  border-radius: var(--radius-md);
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.whatsapp {
+  background: var(--color-leaf);
+  color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.call {
+  border: 2px solid var(--color-indigo);
+  color: var(--color-indigo);
+  background: var(--color-surface);
+  font-size: 1rem;
+}
+
+.noPhone {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  line-height: 1.5;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.formTitle {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--color-indigo-deep);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.textarea {
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface);
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--color-ink);
+  resize: vertical;
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-indigo);
+    box-shadow: 0 0 0 3px rgba(36, 68, 107, 0.12);
+  }
+}
+
+.textareaError {
+  border-color: var(--color-error);
+}
+
+.counter {
+  align-self: flex-end;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.error {
+  font-size: 0.8rem;
+  color: var(--color-error);
+}
+
+// Visually hidden by moving it off-screen. Not display:none, so naive bots still fill it.
+.offscreen {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-leaf) 10%, var(--color-surface));
+  color: var(--color-leaf);
+}
+
+.successTitle {
+  font-size: 1.15rem;
+  color: var(--color-indigo-deep);
+}
+
+.successText {
+  margin: 0;
+  color: var(--color-ink);
+}

@@ -45,3 +45,13 @@ export function uploadProductImages(productId, files) {
 export function deleteProductImage(productId, imageId) {
   return apiFetch(`${BASE}/products/${productId}/images/${imageId}`, { method: "DELETE" });
 }
+
+// Inquiry inbox (Phase 3a). status: "NEW" | "CONTACTED" | "CLOSED" | "" (all).
+export function listMyInquiries(status) {
+  const qs = status ? `?status=${encodeURIComponent(status)}` : "";
+  return apiFetch(`${BASE}/inquiries${qs}`, { method: "GET" });
+}
+
+export function updateInquiryStatus(inquiryId, status) {
+  return apiFetch(`${BASE}/inquiries/${inquiryId}`, { method: "PATCH", body: JSON.stringify({ status }) });
+}

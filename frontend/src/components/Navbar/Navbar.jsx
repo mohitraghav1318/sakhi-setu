@@ -10,6 +10,7 @@ import { useAuth } from "@/context/AuthContext";
 export default function Navbar() {
   const t = useTranslations("common");
   const tShop = useTranslations("myShop");
+  const tMarket = useTranslations("marketplace");
   const { user, isLoading, logout } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
@@ -49,6 +50,10 @@ export default function Navbar() {
 
           <Link href="/courses" className={styles.navLink}>
             {t("courses")}
+          </Link>
+
+          <Link href="/marketplace" className={styles.navLink}>
+            {tMarket("nav")}
           </Link>
 
           {!isLoading && (
@@ -141,6 +146,9 @@ export default function Navbar() {
             </Link>
             <Link href="/courses" className={styles.drawerLink} onClick={closeMenu}>
               {t("courses")}
+            </Link>
+            <Link href="/marketplace" className={styles.drawerLink} onClick={closeMenu}>
+              {tMarket("nav")}
             </Link>
 
             {user && (

@@ -1,0 +1,65 @@
+.page {
+  min-height: 100vh;
+  padding: 1rem 0.75rem 4rem;
+  background: var(--color-bg);
+
+  @media (min-width: 640px) {
+    padding: 2rem 1.5rem 4rem;
+  }
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: var(--color-indigo-deep);
+
+  @media (min-width: 640px) {
+    font-size: 2rem;
+  }
+}
+
+.pitch {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+  opacity: 0.85;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.count {
+  margin: 0;
+  font-weight: 600;
+  color: var(--color-indigo);
+}
+
+.more {
+  max-width: 360px;
+  width: 100%;
+  margin: 0.75rem auto 0;
+
+  button {
+    min-height: 52px;
+    font-size: 1.05rem;
+  }
+}

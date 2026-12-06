@@ -66,3 +66,17 @@
   color: var(--color-indigo-deep);
   font-weight: 700;
 }
+
+.messages {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.3rem;
+  margin-top: 0.2rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-alta);
+  color: var(--color-surface);
+  font-size: 0.85rem;
+  font-weight: 700;
+}

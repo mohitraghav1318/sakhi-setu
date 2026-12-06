@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { ArrowRight, Store } from "lucide-react";
+import { ArrowRight, MessageSquare, Store } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useMyShopCard } from "./hooks/useMyShopCard";
 import styles from "./MyShopCard.module.scss";
@@ -9,6 +9,7 @@ import styles from "./MyShopCard.module.scss";
 // Dashboard entry point to /my-shop (SHG_MEMBER only; the parent decides).
 export default function MyShopCard() {
   const t = useTranslations("myShop.dashboardCard");
+  const tMarket = useTranslations("marketplace.dashboardCard");
   const { profile, isLoading } = useMyShopCard();
 
   let text = t("start");
@@ -30,6 +31,12 @@ export default function MyShopCard() {
         <span className={styles.label}>{t("title")}</span>
         <strong className={styles.name}>{isLoading ? "..." : profile?.shopName || text}</strong>
         {!isLoading && profile && <span className={styles.sub}>{text}</span>}
+        {!isLoading && profile?.newInquiryCount > 0 && (
+          <span className={styles.messages}>
+            <MessageSquare size={14} aria-hidden="true" />
+            {tMarket("newMessages", { count: profile.newInquiryCount })}
+          </span>
+        )}
       </span>
       <span className={styles.cta}>
         {cta}

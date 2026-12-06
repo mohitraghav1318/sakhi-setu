@@ -39,3 +39,31 @@ export function countProducts(products) {
   const hidden = products.filter((p) => p.status === "HIDDEN").length;
   return { total: products.length, active: products.length - hidden, hidden };
 }
+
+// ---- Inquiry inbox (Phase 3b) ----
+export const INQUIRY_FILTERS = ["", "NEW", "CONTACTED", "CLOSED"]; // "" = all
+
+// The one action offered for each status: NEW → contacted, CONTACTED → closed, CLOSED → reopen (NEW).
+export const INQUIRY_ACTION = {
+  NEW: { next: "CONTACTED", labelKey: "markContacted" },
+  CONTACTED: { next: "CLOSED", labelKey: "close" },
+  CLOSED: { next: "NEW", labelKey: "reopen" },
+};
+
+const UNITS = [
+  ["year", 365 * 24 * 3600],
+  ["month", 30 * 24 * 3600],
+  ["day", 24 * 3600],
+  ["hour", 3600],
+  ["minute", 60],
+];
+
+// "2 hours ago" / "2 घंटे पहले". `now` is passed in (ms) so rendering stays pure.
+export function relativeTime(date, now, locale) {
+  const seconds = Math.round((new Date(date).getTime() - now) / 1000);
+  const rtf = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
+  for (const [unit, size] of UNITS) {
+    if (Math.abs(seconds) >= size) return rtf.format(Math.trunc(seconds / size), unit);
+  }
+  return rtf.format(0, "second");
+}
