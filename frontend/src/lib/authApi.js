@@ -1,10 +1,15 @@
 import { apiFetch } from "./api";
 
-// NOTE: adjust these paths if your Express routes differ
-export function registerUser({ name, email, password, shgName, district, state, occupation }) {
+// role: "SHG_MEMBER" (default) | "BUYER". A buyer sends no shgName/occupation
+// and must send a phone; for an SHG member the phone is optional.
+export function registerUser({ role = "SHG_MEMBER", name, email, password, phone, shgName, district, state, occupation }) {
+  const body =
+    role === "BUYER"
+      ? { role, name, email, password, phone, district, state }
+      : { role, name, email, password, shgName, district, state, occupation, ...(phone ? { phone } : {}) };
   return apiFetch("/api/auth/register", {
     method: "POST",
-    body: JSON.stringify({ name, email, password, shgName, district, state, occupation }),
+    body: JSON.stringify(body),
   });
 }
 

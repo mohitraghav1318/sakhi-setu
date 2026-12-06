@@ -21,3 +21,67 @@
   color: var(--color-indigo);
   font-weight: 600;
 }
+
+// Role choice cards at the top of the form.
+.roles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.roleCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 140px;
+  padding: 0.9rem 0.6rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  text-align: center;
+  transition: border-color 0.15s ease, background 0.15s ease;
+
+  &:hover {
+    border-color: var(--color-indigo);
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(36, 68, 107, 0.35);
+    outline-offset: 2px;
+  }
+}
+
+.roleCardActive {
+  border-color: var(--color-marigold);
+  background: color-mix(in srgb, var(--color-marigold) 12%, var(--color-surface));
+  box-shadow: var(--shadow-sm);
+
+  .roleIcon {
+    background: var(--color-marigold);
+  }
+}
+
+.roleIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  color: var(--color-indigo-deep);
+}
+
+.roleTitle {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--color-indigo-deep);
+}
+
+.roleText {
+  font-size: 0.82rem;
+  line-height: 1.35;
+  opacity: 0.8;
+}

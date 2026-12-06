@@ -9,7 +9,9 @@
     "shgName": "SHG (Self-Help Group) Name",
     "district": "District",
     "state": "State",
-    "occupation": "Occupation"
+    "occupation": "Occupation",
+    "phone": "Mobile number",
+    "phoneOptional": "Mobile number (optional)"
   },
   "placeholders": {
     "name": "Enter your full name",
@@ -18,7 +20,8 @@
     "shgName": "Enter your SHG name",
     "district": "Enter your district",
     "state": "Select your state",
-    "occupation": "Select your occupation"
+    "occupation": "Select your occupation",
+    "phone": "10-digit number"
   },
   "errors": {
     "nameRequired": "Name is required",
@@ -31,11 +34,25 @@
     "shgNameMinLength": "SHG name must be at least 2 characters",
     "districtRequired": "District is required",
     "stateRequired": "State is required",
-    "occupationRequired": "Occupation is required"
+    "occupationRequired": "Occupation is required",
+    "phoneRequired": "Mobile number is required",
+    "phoneInvalid": "Enter a valid 10-digit mobile number (starting with 6, 7, 8 or 9)"
   },
   "submitLabel": "Create account",
   "footer": {
     "text": "Already have an account?",
     "linkLabel": "Log in"
-  }
+  },
+  "roles": {
+    "label": "Who are you?",
+    "memberTitle": "I am an SHG member",
+    "memberText": "Learn skills and sell your products",
+    "buyerTitle": "I want to buy products",
+    "buyerText": "Post what you need, SHGs contact you"
+  },
+  "hints": {
+    "phoneBuyer": "SHG women will call or WhatsApp you on this number.",
+    "phoneMember": "You can add it later too."
+  },
+  "submitLabelBuyer": "Create buyer account"
 }

@@ -1,0 +1,124 @@
+.info {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+
+  @media (min-width: 680px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.infoCard {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.infoIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--color-leaf) 14%, transparent);
+  color: var(--color-leaf);
+}
+
+.infoMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.infoLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+}
+
+.infoValue {
+  font-size: 1.05rem;
+  color: var(--color-indigo-deep);
+  overflow-wrap: anywhere;
+}
+
+.requests {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.1rem 1.25rem;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border-left: 5px solid var(--color-marigold);
+}
+
+.requestsIcon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-marigold) 20%, transparent);
+  color: var(--color-indigo-deep);
+}
+
+.requestsMeta {
+  flex: 1;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.requestsLabel {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-marigold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.requestsCount {
+  font-size: 1.15rem;
+  color: var(--color-indigo-deep);
+}
+
+.viewAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  align-self: flex-start;
+  min-height: 32px;
+  color: var(--color-indigo);
+  font-weight: 600;
+}
+
+.postBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 52px;
+  padding: 0 1.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-marigold);
+  color: var(--color-indigo-deep);
+  font-weight: 800;
+  width: 100%;
+
+  @media (min-width: 640px) {
+    width: auto;
+  }
+}

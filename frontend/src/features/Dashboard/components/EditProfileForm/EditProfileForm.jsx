@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { X, UserCheck } from "lucide-react";
 import SearchableSelect from "@/components/SearchableSelect/SearchableSelect";
+import Input from "@/components/Input/Input";
 import { OCCUPATION_KEYS, STATE_KEYS } from "@/features/Auth/Register/data/register.data";
 import { EDIT_PROFILE_FIELDS } from "./data/editProfileFields";
 import { useEditProfileForm } from "./hooks/useEditProfileForm";
@@ -13,7 +14,11 @@ export default function EditProfileForm({ user, onSuccess, onCancel }) {
   const t = useTranslations("dashboard");
   const tStates = useTranslations("states");
   const tOccupations = useTranslations("occupations");
-  const { formValues, handleChange, handleSubmit, isSaving, error } = useEditProfileForm(user, onSuccess);
+  const tBuyer = useTranslations("buyRequests.dashboard");
+  const { isBuyer, formValues, fieldErrors, handleChange, handleSubmit, isSaving, error } = useEditProfileForm(
+    user,
+    onSuccess,
+  );
 
   const stateOptions = STATE_KEYS.map((key) => ({
     value: key,
@@ -57,7 +62,9 @@ export default function EditProfileForm({ user, onSuccess, onCancel }) {
               <h2 id="modal-title" className={styles.modalTitle}>
                 {t("editProfile.modalTitle")}
               </h2>
-              <p className={styles.modalSubtitle}>{t("editProfile.modalSubtitle")}</p>
+              <p className={styles.modalSubtitle}>
+                {isBuyer ? tBuyer("editSubtitle") : t("editProfile.modalSubtitle")}
+              </p>
             </div>
           </div>
           <button
@@ -71,7 +78,51 @@ export default function EditProfileForm({ user, onSuccess, onCancel }) {
           </button>
         </div>
 
-        <form className={styles.form} onSubmit={handleSubmit}>
+        <form className={styles.form} onSubmit={handleSubmit} noValidate={isBuyer}>
+          {isBuyer ? (
+            <div className={styles.fieldsGrid}>
+              <Input
+                name="name"
+                label={tBuyer("name")}
+                placeholder={tBuyer("namePlaceholder")}
+                value={formValues.name}
+                onChange={(e) => handleChange("name", e.target.value)}
+                error={fieldErrors.name}
+                required
+              />
+              <Input
+                name="phone"
+                label={tBuyer("phone")}
+                type="tel"
+                inputMode="numeric"
+                prefix="+91"
+                placeholder={tBuyer("phonePlaceholder")}
+                value={formValues.phone}
+                onChange={(e) => handleChange("phone", e.target.value)}
+                error={fieldErrors.phone}
+                required
+              />
+              <Input
+                name="district"
+                label={t("profile.district")}
+                placeholder={t("editProfile.districtPlaceholder")}
+                value={formValues.district}
+                onChange={(e) => handleChange("district", e.target.value)}
+                error={fieldErrors.district}
+                required
+              />
+              <SearchableSelect
+                name="state"
+                label={t("profile.state")}
+                placeholder={t("editProfile.statePlaceholder")}
+                required
+                value={formValues.state}
+                onChange={(value) => handleChange("state", value)}
+                options={stateOptions}
+                error={fieldErrors.state}
+              />
+            </div>
+          ) : (
           <div className={styles.fieldsGrid}>
             {EDIT_PROFILE_FIELDS.map((field) =>
               field.type === "state" || field.type === "occupation" ? (
@@ -102,6 +153,7 @@ export default function EditProfileForm({ user, onSuccess, onCancel }) {
               )
             )}
           </div>
+          )}
 
           {error && <p className={styles.errorText} role="alert">{error}</p>}
 

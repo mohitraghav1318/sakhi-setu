@@ -2,7 +2,7 @@
 
 import styles from "./Input.module.scss";
 
-// `prefix` (e.g. "+91", "₹"), `hint`, `inputMode`, `maxLength`, `min`, `step`
+// `prefix` (e.g. "+91", "₹"), `hint`, `inputMode`, `maxLength`, `min`, `max`, `step`
 // and `disabled` are optional; without them the input renders as before.
 export default function Input({
   label,
@@ -19,6 +19,7 @@ export default function Input({
   inputMode,
   maxLength,
   min,
+  max,
   step,
   disabled = false,
 }) {
@@ -37,6 +38,7 @@ export default function Input({
       inputMode={inputMode}
       maxLength={maxLength}
       min={min}
+      max={max}
       step={step}
       disabled={disabled}
       className={`${styles.input} ${prefix ? styles.inputWithPrefix : ""} ${error ? styles.inputError : ""}`}

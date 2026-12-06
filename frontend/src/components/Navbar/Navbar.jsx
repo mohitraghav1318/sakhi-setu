@@ -11,7 +11,10 @@ export default function Navbar() {
   const t = useTranslations("common");
   const tShop = useTranslations("myShop");
   const tMarket = useTranslations("marketplace");
+  const tBuy = useTranslations("buyRequests.nav");
   const { user, isLoading, logout } = useAuth();
+  // Buyers only use the marketplace and their requests (no courses, no shop).
+  const isBuyer = user?.role === "BUYER";
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
 
@@ -48,9 +51,11 @@ export default function Navbar() {
         <div className={styles.desktopActions}>
           <LanguageSwitcher />
 
-          <Link href="/courses" className={styles.navLink}>
-            {t("courses")}
-          </Link>
+          {!isBuyer && (
+            <Link href="/courses" className={styles.navLink}>
+              {t("courses")}
+            </Link>
+          )}
 
           <Link href="/marketplace" className={styles.navLink}>
             {tMarket("nav")}
@@ -59,13 +64,23 @@ export default function Navbar() {
           {!isLoading && (
             user ? (
               <div className={styles.userSection}>
+                {isBuyer && (
+                  <Link href="/buy-requests/mine" className={styles.navLink}>
+                    {tBuy("mine")}
+                  </Link>
+                )}
                 <Link href="/dashboard" className={styles.navLink}>
                   {t("dashboard")}
                 </Link>
                 {user.role === "SHG_MEMBER" && (
-                  <Link href="/my-shop" className={styles.navLink}>
-                    {tShop("nav")}
-                  </Link>
+                  <>
+                    <Link href="/buy-requests" className={styles.navLink}>
+                      {tBuy("board")}
+                    </Link>
+                    <Link href="/my-shop" className={styles.navLink}>
+                      {tShop("nav")}
+                    </Link>
+                  </>
                 )}
                 {user.role === "ADMIN" && (
                   <Link href="/admin/courses" className={styles.adminBadge}>
@@ -144,22 +159,34 @@ export default function Navbar() {
             <Link href="/" className={styles.drawerLink} onClick={closeMenu}>
               Home
             </Link>
-            <Link href="/courses" className={styles.drawerLink} onClick={closeMenu}>
-              {t("courses")}
-            </Link>
+            {!isBuyer && (
+              <Link href="/courses" className={styles.drawerLink} onClick={closeMenu}>
+                {t("courses")}
+              </Link>
+            )}
             <Link href="/marketplace" className={styles.drawerLink} onClick={closeMenu}>
               {tMarket("nav")}
             </Link>
 
             {user && (
               <>
+                {isBuyer && (
+                  <Link href="/buy-requests/mine" className={styles.drawerLink} onClick={closeMenu}>
+                    {tBuy("mine")}
+                  </Link>
+                )}
                 <Link href="/dashboard" className={styles.drawerLink} onClick={closeMenu}>
                   {t("dashboard")}
                 </Link>
                 {user.role === "SHG_MEMBER" && (
-                  <Link href="/my-shop" className={styles.drawerLink} onClick={closeMenu}>
-                    {tShop("nav")}
-                  </Link>
+                  <>
+                    <Link href="/buy-requests" className={styles.drawerLink} onClick={closeMenu}>
+                      {tBuy("board")}
+                    </Link>
+                    <Link href="/my-shop" className={styles.drawerLink} onClick={closeMenu}>
+                      {tShop("nav")}
+                    </Link>
+                  </>
                 )}
                 {user.role === "ADMIN" && (
                   <Link href="/admin/courses" className={styles.drawerLink} onClick={closeMenu}>

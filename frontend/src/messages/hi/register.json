@@ -9,7 +9,9 @@
     "shgName": "स्वयं सहायता समूह (SHG) का नाम",
     "district": "ज़िला",
     "state": "राज्य",
-    "occupation": "व्यवसाय"
+    "occupation": "व्यवसाय",
+    "phone": "मोबाइल नंबर",
+    "phoneOptional": "मोबाइल नंबर (ज़रूरी नहीं)"
   },
   "placeholders": {
     "name": "अपना पूरा नाम दर्ज करें",
@@ -18,7 +20,8 @@
     "shgName": "अपने SHG का नाम दर्ज करें",
     "district": "अपना ज़िला दर्ज करें",
     "state": "अपना राज्य चुनें",
-    "occupation": "अपना व्यवसाय चुनें"
+    "occupation": "अपना व्यवसाय चुनें",
+    "phone": "10 अंक का नंबर"
   },
   "errors": {
     "nameRequired": "नाम आवश्यक है",
@@ -31,11 +34,25 @@
     "shgNameMinLength": "SHG का नाम कम से कम 2 अक्षरों का होना चाहिए",
     "districtRequired": "ज़िला आवश्यक है",
     "stateRequired": "राज्य चुनना आवश्यक है",
-    "occupationRequired": "व्यवसाय चुनना आवश्यक है"
+    "occupationRequired": "व्यवसाय चुनना आवश्यक है",
+    "phoneRequired": "मोबाइल नंबर ज़रूरी है",
+    "phoneInvalid": "सही 10 अंक का मोबाइल नंबर डालें (6, 7, 8 या 9 से शुरू)"
   },
   "submitLabel": "खाता बनाएं",
   "footer": {
     "text": "क्या आपके पास पहले से खाता है?",
     "linkLabel": "लॉग इन करें"
-  }
+  },
+  "roles": {
+    "label": "आप कौन हैं?",
+    "memberTitle": "मैं SHG सदस्य हूं",
+    "memberText": "हुनर सीखें और अपना सामान बेचें",
+    "buyerTitle": "मुझे सामान खरीदना है",
+    "buyerText": "अपनी माँग डालें, SHG आपसे बात करेंगी"
+  },
+  "hints": {
+    "phoneBuyer": "SHG की महिलाएं इसी नंबर पर आपको फ़ोन या व्हाट्सऐप करेंगी।",
+    "phoneMember": "बाद में भी डाल सकती हैं।"
+  },
+  "submitLabelBuyer": "खरीदार खाता बनाएं"
 }

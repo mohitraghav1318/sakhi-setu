@@ -28,17 +28,21 @@ export default function CourseDetail({ courseId }) {
   const t = useTranslations("courses");
   const tCommunity = useTranslations("community");
   const tOccupations = useTranslations("occupations");
+  const tBuyer = useTranslations("buyRequests.courses");
   const router = useRouter();
   const pathname = usePathname();
   const { course, isLoading, error } = useCourseDetail(courseId);
   const { user, isLoading: isAuthLoading } = useAuth();
+  // Buyers can browse courses but cannot enroll (the API answers 403), so the
+  // enrollment status is never loaded for them.
+  const isBuyer = user?.role === "BUYER";
   const {
     isEnrolled,
     isLoading: isEnrollmentLoading,
     isMutating,
     error: enrollmentError,
     toggleEnrollment,
-  } = useCourseEnrollment(courseId, !isAuthLoading && Boolean(user));
+  } = useCourseEnrollment(courseId, !isAuthLoading && Boolean(user) && !isBuyer);
   const [selectedLessonId, setSelectedLessonId] = useState(null);
 
   const lessons = useMemo(
@@ -139,6 +143,11 @@ export default function CourseDetail({ courseId }) {
                 <div className={styles.adminNotice}>
                   <ShieldAlert size={18} />
                   <span>{t("detail.adminEnrollHint")}</span>
+                </div>
+              ) : isBuyer ? (
+                <div className={styles.adminNotice} data-testid="buyer-course-note">
+                  <ShieldAlert size={18} />
+                  <span>{tBuyer("buyerNote")}</span>
                 </div>
               ) : (
                 <button

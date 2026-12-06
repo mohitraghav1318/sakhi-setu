@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { loginUser } from "@/lib/authApi";
 import { useAuth } from "@/context/AuthContext";
+import { landingPath } from "../../data/landing";
 
 const initialForm = { email: "", password: "" };
 
@@ -41,8 +42,8 @@ export function useLogin({ redirectTo } = {}) {
     setIsSubmitting(true);
     try {
       await loginUser(form);
-      await refreshUser();
-      router.push(redirectTo || "/dashboard");
+      const user = await refreshUser();
+      router.push(landingPath(user, redirectTo));
     } catch (err) {
       setFormError(err.message);
     } finally {

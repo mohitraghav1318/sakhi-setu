@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { ExternalLink, MapPin, MessageSquare, Package, PackageOpen, Pencil, Plus, ShieldAlert, Store } from "lucide-react";
+import { ClipboardList, ExternalLink, MapPin, MessageSquare, Package, PackageOpen, Pencil, Plus, ShieldAlert, Store } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import FormMessage from "@/components/FormMessage/FormMessage";
 import ShopForm from "../ShopForm/ShopForm";
@@ -11,6 +11,7 @@ import StatusScreen from "../StatusScreen/StatusScreen";
 import ApiErrorMessage from "../ApiErrorMessage/ApiErrorMessage";
 import Inbox from "../Inbox/Inbox";
 import { shopPath } from "@/features/Marketplace/data/marketplace.data";
+import { BOARD_PATH } from "@/features/BuyRequests/data/buyRequests.data";
 import { NEW_PRODUCT_PATH, countProducts } from "../../data/myShop.data";
 import { useShopManager } from "./hooks/useShopManager";
 import { useInquiryCount } from "./hooks/useInquiryCount";
@@ -21,6 +22,7 @@ export default function ShopManager({ profile, user, onProfileSaved }) {
   const tShopForm = useTranslations("myShop.shopForm");
   const tStates = useTranslations("states");
   const tInbox = useTranslations("marketplace.inbox");
+  const tBuy = useTranslations("buyRequests");
   const [isEditingShop, setIsEditingShop] = useState(false);
   const [tab, setTab] = useState("products"); // products | messages
   const newCount = useInquiryCount(profile.newInquiryCount);
@@ -91,6 +93,10 @@ export default function ShopManager({ profile, user, onProfileSaved }) {
         <Link href={shopPath(profile.id)} className={styles.publicLink}>
           <ExternalLink size={16} aria-hidden="true" />
           {tInbox("viewPublicShop")}
+        </Link>
+        <Link href={BOARD_PATH} className={styles.publicLink}>
+          <ClipboardList size={16} aria-hidden="true" />
+          {tBuy("shopLink")}
         </Link>
       </header>
 

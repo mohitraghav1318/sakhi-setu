@@ -18,6 +18,7 @@ import {
 import EditProfileForm from "./components/EditProfileForm/EditProfileForm";
 import EnrolledCourses from "./components/EnrolledCourses/EnrolledCourses";
 import MyShopCard from "./components/MyShopCard/MyShopCard";
+import BuyerOverview from "./components/BuyerOverview/BuyerOverview";
 import { useDashboard } from "./hooks/useDashboard";
 import { useDashboardEnrollments } from "./hooks/useDashboardEnrollments";
 import { useAdminStats } from "@/features/AdminCourses/hooks/useAdminStats";
@@ -29,7 +30,7 @@ export default function Dashboard() {
     enrollments,
     isLoading: areEnrollmentsLoading,
     error: enrollmentsError,
-  } = useDashboardEnrollments(Boolean(user) && !isLoading);
+  } = useDashboardEnrollments(Boolean(user) && !isLoading && user.role !== "BUYER");
   const {
     stats,
     isLoading: statsLoading,
@@ -38,8 +39,10 @@ export default function Dashboard() {
   const [isEditing, setIsEditing] = useState(false);
 
   const isAdmin = user?.role === "ADMIN";
+  const isBuyer = user?.role === "BUYER";
 
   const t = useTranslations("dashboard");
+  const tBuyer = useTranslations("buyRequests.dashboard");
   const tStates = useTranslations("states");
   const tOccupations = useTranslations("occupations");
 
@@ -98,12 +101,12 @@ export default function Dashboard() {
                   <div className={styles.heroInfo}>
                     <div className={styles.statusPill}>
                       <span className={styles.statusDot} />
-                      {isAdmin ? "Administrator" : t("activeMember")}
+                      {isAdmin ? "Administrator" : isBuyer ? tBuyer("pill") : t("activeMember")}
                     </div>
                     <h1 className={styles.heroGreeting}>
                       {t("welcome", { name: user.name })}
                     </h1>
-                    <p className={styles.heroSubtitle}>{t("subtitle")}</p>
+                    <p className={styles.heroSubtitle}>{isBuyer ? tBuyer("subtitle") : t("subtitle")}</p>
                   </div>
                   <div className={styles.heroActions}>
                     <button
@@ -219,8 +222,11 @@ export default function Dashboard() {
                 </section>
               )}
 
-              {/* Stats Overview Grid (regular user cards) */}
-              {!isAdmin && (
+              {/* Buyer: phone, location and the My Requests card */}
+              {isBuyer && <BuyerOverview user={user} />}
+
+              {/* Stats Overview Grid (SHG member cards) */}
+              {!isAdmin && !isBuyer && (
                 <section className={styles.statsSection} aria-label={t("stats.title")}>
                   <div className={styles.statsGrid}>
                     {/* Card 1: Enrolled Courses */}
@@ -281,8 +287,8 @@ export default function Dashboard() {
               {/* My Shop entry point (SHG members only) */}
               {user.role === "SHG_MEMBER" && <MyShopCard />}
 
-              {/* Enrolled Courses (only for regular users) */}
-              {!isAdmin && (
+              {/* Enrolled Courses (SHG members only) */}
+              {!isAdmin && !isBuyer && (
                 <div className={styles.coursesContainer}>
                   <EnrolledCourses
                     enrollments={enrollments}

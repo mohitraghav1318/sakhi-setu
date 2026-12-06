@@ -5,29 +5,43 @@ import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { registerUser } from "@/lib/authApi";
 import { useAuth } from "@/context/AuthContext";
+import { PHONE_PATTERN, normalizePhone } from "@/features/Marketplace/data/marketplace.data";
+import { landingPath } from "../../data/landing";
 
 const initialForm = {
   name: "",
   email: "",
   password: "",
+  phone: "",
   shgName: "",
   district: "",
   state: "",
   occupation: "",
 };
 
-export function useRegister({ redirectTo } = {}) {
+// role: "SHG_MEMBER" | "BUYER". Validation mirrors the backend per role
+// (Phase 4a report, POST /api/auth/register).
+export function useRegister({ redirectTo, initialRole = "SHG_MEMBER" } = {}) {
   const router = useRouter();
   const { refreshUser } = useAuth();
   const tErrors = useTranslations("register.errors");
+  const [role, setRoleState] = useState(initialRole);
   const [form, setForm] = useState(initialForm);
   const [fieldErrors, setFieldErrors] = useState({});
   const [formError, setFormError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const isBuyer = role === "BUYER";
+
+  function setRole(next) {
+    setRoleState(next);
+    setFieldErrors({});
+    setFormError("");
+  }
+
   function handleChange(e) {
     const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
+    setForm((prev) => ({ ...prev, [name]: name === "phone" ? normalizePhone(value) : value }));
     setFieldErrors((prev) => ({ ...prev, [name]: "" }));
   }
 
@@ -57,10 +71,21 @@ export function useRegister({ redirectTo } = {}) {
       errors.password = tErrors("passwordMinLength");
     }
 
-    if (!form.shgName.trim()) {
-      errors.shgName = tErrors("shgNameRequired");
-    } else if (form.shgName.trim().length < 2) {
-      errors.shgName = tErrors("shgNameMinLength");
+    if (!form.phone) {
+      if (isBuyer) errors.phone = tErrors("phoneRequired");
+    } else if (!PHONE_PATTERN.test(form.phone)) {
+      errors.phone = tErrors("phoneInvalid");
+    }
+
+    if (!isBuyer) {
+      if (!form.shgName.trim()) {
+        errors.shgName = tErrors("shgNameRequired");
+      } else if (form.shgName.trim().length < 2) {
+        errors.shgName = tErrors("shgNameMinLength");
+      }
+      if (!form.occupation.trim()) {
+        errors.occupation = tErrors("occupationRequired");
+      }
     }
 
     if (!form.district.trim()) {
@@ -69,10 +94,6 @@ export function useRegister({ redirectTo } = {}) {
 
     if (!form.state.trim()) {
       errors.state = tErrors("stateRequired");
-    }
-
-    if (!form.occupation.trim()) {
-      errors.occupation = tErrors("occupationRequired");
     }
 
     return errors;
@@ -90,17 +111,21 @@ export function useRegister({ redirectTo } = {}) {
 
     setIsSubmitting(true);
     try {
-      await registerUser(form);
-      await refreshUser();
-      router.push(redirectTo || "/dashboard");
+      await registerUser({ ...form, role });
+      const user = await refreshUser();
+      router.push(landingPath(user, redirectTo));
     } catch (err) {
-      setFormError(err.message || "Registration failed");
+      // A backend validation error lists the problems in `errors`.
+      setFormError(err.errors?.length ? err.errors.join(" ") : err.message || "Registration failed");
     } finally {
       setIsSubmitting(false);
     }
   }
 
   return {
+    role,
+    setRole,
+    isBuyer,
     form,
     fieldErrors,
     formError,
