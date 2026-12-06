@@ -12,6 +12,7 @@ export default function Navbar() {
   const tShop = useTranslations("myShop");
   const tMarket = useTranslations("marketplace");
   const tBuy = useTranslations("buyRequests.nav");
+  const tAdminMarket = useTranslations("adminMarketplace");
   const { user, isLoading, logout } = useAuth();
   // Buyers only use the marketplace and their requests (no courses, no shop).
   const isBuyer = user?.role === "BUYER";
@@ -83,9 +84,14 @@ export default function Navbar() {
                   </>
                 )}
                 {user.role === "ADMIN" && (
-                  <Link href="/admin/courses" className={styles.adminBadge}>
-                    {t("adminPanel")}
-                  </Link>
+                  <>
+                    <Link href="/admin/courses" className={styles.adminBadge}>
+                      {t("adminPanel")}
+                    </Link>
+                    <Link href="/admin/marketplace" className={styles.adminBadge}>
+                      {tAdminMarket("navBadge")}
+                    </Link>
+                  </>
                 )}
                 <span className={styles.userName} title={user.name}>
                   {user.name}
@@ -189,9 +195,14 @@ export default function Navbar() {
                   </>
                 )}
                 {user.role === "ADMIN" && (
-                  <Link href="/admin/courses" className={styles.drawerLink} onClick={closeMenu}>
-                    {t("adminPanel")}
-                  </Link>
+                  <>
+                    <Link href="/admin/courses" className={styles.drawerLink} onClick={closeMenu}>
+                      {t("adminPanel")}
+                    </Link>
+                    <Link href="/admin/marketplace" className={styles.drawerLink} onClick={closeMenu}>
+                      {tAdminMarket("title")}
+                    </Link>
+                  </>
                 )}
               </>
             )}

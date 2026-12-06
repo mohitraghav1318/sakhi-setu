@@ -10,5 +10,7 @@
   "login": "लॉग इन",
   "dashboard": "डैशबोर्ड",
   "adminPanel": "एडमिन पैनल",
-  "welcomeBack": "वापसी पर स्वागत है"
+  "welcomeBack": "वापसी पर स्वागत है",
+  "search": "खोजें...",
+  "noOptions": "कोई विकल्प नहीं मिला"
 }

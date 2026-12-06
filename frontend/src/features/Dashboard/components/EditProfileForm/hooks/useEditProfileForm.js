@@ -3,10 +3,12 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { updateProfile } from "@/lib/userApi";
+import { apiErrorText } from "@/lib/translateApiError";
 import { PHONE_PATTERN, normalizePhone } from "@/features/Marketplace/data/marketplace.data";
 
 export function useEditProfileForm(user, onSuccess) {
   const tBuyer = useTranslations("buyRequests.dashboard.errors");
+  const tApi = useTranslations("apiErrors");
   const isBuyer = user.role === "BUYER";
   const [formValues, setFormValues] = useState(
     isBuyer
@@ -75,7 +77,7 @@ export function useEditProfileForm(user, onSuccess) {
       onSuccess(response.data);
     } catch (err) {
       setError(
-        err.errors?.length ? err.errors.join(" ") : err.message || "Could not save changes. Please try again.",
+        apiErrorText(err, tApi) || "Could not save changes. Please try again.",
       );
     } finally {
       setIsSaving(false);

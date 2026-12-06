@@ -3,15 +3,21 @@
 import { useEffect, useState } from "react";
 import { getAdminStats } from "@/lib/courseApi";
 
-export function useAdminStats() {
+// `enabled: false` skips the request (the endpoint is ADMIN-only; other roles get 403).
+export function useAdminStats({ enabled = true } = {}) {
   const [stats, setStats] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(enabled);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     let isCurrent = true;
 
     async function loadStats() {
+      if (!enabled) {
+        setIsLoading(false);
+        return;
+      }
+
       setIsLoading(true);
       setError(null);
 
@@ -36,7 +42,7 @@ export function useAdminStats() {
     return () => {
       isCurrent = false;
     };
-  }, []);
+  }, [enabled]);
 
   return { stats, isLoading, error };
 }

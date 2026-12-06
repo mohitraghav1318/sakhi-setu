@@ -7,6 +7,7 @@ import { registerUser } from "@/lib/authApi";
 import { useAuth } from "@/context/AuthContext";
 import { PHONE_PATTERN, normalizePhone } from "@/features/Marketplace/data/marketplace.data";
 import { landingPath } from "../../data/landing";
+import { apiErrorText } from "@/lib/translateApiError";
 
 const initialForm = {
   name: "",
@@ -25,6 +26,7 @@ export function useRegister({ redirectTo, initialRole = "SHG_MEMBER" } = {}) {
   const router = useRouter();
   const { refreshUser } = useAuth();
   const tErrors = useTranslations("register.errors");
+  const tApi = useTranslations("apiErrors");
   const [role, setRoleState] = useState(initialRole);
   const [form, setForm] = useState(initialForm);
   const [fieldErrors, setFieldErrors] = useState({});
@@ -116,7 +118,7 @@ export function useRegister({ redirectTo, initialRole = "SHG_MEMBER" } = {}) {
       router.push(landingPath(user, redirectTo));
     } catch (err) {
       // A backend validation error lists the problems in `errors`.
-      setFormError(err.errors?.length ? err.errors.join(" ") : err.message || "Registration failed");
+      setFormError(apiErrorText(err, tApi) || "Registration failed");
     } finally {
       setIsSubmitting(false);
     }

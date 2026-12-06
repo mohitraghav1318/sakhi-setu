@@ -23,6 +23,8 @@ import { useCourseDetail } from "./hooks/useCourseDetail";
 import { useCourseEnrollment } from "./hooks/useCourseEnrollment";
 import CourseDescription from "./components/CourseDescription/CourseDescription";
 import DoubtBot from "./components/DoubtBot/DoubtBot";
+import SkillProducts from "./components/SkillMarket/SkillProducts";
+import StartSellingCta from "./components/SkillMarket/StartSellingCta";
 
 export default function CourseDetail({ courseId }) {
   const t = useTranslations("courses");
@@ -261,6 +263,10 @@ export default function CourseDetail({ courseId }) {
         )}
 
         {(user?.role === "ADMIN" || isEnrolled) && <DoubtBot courseId={courseId} />}
+
+        {user?.role === "SHG_MEMBER" && isEnrolled && <StartSellingCta />}
+
+        {OCCUPATION_KEYS.includes(course.category) && <SkillProducts category={course.category} />}
       </div>
     </main>
   );

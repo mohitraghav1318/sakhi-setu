@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import styles from "./SearchableSelect.module.scss";
 import { useSearchableSelect } from "./useSearchableSelect";
 
@@ -28,6 +29,7 @@ export default function SearchableSelect({
     handleToggle,
     handleKeyDown,
   } = useSearchableSelect({ options, value, onChange, disabled });
+  const tCommon = useTranslations("common");
 
   const selectId = `select-${name}`;
   const listboxId = `listbox-${name}`;
@@ -72,17 +74,17 @@ export default function SearchableSelect({
               ref={inputRef}
               type="text"
               className={styles.searchInput}
-              placeholder="Search..."
+              placeholder={tCommon("search")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onKeyDown={handleKeyDown}
-              aria-label={`Search ${label || name}`}
+              aria-label={`${tCommon("search").replace(/\.+$/, "")} ${label || name}`}
             />
           </div>
 
           <ul id={listboxId} role="listbox" className={styles.optionsList}>
             {filteredOptions.length === 0 ? (
-              <li className={styles.noOptions}>No options found</li>
+              <li className={styles.noOptions}>{tCommon("noOptions")}</li>
             ) : (
               filteredOptions.map((opt, index) => {
                 const isSelected = opt.value === value;

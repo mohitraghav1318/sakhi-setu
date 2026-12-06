@@ -1,0 +1,80 @@
+{
+  "title": "बाज़ार की निगरानी",
+  "subtitle": "विक्रेताओं को निलंबित करें, सामान छिपाएँ और खरीद की माँगें बंद करें।",
+  "nav": "बाज़ार",
+  "navBadge": "बाज़ार एडमिन",
+  "backToDashboard": "डैशबोर्ड",
+  "manageCourses": "कोर्स संभालें",
+  "loading": "लोड हो रहा है...",
+  "loadError": "यह सूची लोड नहीं हो पाई।",
+  "retry": "फिर से कोशिश करें",
+  "loadMore": "और देखें",
+  "view": "देखें",
+  "since": "{date} से",
+  "statusFilter": "स्थिति से छाँटें",
+  "allStatuses": "सभी स्थितियाँ",
+  "total": "{count, plural, =0 {कोई नतीजा नहीं} other {# नतीजे}}",
+  "tabs": {
+    "sellers": "विक्रेता",
+    "products": "सामान",
+    "buyRequests": "खरीद की माँगें"
+  },
+  "search": {
+    "sellers": "दुकान का नाम खोजें",
+    "products": "सामान का नाम खोजें",
+    "buyRequests": "शीर्षक या विवरण खोजें"
+  },
+  "empty": {
+    "sellers": "कोई विक्रेता नहीं मिला।",
+    "products": "कोई सामान नहीं मिला।",
+    "buyRequests": "कोई माँग नहीं मिली।"
+  },
+  "status": {
+    "ACTIVE": "चालू",
+    "SUSPENDED": "निलंबित",
+    "HIDDEN": "छिपा हुआ",
+    "OPEN": "खुली",
+    "CLOSED": "बंद",
+    "REMOVED": "हटाया गया"
+  },
+  "confirm": {
+    "yes": "हाँ",
+    "no": "नहीं"
+  },
+  "stats": {
+    "title": "बाज़ार",
+    "open": "बाज़ार एडमिन खोलें",
+    "sellers": "विक्रेता",
+    "sellersSub": "{active} चालू · {suspended} निलंबित",
+    "products": "सामान",
+    "productsSub": "{active} चालू · {hidden} छिपे · {outOfStock} स्टॉक में नहीं",
+    "inquiries": "संदेश",
+    "inquiriesSub": "{new} नए · पिछले 7 दिन में {last7Days}",
+    "buyRequests": "खुली माँगें",
+    "buyRequestsSub": "{open} खुली · {closed} बंद",
+    "buyers": "खरीदार",
+    "buyersSub": "खरीदार खाते",
+    "newInquiries": "नए संदेश"
+  },
+  "sellers": {
+    "productCount": "{count, plural, other {# सामान}}",
+    "suspend": "निलंबित करें",
+    "suspendConfirm": "यह दुकान निलंबित करें? इसका सामान बाज़ार से हट जाएगा।",
+    "activate": "चालू करें"
+  },
+  "products": {
+    "outOfStock": "स्टॉक में नहीं",
+    "sellerSuspended": "विक्रेता निलंबित",
+    "hide": "छिपाएँ",
+    "show": "दिखाएँ",
+    "remove": "हटाएँ",
+    "removeConfirm": "हमेशा के लिए हटाएँ? यहाँ से वापस नहीं ला सकते।"
+  },
+  "buyRequests": {
+    "expired": "समय बीत गया",
+    "neededBy": "{date} तक चाहिए",
+    "noDate": "कोई तारीख नहीं",
+    "close": "बंद करें",
+    "reopen": "फिर खोलें"
+  }
+}

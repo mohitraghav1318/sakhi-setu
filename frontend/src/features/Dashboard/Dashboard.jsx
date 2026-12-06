@@ -14,10 +14,12 @@ import {
   TrendingUp,
   BarChart2,
   Settings,
+  Store,
 } from "lucide-react";
 import EditProfileForm from "./components/EditProfileForm/EditProfileForm";
 import EnrolledCourses from "./components/EnrolledCourses/EnrolledCourses";
 import MyShopCard from "./components/MyShopCard/MyShopCard";
+import AdminMarketStats from "./components/AdminMarketStats/AdminMarketStats";
 import BuyerOverview from "./components/BuyerOverview/BuyerOverview";
 import { useDashboard } from "./hooks/useDashboard";
 import { useDashboardEnrollments } from "./hooks/useDashboardEnrollments";
@@ -35,7 +37,7 @@ export default function Dashboard() {
     stats,
     isLoading: statsLoading,
     error: statsError,
-  } = useAdminStats();
+  } = useAdminStats({ enabled: user?.role === "ADMIN" });
   const [isEditing, setIsEditing] = useState(false);
 
   const isAdmin = user?.role === "ADMIN";
@@ -43,6 +45,7 @@ export default function Dashboard() {
 
   const t = useTranslations("dashboard");
   const tBuyer = useTranslations("buyRequests.dashboard");
+  const tAdminMarket = useTranslations("adminMarketplace");
   const tStates = useTranslations("states");
   const tOccupations = useTranslations("occupations");
 
@@ -120,6 +123,13 @@ export default function Dashboard() {
                       <Link href="/admin/courses" className={styles.manageCoursesBtn}>
                         <Settings size={15} aria-hidden="true" />
                         <span>Manage Courses</span>
+                        <ArrowRight size={14} aria-hidden="true" />
+                      </Link>
+                    )}
+                    {isAdmin && (
+                      <Link href="/admin/marketplace" className={styles.manageCoursesBtn}>
+                        <Store size={15} aria-hidden="true" />
+                        <span>{tAdminMarket("nav")}</span>
                         <ArrowRight size={14} aria-hidden="true" />
                       </Link>
                     )}
@@ -221,6 +231,9 @@ export default function Dashboard() {
                   )}
                 </section>
               )}
+
+              {/* Admin: marketplace stats row → /admin/marketplace */}
+              {isAdmin && <AdminMarketStats />}
 
               {/* Buyer: phone, location and the My Requests card */}
               {isBuyer && <BuyerOverview user={user} />}

@@ -1,7 +1,8 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useRouter } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
+import { Store } from "lucide-react";
 import CourseForm from "./components/CourseForm/CourseForm";
 import CourseList from "./components/CourseList/CourseList";
 import styles from "./AdminCourses.module.scss";
@@ -12,6 +13,7 @@ export default function AdminCourses() {
   const { user, isLoading } = useAdminCourses();
   const router = useRouter();
   const t = useTranslations(ADMIN_COURSES_NAMESPACE);
+  const tAdminMarket = useTranslations("adminMarketplace");
 
   if (isLoading) {
     return (
@@ -40,6 +42,9 @@ export default function AdminCourses() {
         <header className={styles.header}>
           <h1>{t("title")}</h1>
           <p className={styles.subtitle}>{t("subtitle")}</p>
+          <Link href="/admin/marketplace" className={styles.marketLink}>
+            <Store size={15} aria-hidden="true" /> {tAdminMarket("title")}
+          </Link>
         </header>
         <div className={styles.content}>
           <CourseForm onSuccess={handleCourseCreated} />

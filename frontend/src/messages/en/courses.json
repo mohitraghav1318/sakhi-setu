@@ -55,5 +55,12 @@
     "communityLink": "Ask in the course community",
     "retryLabel": "Try again",
     "error": "Could not get an answer. Please try again."
+  },
+  "skillMarket": {
+    "productsTitle": "Products made with this skill",
+    "seeAll": "See all",
+    "ctaTitle": "Learned this skill? Start selling what you make",
+    "ctaBody": "Open your free shop on the SHG Marketplace and get messages from buyers.",
+    "ctaButton": "Go to My Shop"
   }
 }

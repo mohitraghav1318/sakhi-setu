@@ -21,6 +21,18 @@
       {"number": "03", "title": "Grow together", "description": "Learn, share your knowledge, and get support when you need it."}
     ]
   },
+  "learnMakeSell": {
+    "eyebrow": "From skill to income",
+    "title": "Learn → Make → Sell",
+    "description": "Turn what you learn here into money for your family.",
+    "steps": [
+      {"number": "01", "title": "Learn a skill", "description": "Pick a free course: tailoring, pickles, handicrafts and more."},
+      {"number": "02", "title": "Make products", "description": "Practise at home and make things people want to buy."},
+      {"number": "03", "title": "Sell them", "description": "Open your free shop on the SHG Marketplace and answer buyer requests."}
+    ],
+    "marketplaceButton": "Visit the marketplace",
+    "registerButton": "Join for free"
+  },
   "why": {
     "eyebrow": "Made for your everyday life",
     "title": "A little support can change a lot.",

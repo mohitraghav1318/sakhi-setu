@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
+import { translateApiMessage } from "@/lib/translateApiError";
 import { loginUser } from "@/lib/authApi";
 import { useAuth } from "@/context/AuthContext";
 import { landingPath } from "../../data/landing";
@@ -11,6 +13,7 @@ const initialForm = { email: "", password: "" };
 export function useLogin({ redirectTo } = {}) {
   const router = useRouter();
   const { refreshUser } = useAuth();
+  const tApi = useTranslations("apiErrors");
   const [form, setForm] = useState(initialForm);
   const [fieldErrors, setFieldErrors] = useState({});
   const [formError, setFormError] = useState("");
@@ -45,7 +48,7 @@ export function useLogin({ redirectTo } = {}) {
       const user = await refreshUser();
       router.push(landingPath(user, redirectTo));
     } catch (err) {
-      setFormError(err.message);
+      setFormError(translateApiMessage(err.message, tApi));
     } finally {
       setIsSubmitting(false);
     }

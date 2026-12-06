@@ -10,5 +10,7 @@
   "login": "Log in",
   "dashboard": "Dashboard",
   "adminPanel": "Admin Panel",
-  "welcomeBack": "Welcome back"
+  "welcomeBack": "Welcome back",
+  "search": "Search...",
+  "noOptions": "No options found"
 }

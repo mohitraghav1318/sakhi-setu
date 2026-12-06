@@ -21,7 +21,6 @@ const mukta = Mukta({
 });
 
 export default async function LocaleLayout({ children, params }) {
-  console.log(`LocaleLayout: top of function, params:`, params);
   const { locale } = await params;
 
   if (!routing.locales.includes(locale)) {
@@ -32,9 +31,6 @@ export default async function LocaleLayout({ children, params }) {
   const { messages } = await getRequestConfig({
     requestLocale: Promise.resolve(locale)
   });
-
-  console.log(`LocaleLayout: locale=${locale}, messages=`);
-  console.log(messages);
 
   return (
     <html lang={locale} className={mukta.variable}>

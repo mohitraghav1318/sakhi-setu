@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
+import { apiErrorText } from "@/lib/translateApiError";
 import {
   createProduct,
   deleteProductImage,
@@ -31,6 +33,7 @@ const isWholeNumber = (value) => /^\d+$/.test(value.trim());
 // are deleted one by one with the × button (DELETE right away).
 export function useProductForm({ mode, product, user, t, tImages }) {
   const router = useRouter();
+  const tApi = useTranslations("apiErrors");
   const [values, setValues] = useState(() => initialValues(product, user));
   const [existingImages, setExistingImages] = useState(product?.images || []);
   const [deletingImageIds, setDeletingImageIds] = useState([]);
@@ -112,7 +115,7 @@ export function useProductForm({ mode, product, user, t, tImages }) {
           setPhase("done");
           router.push(`${editProductPath(saved.id)}?photosFailed=1`);
         } else {
-          setApiError({ message: `${t("photosFailed")} (${err.message})`, errors: [] });
+          setApiError({ message: `${t("photosFailed")} (${apiErrorText(err, tApi)})`, errors: [] });
           setPhase(null);
         }
         return;
@@ -130,7 +133,7 @@ export function useProductForm({ mode, product, user, t, tImages }) {
       const res = await deleteProductImage(product.id, image.id);
       setExistingImages(res.data);
     } catch (err) {
-      setApiError({ message: `${tImages("deleteFailed")} (${err.message})`, errors: [] });
+      setApiError({ message: `${tImages("deleteFailed")} (${apiErrorText(err, tApi)})`, errors: [] });
     } finally {
       setDeletingImageIds((prev) => prev.filter((id) => id !== image.id));
     }

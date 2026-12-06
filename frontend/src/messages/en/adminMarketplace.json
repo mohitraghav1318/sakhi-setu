@@ -1,0 +1,80 @@
+{
+  "title": "Marketplace moderation",
+  "subtitle": "Suspend sellers, hide products and close buy requests.",
+  "nav": "Marketplace",
+  "navBadge": "Market admin",
+  "backToDashboard": "Dashboard",
+  "manageCourses": "Manage courses",
+  "loading": "Loading...",
+  "loadError": "Could not load this list.",
+  "retry": "Try again",
+  "loadMore": "Load more",
+  "view": "View",
+  "since": "Since {date}",
+  "statusFilter": "Filter by status",
+  "allStatuses": "All statuses",
+  "total": "{count, plural, =0 {No results} one {# result} other {# results}}",
+  "tabs": {
+    "sellers": "Sellers",
+    "products": "Products",
+    "buyRequests": "Buy requests"
+  },
+  "search": {
+    "sellers": "Search shop name",
+    "products": "Search product title",
+    "buyRequests": "Search title or description"
+  },
+  "empty": {
+    "sellers": "No sellers match.",
+    "products": "No products match.",
+    "buyRequests": "No buy requests match."
+  },
+  "status": {
+    "ACTIVE": "Active",
+    "SUSPENDED": "Suspended",
+    "HIDDEN": "Hidden",
+    "OPEN": "Open",
+    "CLOSED": "Closed",
+    "REMOVED": "Removed"
+  },
+  "confirm": {
+    "yes": "Yes",
+    "no": "No"
+  },
+  "stats": {
+    "title": "Marketplace",
+    "open": "Open marketplace admin",
+    "sellers": "Sellers",
+    "sellersSub": "{active} active · {suspended} suspended",
+    "products": "Products",
+    "productsSub": "{active} active · {hidden} hidden · {outOfStock} out of stock",
+    "inquiries": "Inquiries",
+    "inquiriesSub": "{new} new · {last7Days} in the last 7 days",
+    "buyRequests": "Open requests",
+    "buyRequestsSub": "{open} open · {closed} closed",
+    "buyers": "Buyers",
+    "buyersSub": "buyer accounts",
+    "newInquiries": "New inquiries"
+  },
+  "sellers": {
+    "productCount": "{count, plural, one {# product} other {# products}}",
+    "suspend": "Suspend",
+    "suspendConfirm": "Suspend this shop? Its products leave the marketplace.",
+    "activate": "Activate"
+  },
+  "products": {
+    "outOfStock": "Out of stock",
+    "sellerSuspended": "Seller suspended",
+    "hide": "Hide",
+    "show": "Show",
+    "remove": "Remove",
+    "removeConfirm": "Remove for good? This cannot be undone here."
+  },
+  "buyRequests": {
+    "expired": "Expired",
+    "neededBy": "Needed by {date}",
+    "noDate": "No date",
+    "close": "Close",
+    "reopen": "Reopen"
+  }
+}
