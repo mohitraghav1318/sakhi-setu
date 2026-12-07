@@ -22,7 +22,7 @@
 - ~~0.2 old:~~ Render (`NODE_ENV=production`, `CLIENT_URL`, Cloudinary, `DATABASE_URL` = correct Neon DB), Vercel `NEXT_PUBLIC_API_URL`. Checklist: `docs/reports/phase5a-admin-api.md`.
 - [x] **0.3 Error logging** (8 Dec, ErrorLog table; report `docs/reports/stage0-errorlog-cleanup.md`) (Sentry free tier, or an `ErrorLog` table written by the error handler). *Why:* see production bugs before users report them.
 - [x] **0.4 Clean tech debt** (8 Dec; also `"type": "module"` in Backend. Still open: `SUPPORT_EMAIL`, `cleanupTestData.js` on prod): lint errors (`useSearchableSelect.js`, `AuthContext.jsx`), move `InfoScreen` to `components/`, run `node scripts/cleanupTestData.js --confirm`, delete `Backend/_chk.mjs`, set `SUPPORT_EMAIL`.
-- [ ] **0.5 PWA manifest** (`manifest.json` + icons). *Why:* "install app" on phones with no mobile app to maintain.
+- [x] **0.5 PWA manifest** (8 Dec; `src/app/manifest.js` + icons from `scripts/generate-pwa-icons.mjs`; report `docs/reports/stage0-pwa.md`. Still to check: "Install app" on Android Chrome) (`manifest.json` + icons). *Why:* "install app" on phones with no mobile app to maintain.
 
 ## Stage 1: AI foundation (infrastructure, not a feature)
 
