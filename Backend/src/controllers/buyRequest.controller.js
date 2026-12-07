@@ -11,6 +11,7 @@ import {
   createBuyRequest,
   getBuyRequestForViewer,
   listBoard,
+  listLatestPublic,
   listMyBuyRequests,
   updateMyBuyRequestStatus,
 } from "../services/buyRequest.service.js";
@@ -76,4 +77,10 @@ export const getBuyRequest = asyncHandler(async (req, res) => {
   const requestId = parseRequestId(req.params.requestId);
   const request = await getBuyRequestForViewer(requestId, req.user);
   return res.status(200).json({ success: true, data: request });
+});
+
+// Public, no auth: home-page teaser. Never includes buyer name or phone.
+export const listLatestBuyRequests = asyncHandler(async (req, res) => {
+  const items = await listLatestPublic(toPositiveInt(req.query.limit) ?? 4);
+  return res.status(200).json({ success: true, data: items });
 });

@@ -36,3 +36,8 @@ export function updateBuyRequestStatus(requestId, status) {
 export function listBuyRequestBoard(params) {
   return apiFetch(`${BASE}${toQuery(params)}`, { method: "GET" });
 }
+
+// Public (no login): newest open requests for the home page, without buyer name/phone.
+export function listLatestBuyRequests(limit = 4) {
+  return apiFetch(`${BASE}/latest${toQuery({ limit })}`, { method: "GET" });
+}

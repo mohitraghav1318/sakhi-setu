@@ -1,70 +1,171 @@
 {
   "hero": {
-    "eyebrow": "Built with rural women, for rural women",
-    "title": "Your next chapter starts right where you are.",
-    "description": "Learn practical skills, meet women who understand your journey, and build a stronger future—one small step at a time.",
-    "primary": "Join for free",
-    "secondary": "Explore how it works",
-    "statOne": "Free to join",
-    "statTwo": "Learn at your pace",
-    "exploreCourses": "Explore Courses",
-    "goToDashboard": "Go to Dashboard",
-    "welcomeUser": "Welcome back, {name}"
+    "title1": "Learn a skill, make it, and sell it",
+    "highlight": "from home",
+    "title2": "",
+    "lead": "Free video courses in Hindi for Self Help Group members, and your own shop where buyers call or WhatsApp you directly.",
+    "ctaCourses": "Start a course",
+    "ctaMarket": "Browse marketplace",
+    "proof": "Made by women from Meerut, Jaipur, Jorhat, Satara and Gaya",
+    "photoAlt": "Colourful hand-embroidered fabric",
+    "cardItem": "Mango pickle",
+    "cardShop": "Sakhi Achaar Ghar, Meerut",
+    "cardCta": "WhatsApp"
   },
   "how": {
-    "eyebrow": "Simple by design",
-    "title": "How to join",
-    "description": "A welcoming community is just three easy steps away.",
-    "steps": [
-      {"number": "01", "title": "Create your profile", "description": "Tell us about your interests and what you would like to learn."},
-      {"number": "02", "title": "Choose your path", "description": "Explore free lessons, local opportunities, and helpful conversations."},
-      {"number": "03", "title": "Grow together", "description": "Learn, share your knowledge, and get support when you need it."}
-    ]
+    "title1": "What would you",
+    "highlight": "like to do",
+    "title2": "today?",
+    "lead": "Pick your path. Each one takes just three simple steps.",
+    "tabsLabel": "Choose what you want to do",
+    "tabs": {
+      "learn": {
+        "label": "Learn",
+        "desc": "Free video courses"
+      },
+      "sell": {
+        "label": "Sell",
+        "desc": "Your own online shop"
+      },
+      "buy": {
+        "label": "Buy",
+        "desc": "Direct from the makers"
+      }
+    },
+    "panels": {
+      "learn": {
+        "title": "Learn a new skill, for free",
+        "caption": "Making clay kulhads",
+        "photoAlt": "Clay kulhads drying in the sun",
+        "cta": "See courses",
+        "note": "All courses are always free.",
+        "steps": {
+          "s1": {
+            "title": "Create a free account",
+            "text": "Enter your name and email. You are ready in a minute."
+          },
+          "s2": {
+            "title": "Pick a course and watch",
+            "text": "Choose a skill you like, with simple videos in Hindi."
+          },
+          "s3": {
+            "title": "Ask your doubts",
+            "text": "Get answers in each course discussion or from the AI helper."
+          }
+        }
+      },
+      "sell": {
+        "title": "Open your shop and sell from home",
+        "caption": "Sakhi Achaar Ghar, Meerut",
+        "photoAlt": "Mango pickle in clay pots",
+        "cta": "Open a shop",
+        "note": "Your products show in the marketplace as soon as your shop opens.",
+        "steps": {
+          "s1": {
+            "title": "Open your shop",
+            "text": "Add your shop name, town and WhatsApp number."
+          },
+          "s2": {
+            "title": "Add products",
+            "text": "Up to 4 photos for each product, with price and details."
+          },
+          "s3": {
+            "title": "Talk to buyers",
+            "text": "Buyers call, WhatsApp or message you. See new orders on the buy request board too."
+          }
+        }
+      },
+      "buy": {
+        "title": "Handmade goods, straight from the maker",
+        "caption": "Jaipur Kadhai Kala",
+        "photoAlt": "A stall of embroidered dupattas",
+        "cta": "Browse marketplace",
+        "note": "You and the seller agree on payment and delivery between yourselves.",
+        "steps": {
+          "s1": {
+            "title": "Search the marketplace",
+            "text": "Filter products by category and town."
+          },
+          "s2": {
+            "title": "Contact directly",
+            "text": "WhatsApp, call or message. No middlemen."
+          },
+          "s3": {
+            "title": "Post what you need",
+            "text": "Can't find it? Post a buy request and SHG members will reach out."
+          }
+        }
+      }
+    }
   },
-  "learnMakeSell": {
-    "eyebrow": "From skill to income",
-    "title": "Learn → Make → Sell",
-    "description": "Turn what you learn here into money for your family.",
-    "steps": [
-      {"number": "01", "title": "Learn a skill", "description": "Pick a free course: tailoring, pickles, handicrafts and more."},
-      {"number": "02", "title": "Make products", "description": "Practise at home and make things people want to buy."},
-      {"number": "03", "title": "Sell them", "description": "Open your free shop on the SHG Marketplace and answer buyer requests."}
-    ],
-    "marketplaceButton": "Visit the marketplace",
-    "registerButton": "Join for free"
+  "courses": {
+    "title": "Popular courses",
+    "lead": "Video lessons in Hindi, completely free. Learn at your own pace, on your phone.",
+    "all": "All courses",
+    "meta": "Free · Hindi · Ask the AI helper",
+    "lessons": "{count, plural, =1 {1 lesson} other {# lessons}}",
+    "empty": "No courses yet. New courses are coming soon.",
+    "error": "Could not load courses."
   },
-  "why": {
-    "eyebrow": "Made for your everyday life",
-    "title": "A little support can change a lot.",
-    "description": "Everything here is designed to make learning and finding support feel possible, useful, and close to home.",
-    "items": [
-      {"title": "Learn useful skills", "description": "Practical, easy-to-follow courses for work, business, and everyday life."},
-      {"title": "Find your people", "description": "Connect with women nearby who can share their experience and encouragement."},
-      {"title": "Ask without hesitation", "description": "Get guidance from a kind community whenever you are unsure of the next step."}
-    ]
+  "market": {
+    "title1": "Fresh from the",
+    "highlight": "marketplace",
+    "lead": "Buy straight from the women who make it. Call or WhatsApp them, no middlemen.",
+    "all": "Browse the marketplace",
+    "allChip": "All",
+    "filterLabel": "Choose a category",
+    "whatsapp": "WhatsApp",
+    "message": "Message",
+    "empty": "Nothing in this category yet.",
+    "error": "Could not load products."
   },
-  "about": {
-    "eyebrow": "Our promise",
-    "title": "A community where every woman belongs.",
-    "description": "Rural Women Helper is a safe, supportive space for women in villages to learn, connect, and create more choices for themselves and their families.",
-    "pointOne": "No fees to become a member",
-    "pointTwo": "Skills and support in simple language",
-    "pointThree": "A community that celebrates every step forward",
-    "link": "More about us"
-  },
-  "quote": {
-    "text": "When women learn together, their confidence reaches far beyond the classroom.",
-    "author": "— The Rural Women Helper community"
+  "requests": {
+    "title1": "What buyers need",
+    "highlight": "right now",
+    "title2": "",
+    "lead": "Hotels, shops and organisations are looking for bulk orders. SHG members can contact them directly and take the order.",
+    "cta": "See all requests",
+    "post": "A buyer? Post what you need",
+    "privacy": "A buyer's phone number is shown only to logged-in SHG members.",
+    "qty": "Quantity",
+    "contact": "Contact",
+    "due": "{days, plural, =0 {Needed today} =1 {Within 1 day} other {Within # days}}",
+    "noDeadline": "No deadline",
+    "empty": "No open requests right now.",
+    "error": "Could not load requests."
   },
   "cta": {
-    "title": "You do not have to do it alone.",
-    "description": "Join a community that is ready to learn, support, and grow with you.",
-    "button": "Create your free account",
-    "exploreCourses": "Explore Courses",
-    "goToDashboard": "Go to Dashboard",
-    "loggedInTitle": "Continue your learning journey",
-    "loggedInDescription": "Explore skill courses, connect with your community, and keep growing."
+    "title1": "Get",
+    "highlight": "started today",
+    "lead": "Your account is completely free. Learn, sell and buy, all in one place, in your own language.",
+    "primary": "Create a free account",
+    "secondary": "Browse the marketplace first"
   },
-  "footer": "A community built by and for women in villages."
+  "footer": {
+    "tagline": "A place for Self Help Group women to learn skills and sell what they make.",
+    "colPlatform": "Platform",
+    "colAccount": "Account",
+    "colAbout": "About",
+    "courses": "Courses",
+    "marketplace": "Marketplace",
+    "buyRequests": "Buy requests",
+    "openShop": "Open your shop",
+    "join": "Join free",
+    "login": "Log in",
+    "dashboard": "Dashboard",
+    "forgot": "Forgot password?",
+    "howTo": "How to use",
+    "credits": "Photo credits",
+    "helpTitle": "Need help?",
+    "helpText": "Stuck creating an account or opening a shop? Write to us and we will reply in Hindi.",
+    "made": "A MIET Meerut mini-project",
+    "language": "Choose language"
+  },
+  "credits": {
+    "title": "Photo credits",
+    "lead": "Photos on this site come from Wikimedia Commons. The author and licence of each photo are listed below.",
+    "photo": "Photo",
+    "author": "Author",
+    "license": "Licence"
+  }
 }
-

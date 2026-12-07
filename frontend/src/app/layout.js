@@ -1,7 +1,7 @@
 export const metadata = {
-  title: "Rural Women Helper",
+  title: "सखी सेतु · Sakhi Setu",
   description:
-    "Learn skills, connect with your community, find help — all in one place.",
+    "Free Hindi video courses and a marketplace for Self Help Group women.",
 };
 
 export default function RootLayout({ children }) {

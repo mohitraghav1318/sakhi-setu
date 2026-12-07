@@ -105,6 +105,25 @@ export async function listBoard({ q, category, state, district, page, limit }) {
   return { items, page, limit, total, totalPages: Math.ceil(total / limit) };
 }
 
+// Public home-page teaser: newest board requests WITHOUT any buyer data
+// (no name, no phone, no ids beyond the request id). Limit is capped at 8.
+const TEASER_SELECT = {
+  id: true,
+  title: true,
+  category: true,
+  quantity: true,
+  unit: true,
+  district: true,
+  state: true,
+  neededBy: true,
+  createdAt: true,
+};
+
+export async function listLatestPublic(limit = 4) {
+  const take = Math.min(Math.max(Number(limit) || 4, 1), 8);
+  return prisma.buyRequest.findMany({ where: boardWhere(), orderBy: ORDER_BY, take, select: TEASER_SELECT });
+}
+
 // Owner BUYER: own request in any status, without the buyer block.
 // SHG_MEMBER / ADMIN: only if it is on the board (OPEN, not expired), with the buyer block.
 export async function getBuyRequestForViewer(requestId, user) {

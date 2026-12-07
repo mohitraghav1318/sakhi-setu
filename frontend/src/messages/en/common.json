@@ -1,5 +1,5 @@
 {
-  "appName": "Rural Women Helper",
+  "appName": "Sakhi Setu",
   "loading": "Loading...",
   "error": "Something went wrong. Please try again.",
   "save": "Save",
@@ -12,5 +12,15 @@
   "adminPanel": "Admin Panel",
   "welcomeBack": "Welcome back",
   "search": "Search...",
-  "noOptions": "No options found"
+  "noOptions": "No options found",
+  "nav": {
+    "home": "Home",
+    "buyRequests": "Buy requests",
+    "joinFree": "Join free",
+    "menu": "Open menu",
+    "closeMenu": "Close menu",
+    "chooseLanguage": "Choose language",
+    "main": "Main menu",
+    "account": "My account"
+  }
 }

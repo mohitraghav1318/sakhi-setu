@@ -1,0 +1,199 @@
+@use "../../styles/home" as *;
+
+.section {
+  background: var(--color-surface-warm);
+}
+
+.inner {
+  @include container;
+  @include section-pad;
+
+  @media (max-width: $mobile) {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+.head {
+  @include section-head;
+}
+
+.headText {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 640px;
+}
+
+.title {
+  @include h2;
+}
+
+.lead {
+  @include lead;
+}
+
+.allLink {
+  @include underline-link;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+
+  @media (max-width: $mobile) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-left: -16px;
+    margin-right: -16px;
+    padding: 0 16px 4px;
+  }
+}
+
+.chip {
+  flex: none;
+  height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &:hover {
+    border-color: var(--color-indigo);
+  }
+}
+
+.chipActive {
+  border-color: var(--color-indigo-deep);
+  background: var(--color-indigo-deep);
+  color: var(--color-white);
+}
+
+.message {
+  margin: 24px 0 0;
+  color: var(--color-ink-soft);
+  font-size: 17px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+
+  @media (max-width: $mobile) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+.card {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--color-ink);
+
+  &:hover {
+    border-color: var(--color-indigo);
+  }
+}
+
+.skeleton {
+  min-height: 320px;
+  background: var(--color-subtle);
+  border-color: var(--color-subtle);
+}
+
+.media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  background: var(--color-subtle);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  padding: 14px 16px 16px;
+
+  @media (max-width: $mobile) {
+    padding: 10px 12px 12px;
+  }
+}
+
+.cardTitle {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-indigo-deep);
+
+  @media (max-width: $mobile) {
+    font-size: 16px;
+  }
+}
+
+.shop {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--color-ink-soft);
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.price {
+  font-size: 20px;
+  color: var(--color-indigo-deep);
+}
+
+.unit {
+  font-size: 14px;
+  color: var(--color-ink-soft);
+}
+
+.contact {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+
+  @media (max-width: $mobile) {
+    display: none;
+  }
+}
+
+.contactWa {
+  background: var(--color-leaf-tint);
+  color: var(--color-leaf-ink);
+}
+
+.contactMsg {
+  background: var(--color-indigo-tint);
+  color: var(--color-indigo);
+}

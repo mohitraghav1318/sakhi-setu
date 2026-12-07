@@ -1,11 +1,23 @@
 "use client";
-import { useTranslations } from "next-intl";
+
 import Hero from "./components/Hero/Hero";
-import HowToJoin from "./components/HowToJoin/HowToJoin";
-import LearnMakeSell from "./components/LearnMakeSell/LearnMakeSell";
-import WhyJoin from "./components/WhyJoin/WhyJoin";
-import AboutUs from "./components/AboutUs/AboutUs";
-import Quote from "./components/Quote/Quote";
-import Cta from "./components/Cta/Cta";
+import HowToUse from "./components/HowToUse/HowToUse";
+import PopularCourses from "./components/PopularCourses/PopularCourses";
+import MarketShowcase from "./components/MarketShowcase/MarketShowcase";
+import BuyerRequests from "./components/BuyerRequests/BuyerRequests";
+import HomeCta from "./components/HomeCta/HomeCta";
 import styles from "./Home.module.scss";
-export default function Home(){const t=useTranslations("home");return <main className={styles.home}><Hero/><HowToJoin/><LearnMakeSell/><WhyJoin/><AboutUs/><Quote/><Cta/><footer className={styles.footer}>{t("footer")}</footer></main>}
+
+// Landing page — docs/design/landing-v1.md (locked 6 Dec 2026).
+export default function Home() {
+  return (
+    <main className={styles.home}>
+      <Hero />
+      <HowToUse />
+      <PopularCourses />
+      <MarketShowcase />
+      <BuyerRequests />
+      <HomeCta />
+    </main>
+  );
+}

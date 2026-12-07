@@ -1,0 +1,95 @@
+// Shared building blocks for the home sections (docs/design/landing-v1.md §0).
+$mobile: 859px;
+
+@mixin container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+
+  @media (max-width: $mobile) {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+@mixin section-pad {
+  padding-top: 96px;
+  padding-bottom: 96px;
+
+  @media (max-width: $mobile) {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+}
+
+@mixin h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(32px, 3.6vw, 48px);
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+  color: var(--color-indigo-deep);
+}
+
+@mixin lead {
+  margin: 0;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+}
+
+@mixin underline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--color-indigo);
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--color-marigold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+
+  &:hover {
+    color: var(--color-indigo-deep);
+  }
+}
+
+@mixin btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 28px;
+  border-radius: var(--radius-sm);
+  background: var(--color-indigo);
+  color: var(--color-white);
+  font-size: 19px;
+  font-weight: 600;
+
+  &:hover {
+    background: var(--color-indigo-deep);
+  }
+}
+
+@mixin card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-md);
+}
+
+@mixin section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+
+  @media (max-width: $mobile) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

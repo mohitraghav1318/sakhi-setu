@@ -11,6 +11,10 @@ html {
 }
 
 body {
+  // Column layout so the site-wide footer sits at the bottom on short pages.
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   font-family: var(--font-body), system-ui, sans-serif;
   background: var(--color-bg);
   color: var(--color-ink);
@@ -18,9 +22,14 @@ body {
 }
 
 h1, h2, h3 {
-  font-family: var(--font-display), Georgia, serif;
-  font-weight: 400;
-  line-height: 1.15;
+  font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+// Design rule: no italics anywhere (landing-v1 §0).
+em, i, cite, address {
+  font-style: normal;
 }
 
 a {

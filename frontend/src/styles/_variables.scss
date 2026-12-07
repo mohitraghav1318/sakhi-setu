@@ -23,3 +23,27 @@
   --shadow-sm: 0 2px 10px rgba(43, 38, 32, 0.06);
   --shadow-md: 0 10px 24px rgba(43, 38, 32, 0.1);
 }
+
+// Landing v1 tokens (docs/design/landing-v1.md §0)
+:root {
+  --color-surface-warm: #fffdf8;
+  --color-border-soft: #eadfca;
+  --color-border-strong: #d9c9aa;
+  --color-subtle: #f1e6d2;
+  --color-ink-muted: #4a4036;
+  --color-ink-soft: #5a5046;
+  --color-leaf-tint: #e9f0e5;
+  --color-leaf-ink: #3f5a37;
+  --color-indigo-tint: #e8eef5;
+  --color-marigold-tint: #fbefd9;
+  --color-marigold-ink: #7a4f0f;
+  --color-on-indigo-muted: #dbe3ee;
+  --color-footer-text: #c9d3df;
+  --color-footer-panel: #1f3654;
+  --color-footer-line: #2c4664;
+  --color-white: #ffffff;
+  --shadow-photo: 0 24px 48px rgba(10, 20, 35, 0.28);
+  --shadow-float: 0 12px 32px rgba(40, 30, 15, 0.22);
+  --container-max: 1200px;
+  --gutter: 32px;
+}

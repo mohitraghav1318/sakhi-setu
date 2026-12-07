@@ -1,0 +1,12 @@
+.mark {
+  padding: 0 0.2em;
+  border-radius: 10px;
+  background: var(--color-marigold);
+  color: var(--color-indigo-deep);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.onDark {
+  color: var(--color-indigo-deep);
+}

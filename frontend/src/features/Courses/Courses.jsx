@@ -2,158 +2,193 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { useRouter } from "@/i18n/navigation";
-import {
-  Search,
-  BookOpen,
-  Sparkles,
-  ArrowRight,
-  GraduationCap,
-  XCircle,
-  Clock,
-  Award,
-} from "lucide-react";
-import { OCCUPATION_KEYS } from "@/features/Auth/Register/data/register.data";
+import { Search, X, Play, Check } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import { useAuth } from "@/context/AuthContext";
 import styles from "./Courses.module.scss";
 import { useCourses } from "./hooks/useCourses";
+import { useMyEnrollmentIds } from "./hooks/useMyEnrollmentIds";
+import { thumbnailOf } from "./data/courses.data";
+
+const ALL = "ALL";
+
+function CourseThumb({ course, className }) {
+  const thumb = thumbnailOf(course);
+  return thumb ? (
+    // Plain <img>: YouTube thumbnails are remote and already sized.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={thumb} alt="" loading="lazy" decoding="async" className={className} />
+  ) : (
+    <span className={`${className} ${styles.thumbEmpty}`} />
+  );
+}
 
 export default function Courses() {
   const t = useTranslations("courses");
-  const tOccupations = useTranslations("occupations");
-  const router = useRouter();
+  const tOcc = useTranslations("occupations");
+  const { user } = useAuth();
   const { courses, isLoading, error } = useCourses();
+  const enrolledIds = useMyEnrollmentIds(user?.role === "SHG_MEMBER");
   const [searchQuery, setSearchQuery] = useState("");
+  const [category, setCategory] = useState(ALL);
 
-  const normalizedSearchQuery = searchQuery.trim().toLowerCase();
-  const filteredCourses = normalizedSearchQuery
-    ? courses.filter((course) => {
-        const title = course.title?.toLowerCase() || "";
-        const description = course.description?.toLowerCase() || "";
-        return title.includes(normalizedSearchQuery) || description.includes(normalizedSearchQuery);
-      })
-    : courses;
+  const categoryLabel = (key) => (tOcc.has(key) ? tOcc(key) : key);
+  const lessonCount = (course) => course.lessons?.length ?? 0;
+
+  // Only categories that actually have courses get a chip.
+  const categories = [...new Set(courses.map((c) => c.category).filter(Boolean))];
+
+  const query = searchQuery.trim().toLowerCase();
+  const shown = courses.filter((course) => {
+    if (category !== ALL && course.category !== category) return false;
+    if (!query) return true;
+    return (
+      (course.title || "").toLowerCase().includes(query) ||
+      (course.description || "").toLowerCase().includes(query)
+    );
+  });
+
+  const continuing = courses.filter((course) => enrolledIds.includes(course.id));
+
+  const resetFilters = () => {
+    setSearchQuery("");
+    setCategory(ALL);
+  };
 
   return (
     <main className={styles.page}>
-      <div className={styles.container}>
-        {/* Hero Header Card */}
-        <section className={styles.heroSection}>
-          <div className={styles.heroPattern} aria-hidden="true" />
-          <div className={styles.heroContent}>
-            <span className={styles.heroEyebrow}>
-              <Sparkles size={14} aria-hidden="true" /> {t("eyebrow")}
-            </span>
-            <h1 className={styles.heroTitle}>{t("title")}</h1>
-            <p className={styles.heroSubtitle}>{t("subtitle")}</p>
+      <div className={styles.inner}>
+        <section className={styles.head} aria-labelledby="courses-title">
+          <div className={styles.headRow}>
+            <div className={styles.headText}>
+              <h1 id="courses-title" className={styles.title}>
+                {t("list.titleA")} <span className={styles.highlight}>{t("list.titleHl")}</span>
+              </h1>
+              <p className={styles.lead}>{t("list.lead")}</p>
+            </div>
 
-            {/* Search Bar */}
-            <div className={styles.searchWrapper}>
-              <Search className={styles.searchIcon} size={20} aria-hidden="true" />
+            <label className={styles.search}>
+              <Search size={20} aria-hidden="true" />
+              <span className={styles.srOnly}>{t("searchLabel")}</span>
               <input
                 type="search"
                 className={styles.searchInput}
-                placeholder={t("searchPlaceholder")}
-                aria-label={t("searchLabel")}
+                placeholder={t("list.searchPlaceholder")}
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
               />
               {searchQuery && (
                 <button
                   type="button"
-                  className={styles.clearSearchBtn}
+                  className={styles.clearBtn}
                   onClick={() => setSearchQuery("")}
-                  aria-label="Clear search"
+                  aria-label={t("list.clearSearch")}
                 >
-                  <XCircle size={18} />
+                  <X size={18} aria-hidden="true" />
                 </button>
               )}
-            </div>
+            </label>
           </div>
+
+          {categories.length > 1 && (
+            <div className={styles.chips} role="group" aria-label={t("list.categoryLabel")}>
+              {[ALL, ...categories].map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  className={`${styles.chip} ${category === key ? styles.chipOn : ""}`}
+                  aria-pressed={category === key}
+                  onClick={() => setCategory(key)}
+                >
+                  {key === ALL ? t("list.all") : categoryLabel(key)}
+                </button>
+              ))}
+            </div>
+          )}
         </section>
 
-        {/* Content Section */}
-        {isLoading ? (
-          <div className={styles.skeletonGrid} aria-label={t("loading")} role="status">
-            <div className={styles.skeletonCard} />
-            <div className={styles.skeletonCard} />
-            <div className={styles.skeletonCard} />
-          </div>
-        ) : error ? (
-          <div className={styles.errorState} role="alert">
-            <p>{error}</p>
-          </div>
-        ) : courses.length === 0 ? (
-          <div className={styles.emptyState}>
-            <GraduationCap size={40} className={styles.emptyIcon} />
-            <p className={styles.emptyText}>{t("empty")}</p>
-          </div>
-        ) : (
-          <>
-            {filteredCourses.length === 0 ? (
-              <div className={styles.noResultsState}>
-                <p className={styles.noResultsText}>{t("noResults")}</p>
-                <button
-                  type="button"
-                  className={styles.resetBtn}
-                  onClick={() => setSearchQuery("")}
-                >
-                  Clear search
-                </button>
-              </div>
-            ) : (
-              <section className={styles.grid} aria-label={t("title")}>
-                {filteredCourses.map((course) => {
-                  const lessonCount = course.lessons?.length ?? 0;
-                  const category = OCCUPATION_KEYS.includes(course.category)
-                    ? tOccupations(course.category)
-                    : course.category || "General";
-
-                  return (
-                    <article
-                      className={styles.card}
-                      key={course.id}
-                      onClick={() => router.push(`/courses/${course.id}`)}
-                      role="button"
-                      tabIndex={0}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          router.push(`/courses/${course.id}`);
-                        }
-                      }}
-                    >
-                      <div className={styles.cardHeader}>
-                        <div className={styles.cardIconWrapper}>
-                          <BookOpen size={22} />
-                        </div>
-                        <span className={styles.categoryBadge}>{category}</span>
-                      </div>
-
-                      <div className={styles.cardBody}>
-                        <h2 className={styles.cardTitle}>{course.title}</h2>
-                        {course.description && (
-                          <p className={styles.cardDesc}>{course.description}</p>
-                        )}
-                      </div>
-
-                      <div className={styles.cardFooter}>
-                        <div className={styles.lessonMeta}>
-                          <Clock size={15} />
-                          <span>
-                            {lessonCount} {lessonCount === 1 ? t("lesson") : t("lessons")}
-                          </span>
-                        </div>
-                        <span className={styles.startBtn}>
-                          {t("startCourse")} <ArrowRight size={15} className={styles.btnArrow} />
-                        </span>
-                      </div>
-                    </article>
-                  );
-                })}
-              </section>
-            )}
-          </>
+        {continuing.length > 0 && (
+          <section className={styles.section} aria-labelledby="continue-title">
+            <h2 id="continue-title" className={styles.h2}>{t("list.continueTitle")}</h2>
+            <div className={styles.continueGrid}>
+              {continuing.map((course) => (
+                <Link key={course.id} href={`/courses/${course.id}`} className={styles.continueCard}>
+                  <CourseThumb course={course} className={styles.continueThumb} />
+                  <span className={styles.continueBody}>
+                    <strong className={styles.continueTitle}>{course.title}</strong>
+                    <span className={styles.continueMeta}>
+                      {categoryLabel(course.category)} · {t("list.lessonCount", { count: lessonCount(course) })}
+                    </span>
+                  </span>
+                  <span className={styles.continuePlay} aria-hidden="true">
+                    <Play size={18} fill="currentColor" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
         )}
+
+        <section className={styles.section} aria-labelledby="all-title">
+          <div className={styles.sectionHead}>
+            <h2 id="all-title" className={styles.h2}>{t("list.allTitle")}</h2>
+            {!isLoading && !error && (
+              <span className={styles.count}>{t("list.courseCount", { count: shown.length })}</span>
+            )}
+          </div>
+
+          {error ? (
+            <p className={styles.message} role="alert">{t("error")}</p>
+          ) : isLoading ? (
+            <div className={styles.grid} role="status" aria-label={t("loading")}>
+              {Array.from({ length: 6 }, (_, i) => (
+                <div key={i} className={`${styles.card} ${styles.skeleton}`} aria-hidden="true" />
+              ))}
+            </div>
+          ) : courses.length === 0 ? (
+            <p className={styles.empty}>{t("empty")}</p>
+          ) : shown.length === 0 ? (
+            <div className={styles.empty}>
+              <p>{t("noResults")}</p>
+              <button type="button" className={styles.resetBtn} onClick={resetFilters}>
+                {t("list.reset")}
+              </button>
+            </div>
+          ) : (
+            <div className={styles.grid}>
+              {shown.map((course) => {
+                const isEnrolled = enrolledIds.includes(course.id);
+                const isForYou = Boolean(user?.occupation) && course.category === user.occupation;
+                return (
+                  <Link key={course.id} href={`/courses/${course.id}`} className={styles.card}>
+                    <span className={styles.media}>
+                      <CourseThumb course={course} className={styles.thumb} />
+                      <span className={styles.tag}>{categoryLabel(course.category)}</span>
+                      {isForYou && <span className={styles.forYou}>{t("list.forYou")}</span>}
+                      <span className={styles.play} aria-hidden="true">
+                        <Play size={18} fill="currentColor" />
+                      </span>
+                    </span>
+                    <span className={styles.body}>
+                      <strong className={styles.cardTitle}>{course.title}</strong>
+                      {course.description && <span className={styles.desc}>{course.description}</span>}
+                      <span className={styles.footer}>
+                        <span className={styles.meta}>
+                          {t("list.lessonCount", { count: lessonCount(course) })} · {t("list.free")}
+                        </span>
+                        {isEnrolled && (
+                          <span className={styles.enrolled}>
+                            <Check size={16} aria-hidden="true" /> {t("list.enrolled")}
+                          </span>
+                        )}
+                      </span>
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+        </section>
       </div>
     </main>
   );

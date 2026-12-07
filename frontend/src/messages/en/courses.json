@@ -34,7 +34,22 @@
       "load": "We couldn't check your enrollment. Please try again.",
       "enroll": "We couldn't enroll you in this course. Please try again.",
       "unenroll": "We couldn't remove your enrollment. Please try again."
-    }
+    },
+    "tabsLabel": "Course sections",
+    "tabLesson": "This lesson",
+    "tabAbout": "About the course",
+    "tabCommunity": "Community",
+    "tabAi": "Ask AI",
+    "lessonOf": "Lesson {current} / {total}",
+    "nextLesson": "Next lesson",
+    "prevLesson": "Previous lesson",
+    "noLessonNotes": "No written notes for this lesson yet. Watch the video above.",
+    "communityBody": "Ask questions and share what worked for you with members of this course.",
+    "joinToUnlock": "Join this course first to use the community and the AI helper. It is free.",
+    "enrollShort": "Join this course",
+    "enrolledNote": "You have joined this course.",
+    "free": "Free",
+    "hindi": "Hindi"
   },
   "doubtBot": {
     "heading": "Course Doubt Bot",
@@ -62,5 +77,22 @@
     "ctaTitle": "Learned this skill? Start selling what you make",
     "ctaBody": "Open your free shop on the SHG Marketplace and get messages from buyers.",
     "ctaButton": "Go to My Shop"
+  },
+  "list": {
+    "titleA": "Learn a new skill,",
+    "titleHl": "completely free",
+    "lead": "Video courses in Hindi, on your phone, at your own pace. Every course has a community of members and an AI helper for your questions.",
+    "searchPlaceholder": "Search courses, e.g. pickle",
+    "clearSearch": "Clear search",
+    "categoryLabel": "Choose a category",
+    "all": "All",
+    "continueTitle": "Continue where you left off",
+    "allTitle": "All courses",
+    "courseCount": "{count, plural, one {# course} other {# courses}}",
+    "lessonCount": "{count, plural, one {# lesson} other {# lessons}}",
+    "free": "Free",
+    "forYou": "For your work",
+    "enrolled": "Enrolled",
+    "reset": "Show all courses"
   }
 }

@@ -4,6 +4,7 @@ import { buyRequestLimiter } from "../middleware/rateLimiter.js";
 import {
   getBuyRequest,
   listBuyRequestBoard,
+  listLatestBuyRequests,
   listMine,
   patchBuyRequest,
   postBuyRequest,
@@ -11,6 +12,9 @@ import {
 
 // Buyers post requests; SHG members (and the admin) browse the board and see the buyer's phone.
 const router = Router();
+
+// Public teaser for the home page (no buyer data). Must stay above `protect`.
+router.get("/latest", listLatestBuyRequests);
 
 router.use(protect);
 
