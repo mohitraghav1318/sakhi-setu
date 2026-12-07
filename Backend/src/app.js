@@ -17,7 +17,7 @@ app.set("trust proxy", 1);
 
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:3000",
+    origin: (process.env.CLIENT_URL || "http://localhost:3000").replace(/\/+$/, ""),
     credentials: true,
   })
 );
