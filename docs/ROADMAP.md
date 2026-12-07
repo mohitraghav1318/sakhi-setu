@@ -1,0 +1,87 @@
+# Sakhi Setu — Engineering Roadmap
+
+> Created 7 Dec 2026. Task-based, not time-based: pick the next unchecked task whenever you have time.
+> Rule: finish a whole chain before starting the next one. Half-built five features < one fully working loop.
+
+## How to work on any task (engineer habits)
+
+1. **Design doc first** for anything bigger than a bug: `docs/design/<feature>.md` covering the problem, data model, API, what could break, and how we measure success.
+2. **Decision record** for every real choice (e.g. "why Gemini", "why match at write time"): add it under `## Decisions` at the bottom of this file.
+3. **Success metric decided before building**, not after.
+4. UI polish happens **with** the feature that touches that page, so each page is reworked once.
+5. Work on `dev`, merge to `main` only to deploy. Report in `docs/reports/`.
+
+---
+
+## Stage 0: Hardening (app is live, protect it first)
+
+- [x] **0.1 Change placeholder admin password** (`node scripts/resetAdminPassword.js`). *Why:* weak admin on a live app = anyone can wipe the marketplace.
+- [ ] **0.2 Env audit:** Render (`NODE_ENV=production`, `CLIENT_URL`, Cloudinary, `DATABASE_URL` = correct Neon DB), Vercel `NEXT_PUBLIC_API_URL`. Checklist: `docs/reports/phase5a-admin-api.md`.
+- [ ] **0.3 Error logging** (Sentry free tier, or an `ErrorLog` table written by the error handler). *Why:* see production bugs before users report them.
+- [ ] **0.4 Clean tech debt:** lint errors (`useSearchableSelect.js`, `AuthContext.jsx`), move `InfoScreen` to `components/`, run `node scripts/cleanupTestData.js --confirm`, delete `Backend/_chk.mjs`, set `SUPPORT_EMAIL`.
+- [ ] **0.5 PWA manifest** (`manifest.json` + icons). *Why:* "install app" on phones with no mobile app to maintain.
+
+## Stage 1: AI foundation (infrastructure, not a feature)
+
+Build one AI layer that every AI feature uses.
+
+```
+Backend/src/services/ai/
+  aiClient.js   → single Gemini wrapper: model name, timeout, retry in one place
+  prompts/      → one file per feature, versioned
+  schemas.js    → validate AI JSON output (AI can return a bad format)
+  usage.js      → log every call: user, feature, tokens, latency, success/fail
+```
+
+- [x] **1.1 Design doc** `docs/design/ai-layer.md` (draft written 8 Dec; confirm limits).
+- [ ] **1.2 `aiClient.js` wrapper**; move the existing DoubtBot onto it.
+- [ ] **1.3 `AiUsage` Prisma model** + logging. *Why:* cost/quota visibility and a real metric ("AI helped create N listings").
+- [ ] **1.4 Per-user daily AI limit, DB-based** (not the in-memory limiter, which resets on every Render restart). *Why:* one user must not burn the whole free quota.
+- [ ] **1.5 Output validation + fallbacks** (bad JSON → friendly Hindi error, never a crash).
+
+**Design principle:** AI only *suggests*; the user reviews and saves. AI never writes to the DB on its own.
+
+## Stage 2: The core loop (Seller lists → Buyer matched → Seller notified)
+
+These three chain together. Do them in order and don't start Stage 3 until all three work end to end.
+
+- [ ] **2.1 AI Listing Assistant** + restyle *My Shop*.
+  `POST /api/ai/listing-draft` (text, optional photo) → Gemini → validated `{title_hi, title_en, description_hi, description_en, category, priceRange, photoTips}` → pre-fills the product form. Saving uses the existing product API.
+  *Why first:* sellers' biggest blocker is "I don't know how to write it". Highest value, lowest risk.
+  *Metric:* % of AI drafts saved with few edits.
+- [ ] **2.2 Buy Request ↔ Seller matching** + restyle *Buy Requests*.
+  When a buy request is created, AI extracts `{category, keywords}` **once, at write time** and stores them. Matching = a plain Prisma query. Seller dashboard shows "Requests for you".
+  *Why write time:* one AI call per request instead of one per page view.
+- [ ] **2.3 Notifications.** `Notification` model + dashboard bell (email/WhatsApp later).
+  *Why:* a match the seller never sees is worthless.
+
+## Stage 3: Retention and growth
+
+- [ ] **3.1 Seller Insights** + restyle *Marketplace browse / Product detail*. `ProductView` event table → "this week: 40 views, 3 inquiries".
+- [ ] **3.2 Costing / Price Helper.** Plain formula first (cost + labour + margin) — **no AI needed**. AI tips later, optional.
+- [ ] **3.3 Lesson progress + Learning Path.** `LessonProgress` model + occupation-based "next lessons for you". Restyle DoubtBot / CourseDescription / community here.
+- [ ] **3.4 Voice input** (Web Speech API, `hi-IN`) on the Listing Assistant and search. Frontend only.
+
+## Remaining UI polish (pick up alongside nearby tasks)
+
+- [ ] Shop page
+- [ ] Remaining admin pages
+
+## Not now (and why)
+
+- **Payments / cart:** GST, refunds, trust, escrow. Stay "discover + contact" until there are real users.
+- **Embeddings / vector DB:** overkill for ~20 products; revisit at ~1000+.
+- **Native mobile app:** the PWA is enough.
+- **Microservices:** solo developer, so the monolith stays.
+- **AI news-matching agent:** parked; the features above are more useful.
+
+## Decisions
+
+- *(add records here: date — decision — why — alternatives rejected)*
+
+## Design docs index
+- Stage 0: `docs/design/stage0-hardening.md`
+- Stage 1: `docs/design/ai-layer.md`
+- 2.1: `docs/design/listing-assistant.md`
+- 2.2: `docs/design/buy-request-matching.md`
+- 2.3: `docs/design/notifications.md`
