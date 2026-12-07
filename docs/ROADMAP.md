@@ -16,7 +16,10 @@
 ## Stage 0: Hardening (app is live, protect it first)
 
 - [x] **0.1 Change placeholder admin password** (`node scripts/resetAdminPassword.js`). *Why:* weak admin on a live app = anyone can wipe the marketplace.
-- [ ] **0.2 Env audit:** Render (`NODE_ENV=production`, `CLIENT_URL`, Cloudinary, `DATABASE_URL` = correct Neon DB), Vercel `NEXT_PUBLIC_API_URL`. Checklist: `docs/reports/phase5a-admin-api.md`.
+- [x] **0.2 Env audit** (done 8 Dec).
+- [x] **0.2b Split dev/prod DB** (8 Dec): local Docker Postgres (`Backend/docker-compose.yml`), Neon only for production. Local DB migrated + seeded.
+- [ ] **0.2c BEFORE NEXT DEPLOY:** add `&& npx prisma migrate deploy` to Render's Build Command, or new migrations will never reach production.
+- ~~0.2 old:~~ Render (`NODE_ENV=production`, `CLIENT_URL`, Cloudinary, `DATABASE_URL` = correct Neon DB), Vercel `NEXT_PUBLIC_API_URL`. Checklist: `docs/reports/phase5a-admin-api.md`.
 - [ ] **0.3 Error logging** (Sentry free tier, or an `ErrorLog` table written by the error handler). *Why:* see production bugs before users report them.
 - [ ] **0.4 Clean tech debt:** lint errors (`useSearchableSelect.js`, `AuthContext.jsx`), move `InfoScreen` to `components/`, run `node scripts/cleanupTestData.js --confirm`, delete `Backend/_chk.mjs`, set `SUPPORT_EMAIL`.
 - [ ] **0.5 PWA manifest** (`manifest.json` + icons). *Why:* "install app" on phones with no mobile app to maintain.
@@ -33,10 +36,10 @@ Backend/src/services/ai/
   usage.js      → log every call: user, feature, tokens, latency, success/fail
 ```
 
-- [x] **1.1 Design doc** `docs/design/ai-layer.md` (draft written 8 Dec; confirm limits).
+- [x] **1.1 Design doc** `docs/design/ai-layer.md` (accepted 8 Dec).
 - [ ] **1.2 `aiClient.js` wrapper**; move the existing DoubtBot onto it.
 - [ ] **1.3 `AiUsage` Prisma model** + logging. *Why:* cost/quota visibility and a real metric ("AI helped create N listings").
-- [ ] **1.4 Per-user daily AI limit, DB-based** (not the in-memory limiter, which resets on every Render restart). *Why:* one user must not burn the whole free quota.
+- [ ] **1.4 Per-user AI abuse limits:** 1 request/sec burst guard (in-memory) + N requests per rolling 10-minute window (DB-based, survives restarts). No daily caps, no paid tier. *Why:* stop abuse of the shared free Gemini quota without rationing real users.
 - [ ] **1.5 Output validation + fallbacks** (bad JSON → friendly Hindi error, never a crash).
 
 **Design principle:** AI only *suggests*; the user reviews and saves. AI never writes to the DB on its own.

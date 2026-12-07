@@ -1,10 +1,10 @@
-# HANDOFF: Sakhi Setu (formerly LMS / Rural Women Helper) — as of 7 Dec 2026, 23:50
+# HANDOFF: Sakhi Setu (formerly LMS / Rural Women Helper) — as of 8 Dec 2026, 00:35
 
 Read this first in a new thread. Repo: `~/Desktop/mini-project/Rular-Women-Helper` (no root package.json; `Backend/` and `frontend/` are separate npm projects). Mohit (call him **Zero**) is the **only developer**: teammates exist on paper but don't code, so keep everything solo-manageable.
 
 **Token rule (Mohit, 7 Dec):** do NOT run tests, browser checks or screenshots yourself. Mohit tests himself. Write the code, run at most a quick lint, and stop. Save tokens everywhere.
 
-**Roadmap (7 Dec):** the plan lives in `docs/ROADMAP.md` — task-based, no weekly timeline (Mohit works irregularly). Always pick the first unchecked task there. Note: `docs/` is in `.gitignore`, so docs are local only.
+**Roadmap (7 Dec):** the plan lives in `docs/ROADMAP.md` — task-based, no weekly timeline (Mohit works irregularly). Always pick the first unchecked task there. `docs/` is git-tracked since 8 Dec (only `docs/**/*-screens/` screenshots are ignored).
 
 ---
 
@@ -63,16 +63,17 @@ A bilingual (Hindi default, English) platform for rural women in Self Help Group
 
 ## 6. Gotchas
 
+- **Databases (8 Dec):** Neon = production (Render only). Local = Docker Postgres (`Backend/docker-compose.yml`, `localhost:5433`). Seeds, test users, cleanup scripts and `migrate dev` only ever run locally. Prod schema changes go via `prisma migrate deploy`.
+
 - Neon/IPv6: run backend with `NODE_OPTIONS=--dns-result-order=ipv4first` (npm scripts do). Scripts importing `src/config/db.js` must load `.env`.
 - Neon/Render cold start: first request after idle can fail or be slow; warm up before a demo.
 - Stale servers on 3000/5000: `ss -ltnp | grep 3000`, then `kill <pid>`.
 - `npm run build` while `next dev` runs in the same folder breaks dev routes.
 - next-intl ICU: single quote is an escape char.
 - Prisma: `--create-only`, read SQL, then apply; never `migrate reset`.
-- Rate limiters are in-memory (reset on Render restart) — AI limits must be DB-based (Roadmap 1.4).
+- Rate limiters are in-memory (reset on Render restart) — AI window limits must be DB-based (Roadmap 1.4).
 - The desktop app's built-in browser pane blocks the frontend's cross-origin calls to :5000 — not an app bug.
 - next-intl `router.push/replace` adds the locale itself: pass locale-less paths.
-- `docs/` is gitignored.
 
 ## 7. Open items
 
@@ -81,8 +82,8 @@ All open items (hardening, cleanup, admin password, env audit, lint, InfoScreen 
 ## 8. NEXT STEP: follow docs/ROADMAP.md
 
 Task-based order (no dates):
-- **Stage 0 — Hardening:** admin password, env audit, error logging, tech-debt cleanup, PWA manifest.
-- **Stage 1 — AI foundation:** `Backend/src/services/ai/` (`aiClient.js` wrapper, `prompts/`, `schemas.js` output validation, `usage.js`), `AiUsage` model, DB-based per-user daily AI limit, move DoubtBot onto it. Principle: AI only suggests, the user saves.
+- **Stage 0 — Hardening:** admin password ✅, env audit ✅, split dev/prod DB via local Docker Postgres (0.2b, in progress), error logging, tech-debt cleanup, PWA manifest.
+- **Stage 1 — AI foundation:** `Backend/src/services/ai/` (`aiClient.js` wrapper, `prompts/`, `schemas.js` output validation, `usage.js`), `AiUsage` model, per-user AI abuse limits (1/sec burst + N per rolling 10 min, DB-based; no daily caps, users never pay for AI), move DoubtBot onto it. Principle: AI only suggests, the user saves.
 - **Stage 2 — Core loop (in order, finish all three):** AI Listing Assistant (+ My Shop restyle) → Buy Request ↔ Seller matching, keywords extracted once at write time (+ Buy Requests restyle) → Notifications.
 - **Stage 3 — Growth:** Seller Insights (`ProductView`) + browse/product restyle, Costing helper (formula, no AI), LessonProgress + learning path (+ DoubtBot/community restyle), voice input (Web Speech `hi-IN`).
 - **Not now:** payments/cart, embeddings/vector DB, native app, microservices, AI news agent.

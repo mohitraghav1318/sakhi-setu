@@ -13,7 +13,7 @@ Sellers know their product but struggle to write a title/description, pick a cat
 Nothing is saved by the AI step.
 
 ## 3. API
-`POST /api/ai/listing-draft` — `protect`, active seller only, burst limiter + daily limit (LISTING_DRAFT, 15/day).
+`POST /api/ai/listing-draft` — `protect`, active seller only, burst limiter + window limit (LISTING_DRAFT, 5 per 10 min).
 
 Request:
 ```json

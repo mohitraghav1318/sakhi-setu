@@ -1,0 +1,19 @@
+# Local development database only. Production uses Neon (Render's DATABASE_URL).
+# Start:  docker compose up -d      Stop: docker compose stop
+# Wipe:   docker compose down -v    (deletes all local data)
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: sakhi-setu-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sakhi
+      POSTGRES_PASSWORD: sakhi_local_dev
+      POSTGRES_DB: sakhi_setu
+    ports:
+      - "5433:5432" # 5433 on the laptop so it never clashes with a system Postgres
+    volumes:
+      - sakhi_pgdata:/var/lib/postgresql/data
+
+volumes:
+  sakhi_pgdata:
