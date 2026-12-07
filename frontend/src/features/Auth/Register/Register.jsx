@@ -9,6 +9,7 @@ import Input from "@/components/Input/Input";
 import SearchableSelect from "@/components/SearchableSelect/SearchableSelect";
 import FormMessage from "@/components/FormMessage/FormMessage";
 import Highlight from "@/features/Home/components/Highlight/Highlight";
+import InfoScreen from "@/features/Marketplace/components/InfoScreen/InfoScreen";
 import AuthSplit from "../components/AuthSplit/AuthSplit";
 import PasswordInput from "../components/PasswordInput/PasswordInput";
 import { OCCUPATION_KEYS, STATE_KEYS } from "./data/register.data";
@@ -25,6 +26,7 @@ export default function Register() {
   const t = useTranslations("register");
   const tStates = useTranslations("states");
   const tOccupations = useTranslations("occupations");
+  const tCommon = useTranslations("common");
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get("redirect") || undefined;
   const initialRole = searchParams.get("role") === "BUYER" ? "BUYER" : "SHG_MEMBER";
@@ -37,10 +39,14 @@ export default function Register() {
     fieldErrors,
     formError,
     isSubmitting,
+    isRedirecting,
     handleChange,
     handleValueChange,
     handleSubmit,
   } = useRegister({ redirectTo, initialRole });
+
+  // Checking the session, or already logged in: no form flash before the redirect.
+  if (isRedirecting) return <InfoScreen loading text={tCommon("loading")} />;
 
   const stateOptions = STATE_KEYS.map((key) => ({ value: key, label: tStates(key) }));
   const occupationOptions = OCCUPATION_KEYS.map((key) => ({ value: key, label: tOccupations(key) }));

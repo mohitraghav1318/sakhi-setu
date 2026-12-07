@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { translateApiMessage } from "@/lib/translateApiError";
@@ -12,13 +12,20 @@ const initialForm = { email: "", password: "" };
 
 export function useLogin({ redirectTo } = {}) {
   const router = useRouter();
-  const { refreshUser } = useAuth();
+  const { user, isLoading, refreshUser } = useAuth();
   const t = useTranslations("login");
   const tApi = useTranslations("apiErrors");
   const [form, setForm] = useState(initialForm);
   const [fieldErrors, setFieldErrors] = useState({});
   const [formError, setFormError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Already logged in (on page load, or right after a successful submit) →
+  // leave the auth page. replace() keeps /login out of the back history.
+  const isRedirecting = isLoading || !!user;
+  useEffect(() => {
+    if (!isLoading && user) router.replace(landingPath(user, redirectTo));
+  }, [isLoading, user, router, redirectTo]);
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -46,8 +53,10 @@ export function useLogin({ redirectTo } = {}) {
     setIsSubmitting(true);
     try {
       await loginUser(form);
-      const user = await refreshUser();
-      router.push(landingPath(user, redirectTo));
+      // The effect above redirects once `user` is set. If /me fails, the cookie
+      // is set but the account did not load: say so instead of a silent form.
+      const me = await refreshUser();
+      if (!me) setFormError(t("errors.sessionFailed"));
     } catch (err) {
       setFormError(translateApiMessage(err.message, tApi));
     } finally {
@@ -55,5 +64,5 @@ export function useLogin({ redirectTo } = {}) {
     }
   }
 
-  return { form, fieldErrors, formError, isSubmitting, handleChange, handleSubmit };
+  return { form, fieldErrors, formError, isSubmitting, isRedirecting, handleChange, handleSubmit };
 }

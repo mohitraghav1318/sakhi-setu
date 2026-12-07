@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { registerUser } from "@/lib/authApi";
@@ -24,7 +24,7 @@ const initialForm = {
 // (Phase 4a report, POST /api/auth/register).
 export function useRegister({ redirectTo, initialRole = "SHG_MEMBER" } = {}) {
   const router = useRouter();
-  const { refreshUser } = useAuth();
+  const { user, isLoading, refreshUser } = useAuth();
   const tErrors = useTranslations("register.errors");
   const tApi = useTranslations("apiErrors");
   const [role, setRoleState] = useState(initialRole);
@@ -32,6 +32,13 @@ export function useRegister({ redirectTo, initialRole = "SHG_MEMBER" } = {}) {
   const [fieldErrors, setFieldErrors] = useState({});
   const [formError, setFormError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Already logged in (on page load, or right after a successful submit) →
+  // leave the auth page. replace() keeps /register out of the back history.
+  const isRedirecting = isLoading || !!user;
+  useEffect(() => {
+    if (!isLoading && user) router.replace(landingPath(user, redirectTo));
+  }, [isLoading, user, router, redirectTo]);
 
   const isBuyer = role === "BUYER";
 
@@ -114,8 +121,10 @@ export function useRegister({ redirectTo, initialRole = "SHG_MEMBER" } = {}) {
     setIsSubmitting(true);
     try {
       await registerUser({ ...form, role });
-      const user = await refreshUser();
-      router.push(landingPath(user, redirectTo));
+      // The effect above redirects once `user` is set. If /me fails, the cookie
+      // is set but the account did not load: say so instead of a silent form.
+      const me = await refreshUser();
+      if (!me) setFormError(tErrors("sessionFailed"));
     } catch (err) {
       // A backend validation error lists the problems in `errors`.
       setFormError(apiErrorText(err, tApi) || "Registration failed");
@@ -132,6 +141,7 @@ export function useRegister({ redirectTo, initialRole = "SHG_MEMBER" } = {}) {
     fieldErrors,
     formError,
     isSubmitting,
+    isRedirecting,
     handleChange,
     handleValueChange,
     handleSubmit,

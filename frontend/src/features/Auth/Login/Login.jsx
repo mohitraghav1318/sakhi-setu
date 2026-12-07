@@ -8,6 +8,7 @@ import { Link } from "@/i18n/navigation";
 import Input from "@/components/Input/Input";
 import FormMessage from "@/components/FormMessage/FormMessage";
 import Highlight from "@/features/Home/components/Highlight/Highlight";
+import InfoScreen from "@/features/Marketplace/components/InfoScreen/InfoScreen";
 import AuthSplit from "../components/AuthSplit/AuthSplit";
 import PasswordInput from "../components/PasswordInput/PasswordInput";
 import { useLogin } from "./hooks/useLogin";
@@ -20,10 +21,14 @@ const PERKS = ["courses", "shop", "requests"];
 
 export default function Login() {
   const t = useTranslations("login");
+  const tCommon = useTranslations("common");
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get("redirect") || undefined;
 
-  const { form: values, fieldErrors, formError, isSubmitting, handleChange, handleSubmit } = useLogin({ redirectTo });
+  const { form: values, fieldErrors, formError, isSubmitting, isRedirecting, handleChange, handleSubmit } = useLogin({ redirectTo });
+
+  // Checking the session, or already logged in: no form flash before the redirect.
+  if (isRedirecting) return <InfoScreen loading text={tCommon("loading")} />;
 
   const side = {
     title: t("side.title"),

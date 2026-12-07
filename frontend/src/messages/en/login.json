@@ -22,7 +22,8 @@
   "safeNote": "Your details are safe. We never share them with anyone.",
   "errors": {
     "emailRequired": "Please enter your email",
-    "passwordRequired": "Please enter your password"
+    "passwordRequired": "Please enter your password",
+    "sessionFailed": "You're signed in, but we couldn't load your account. Please refresh the page."
   },
   "side": {
     "photoAlt": "Colourful hand embroidery",
