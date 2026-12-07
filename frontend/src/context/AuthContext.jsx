@@ -37,9 +37,17 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
+  // Initial load. State already starts as isLoading=true, error=null, so the effect
+  // only sets state in promise callbacks (reactCompiler: no setState in the effect body).
   useEffect(() => {
-    refreshUser();
-  }, [refreshUser]);
+    getCurrentUser()
+      .then((data) => setUser(data?.data || null))
+      .catch((err) => {
+        setUser(null);
+        setError(err);
+      })
+      .finally(() => setIsLoading(false));
+  }, []);
 
   const logout = useCallback(async () => {
     try {

@@ -6,7 +6,7 @@ import { CalendarDays, ClipboardList, MapPin, Plus, WifiOff } from "lucide-react
 import { Link } from "@/i18n/navigation";
 import FormMessage from "@/components/FormMessage/FormMessage";
 import ApiErrorMessage from "@/features/MyShop/components/ApiErrorMessage/ApiErrorMessage";
-import InfoScreen from "@/features/Marketplace/components/InfoScreen/InfoScreen";
+import InfoScreen from "@/components/InfoScreen/InfoScreen";
 import { NEW_PATH, formatDate, formatNeededBy, isExpired, isOpenCapError } from "../../data/buyRequests.data";
 import { useMyRequests } from "./hooks/useMyRequests";
 import styles from "./MyRequests.module.scss";

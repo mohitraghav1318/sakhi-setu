@@ -5,7 +5,7 @@ import { ArrowLeft, CheckCircle2, PackageSearch, WifiOff, XCircle } from "lucide
 import { Link } from "@/i18n/navigation";
 import ContactBlock from "@/features/Marketplace/components/ContactBlock/ContactBlock";
 import ProductGrid from "@/features/Marketplace/components/ProductGrid/ProductGrid";
-import InfoScreen from "@/features/Marketplace/components/InfoScreen/InfoScreen";
+import InfoScreen from "@/components/InfoScreen/InfoScreen";
 import { MARKETPLACE_PATH } from "@/features/Marketplace/data/marketplace.data";
 import Gallery from "./components/Gallery/Gallery";
 import SellerCard from "./components/SellerCard/SellerCard";

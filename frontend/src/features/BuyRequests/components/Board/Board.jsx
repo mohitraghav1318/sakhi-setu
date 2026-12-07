@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { Inbox, ShieldAlert, WifiOff } from "lucide-react";
 import Button from "@/components/Button/Button";
 import ApiErrorMessage from "@/features/MyShop/components/ApiErrorMessage/ApiErrorMessage";
-import InfoScreen from "@/features/Marketplace/components/InfoScreen/InfoScreen";
+import InfoScreen from "@/components/InfoScreen/InfoScreen";
 import BoardFilters from "./BoardFilters";
 import RequestCard from "./RequestCard";
 import { useBoard } from "./hooks/useBoard";

@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { ShieldAlert } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import InfoScreen from "@/features/Marketplace/components/InfoScreen/InfoScreen";
+import InfoScreen from "@/components/InfoScreen/InfoScreen";
 import Board from "./components/Board/Board";
 import MyRequests from "./components/MyRequests/MyRequests";
 import RequestForm from "./components/RequestForm/RequestForm";

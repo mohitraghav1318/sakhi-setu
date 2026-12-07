@@ -241,3 +241,18 @@ model BuyRequest {
   @@index([status])
   @@index([category])
 }
+
+// 5xx errors written by middleware/errorHandler.js. No relation to User on purpose:
+// a log row must survive the user being deleted.
+model ErrorLog {
+  id        Int      @id @default(autoincrement())
+  status    Int
+  message   String
+  path      String
+  method    String
+  userId    Int?
+  stack     String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}

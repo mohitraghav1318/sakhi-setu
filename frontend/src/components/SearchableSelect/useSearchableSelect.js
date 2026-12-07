@@ -5,7 +5,10 @@ import { useState, useRef, useEffect, useMemo } from "react";
 export function useSearchableSelect({ options = [], value, onChange, disabled }) {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [highlightedIndex, setHighlightedIndex] = useState(-1);
+  // The highlight is stored with the list it was set for. When the filtered list
+  // changes, the stored index no longer applies and we fall back to the first item.
+  // (Derived during render instead of reset in an effect — reactCompiler rule.)
+  const [highlight, setHighlight] = useState({ list: null, index: -1 });
 
   const containerRef = useRef(null);
   const inputRef = useRef(null);
@@ -16,6 +19,19 @@ export function useSearchableSelect({ options = [], value, onChange, disabled })
     const query = searchQuery.toLowerCase().trim();
     return options.filter((opt) => opt.label.toLowerCase().includes(query));
   }, [options, searchQuery]);
+
+  const defaultIndex = filteredOptions.length > 0 ? 0 : -1;
+  const highlightedIndex =
+    highlight.list === filteredOptions ? highlight.index : defaultIndex;
+
+  // Same API as a useState setter: accepts a value or an updater function.
+  function setHighlightedIndex(next) {
+    setHighlight((prev) => {
+      const current = prev.list === filteredOptions ? prev.index : defaultIndex;
+      const index = typeof next === "function" ? next(current) : next;
+      return { list: filteredOptions, index };
+    });
+  }
 
   // Find currently selected option label
   const selectedOption = useMemo(() => {
@@ -37,11 +53,6 @@ export function useSearchableSelect({ options = [], value, onChange, disabled })
       document.removeEventListener("touchstart", handleClickOutside);
     };
   }, []);
-
-  // Reset highlight index when filtered list changes
-  useEffect(() => {
-    setHighlightedIndex(filteredOptions.length > 0 ? 0 : -1);
-  }, [filteredOptions]);
 
   function handleSelect(optionValue) {
     if (disabled) return;

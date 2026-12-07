@@ -7,7 +7,7 @@ import ApiErrorMessage from "@/features/MyShop/components/ApiErrorMessage/ApiErr
 import FilterBar from "./components/FilterBar/FilterBar";
 import CategoryChips from "./components/CategoryChips/CategoryChips";
 import ProductGrid from "./components/ProductGrid/ProductGrid";
-import InfoScreen from "./components/InfoScreen/InfoScreen";
+import InfoScreen from "@/components/InfoScreen/InfoScreen";
 import BuyerBanner from "./components/BuyerBanner/BuyerBanner";
 import { useMarketplace } from "./hooks/useMarketplace";
 import { PAGE_SIZE, hasActiveFilters } from "./data/marketplace.data";

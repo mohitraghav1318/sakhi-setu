@@ -20,8 +20,8 @@
 - [x] **0.2b Split dev/prod DB** (8 Dec): local Docker Postgres (`Backend/docker-compose.yml`), Neon only for production. Local DB migrated + seeded.
 - [ ] **0.2c BEFORE NEXT DEPLOY:** add `&& npx prisma migrate deploy` to Render's Build Command, or new migrations will never reach production.
 - ~~0.2 old:~~ Render (`NODE_ENV=production`, `CLIENT_URL`, Cloudinary, `DATABASE_URL` = correct Neon DB), Vercel `NEXT_PUBLIC_API_URL`. Checklist: `docs/reports/phase5a-admin-api.md`.
-- [ ] **0.3 Error logging** (Sentry free tier, or an `ErrorLog` table written by the error handler). *Why:* see production bugs before users report them.
-- [ ] **0.4 Clean tech debt:** lint errors (`useSearchableSelect.js`, `AuthContext.jsx`), move `InfoScreen` to `components/`, run `node scripts/cleanupTestData.js --confirm`, delete `Backend/_chk.mjs`, set `SUPPORT_EMAIL`.
+- [x] **0.3 Error logging** (8 Dec, ErrorLog table; report `docs/reports/stage0-errorlog-cleanup.md`) (Sentry free tier, or an `ErrorLog` table written by the error handler). *Why:* see production bugs before users report them.
+- [x] **0.4 Clean tech debt** (8 Dec; also `"type": "module"` in Backend. Still open: `SUPPORT_EMAIL`, `cleanupTestData.js` on prod): lint errors (`useSearchableSelect.js`, `AuthContext.jsx`), move `InfoScreen` to `components/`, run `node scripts/cleanupTestData.js --confirm`, delete `Backend/_chk.mjs`, set `SUPPORT_EMAIL`.
 - [ ] **0.5 PWA manifest** (`manifest.json` + icons). *Why:* "install app" on phones with no mobile app to maintain.
 
 ## Stage 1: AI foundation (infrastructure, not a feature)

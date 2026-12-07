@@ -38,7 +38,7 @@ Backend, from `Backend/`:
 Frontend, from `frontend/`:
 
 - `npm run dev` / `npm run build` / `npm start`
-- `npm run lint` currently fails on 4 pre-existing `react-hooks/set-state-in-effect` errors (`Navbar`, `SearchableSelect`, `AuthContext`, `useScrollReveal`). Do not treat them as regressions.
+- `npm run lint` is clean (0 errors) since 8 Dec. Any lint error is a regression.
 - `npx tsc --noEmit` passes.
 - `node --test "src/**/*.test.js"` (no `npm test` script)
 

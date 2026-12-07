@@ -9,7 +9,7 @@ import Input from "@/components/Input/Input";
 import SearchableSelect from "@/components/SearchableSelect/SearchableSelect";
 import FormMessage from "@/components/FormMessage/FormMessage";
 import Highlight from "@/features/Home/components/Highlight/Highlight";
-import InfoScreen from "@/features/Marketplace/components/InfoScreen/InfoScreen";
+import InfoScreen from "@/components/InfoScreen/InfoScreen";
 import AuthSplit from "../components/AuthSplit/AuthSplit";
 import PasswordInput from "../components/PasswordInput/PasswordInput";
 import { OCCUPATION_KEYS, STATE_KEYS } from "./data/register.data";

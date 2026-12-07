@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Inbox, WifiOff } from "lucide-react";
-import InfoScreen from "@/features/Marketplace/components/InfoScreen/InfoScreen";
+import InfoScreen from "@/components/InfoScreen/InfoScreen";
 import ApiErrorMessage from "@/features/MyShop/components/ApiErrorMessage/ApiErrorMessage";
 import Button from "@/components/Button/Button";
 import ListToolbar from "./ListToolbar";
