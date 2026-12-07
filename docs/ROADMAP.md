@@ -18,7 +18,7 @@
 - [x] **0.1 Change placeholder admin password** (`node scripts/resetAdminPassword.js`). *Why:* weak admin on a live app = anyone can wipe the marketplace.
 - [x] **0.2 Env audit** (done 8 Dec).
 - [x] **0.2b Split dev/prod DB** (8 Dec): local Docker Postgres (`Backend/docker-compose.yml`), Neon only for production. Local DB migrated + seeded.
-- [ ] **0.2c BEFORE NEXT DEPLOY:** add `&& npx prisma migrate deploy` to Render's Build Command, or new migrations will never reach production.
+- [x] **0.2c Render build command** (8 Dec): `npm install --include=dev && npx prisma generate && npx prisma migrate deploy` (`--include=dev` because the prisma CLI is a devDependency and Render runs with NODE_ENV=production). Verify in logs on the next deploy.
 - ~~0.2 old:~~ Render (`NODE_ENV=production`, `CLIENT_URL`, Cloudinary, `DATABASE_URL` = correct Neon DB), Vercel `NEXT_PUBLIC_API_URL`. Checklist: `docs/reports/phase5a-admin-api.md`.
 - [x] **0.3 Error logging** (8 Dec, ErrorLog table; report `docs/reports/stage0-errorlog-cleanup.md`) (Sentry free tier, or an `ErrorLog` table written by the error handler). *Why:* see production bugs before users report them.
 - [x] **0.4 Clean tech debt** (8 Dec; also `"type": "module"` in Backend. Still open: `SUPPORT_EMAIL`, `cleanupTestData.js` on prod): lint errors (`useSearchableSelect.js`, `AuthContext.jsx`), move `InfoScreen` to `components/`, run `node scripts/cleanupTestData.js --confirm`, delete `Backend/_chk.mjs`, set `SUPPORT_EMAIL`.
