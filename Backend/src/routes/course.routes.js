@@ -17,7 +17,7 @@ import {
 import { createCoursePost, listCoursePosts } from "../controllers/community.controller.js";
 import { askDoubt } from "../controllers/doubt.controller.js";
 import { extractLessonNotes } from "../controllers/notes.controller.js";
-import { askLimiter, notesLimiter } from "../middleware/rateLimiter.js";
+import { aiBurstLimiter, notesLimiter } from "../middleware/rateLimiter.js";
 
 const router = Router();
 
@@ -50,7 +50,7 @@ router.delete(
 router.post("/:courseId/enroll", protect, enrollInCourse);
 router.delete("/:courseId/enroll", protect, unenrollFromCourse);
 router.get("/:courseId/enrollment-status", protect, getEnrollmentStatus);
-router.post("/:courseId/ask", protect, askLimiter, askDoubt);
+router.post("/:courseId/ask", protect, aiBurstLimiter, askDoubt);
 router.get("/:courseId/posts", protect, listCoursePosts);
 router.post("/:courseId/posts", protect, createCoursePost);
 

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { generateCourseOutline } from "@/lib/courseAiApi";
+import { translateApiError } from "@/lib/translateApiError";
 import { buildCourseDescription } from "../outlineToCourse";
 
 const initialRequest = {
@@ -30,6 +31,7 @@ export function useAiCourseAssistant(onApply, options = {}) {
   const initialCourse = options.initialCourse || null;
   const isEdit = mode === "edit";
   const t = useTranslations("adminCourses");
+  const tApi = useTranslations("apiErrors");
   const [isOpen, setIsOpen] = useState(false);
   const [request, setRequest] = useState(() =>
     isEdit && initialCourse
@@ -100,7 +102,7 @@ export function useAiCourseAssistant(onApply, options = {}) {
       });
     } catch (err) {
       setOutline(null);
-      setError(err.message || t("ai.error"));
+      setError(translateApiError(err, tApi)?.message || t("ai.error"));
     } finally {
       setIsGenerating(false);
     }

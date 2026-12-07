@@ -103,7 +103,22 @@ export const API_ERROR_KEYS = {
   "Title must be between 5 and 100 characters.": "titleLength5",
   "Title must be text.": "titleText",
   "To remove a product, delete it instead.": "removeByDelete",
+  "Too many AI requests. Please wait a second and try again.": "aiBurst",
+  "Too many AI requests. Please wait a few minutes and try again.": "aiWindowLimit",
 };
+
+// AI rolling-window limit (Backend services/ai/usage.js): the 429 body has
+// `retryAfterSec`, shown as whole minutes (rounded up, at least 1).
+const AI_WINDOW_LIMIT_MESSAGE = "Too many AI requests. Please wait a few minutes and try again.";
+
+function aiWindowLimitText(error, t) {
+  const seconds = Number(error.retryAfterSec);
+  const has = (key) => (typeof t?.has === "function" ? t.has(key) : true);
+  if (!Number.isFinite(seconds) || seconds <= 0 || typeof t !== "function" || !has("aiWindowLimitMinutes")) {
+    return null;
+  }
+  return t("aiWindowLimitMinutes", { minutes: Math.max(1, Math.ceil(seconds / 60)) });
+}
 
 // Messages with numbers in them.
 const API_ERROR_PATTERNS = [
@@ -134,9 +149,10 @@ export function translateApiMessage(message, t) {
 // into a plain { status, message, errors } object. Strings and empty values pass through, so callers can hand in anything they show.
 export function translateApiError(error, t) {
   if (!error || typeof error !== "object") return error;
+  const aiWindowText = error.message === AI_WINDOW_LIMIT_MESSAGE ? aiWindowLimitText(error, t) : null;
   return {
     status: error.status,
-    message: translateApiMessage(error.message, t),
+    message: aiWindowText || translateApiMessage(error.message, t),
     errors: Array.isArray(error.errors) ? error.errors.map((item) => translateApiMessage(item, t)) : [],
   };
 }

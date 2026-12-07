@@ -171,7 +171,8 @@ export function buildTutorPrompt({ courseContext, hasNotes, matchedNotes, questi
 
 // Only the question plus course/lesson text go to Gemini.
 // No user names, emails, or other personal information are included.
-export async function answerTutor({ course, excerpts, matchedNotes, question, language, history = [] }) {
+// `userId` is only used for AiUsage logging and the window limit.
+export async function answerTutor({ course, excerpts, matchedNotes, question, language, history = [], userId }) {
   const hasNotes = excerpts.length > 0;
   const courseContext = buildCourseContext(course, excerpts);
   const prompt = buildTutorPrompt({
@@ -188,10 +189,15 @@ export async function answerTutor({ course, excerpts, matchedNotes, question, la
     maxOutputTokens: 2048,
     temperature: 0.4,
     feature: "DOUBT_BOT",
+    userId,
+    // Runs inside callModel, so a rejected answer is logged as INVALID_OUTPUT.
+    validate: (text) => {
+      if (text.length > MAX_ANSWER_CHARS * 4) {
+        throw new ApiError(502, "AI returned an unusable answer. Please try again.");
+      }
+      return text;
+    },
   });
-  if (answer.length > MAX_ANSWER_CHARS * 4) {
-    throw new ApiError(502, "AI returned an unusable answer. Please try again.");
-  }
   return {
     answer: answer.slice(0, MAX_ANSWER_CHARS),
     // 'course': grounded in lesson notes; 'mixed': notes as background plus

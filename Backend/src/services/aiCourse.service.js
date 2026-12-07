@@ -148,7 +148,8 @@ function buildPrompt({ topic, occupation, level, language, lessonCount, context 
 // Only anonymous course inputs are sent to Gemini (topic/occupation/level
 // plus an optional trimmed course-background context in edit mode).
 // No user names, emails, or other personal information are included.
-export async function generateCourseOutline({ topic, occupation, level, language, lessonCount, context }) {
+// `userId` is only used for AiUsage logging and the window limit.
+export async function generateCourseOutline({ topic, occupation, level, language, lessonCount, context, userId }) {
   const prompt = buildPrompt({
     topic,
     occupation,
@@ -158,9 +159,11 @@ export async function generateCourseOutline({ topic, occupation, level, language
     ...(typeof context === "string" && context.trim() && { context: context.trim().slice(0, 2000) }),
   });
 
-  // AI_ENABLED / GEMINI_API_KEY checks happen inside callModel().
-  const response = await callModel({
+  // AI_ENABLED / GEMINI_API_KEY / window-limit checks happen inside callModel().
+  // Parsing runs as `validate`, so a rejected outline is logged as INVALID_OUTPUT.
+  return callModel({
     feature: "COURSE_OUTLINE",
+    userId,
     contents: prompt,
     config: {
       responseMimeType: "application/json",
@@ -168,13 +171,14 @@ export async function generateCourseOutline({ topic, occupation, level, language
       maxOutputTokens: 2048,
       temperature: 0.7,
     },
+    validate: (response) => {
+      let parsed;
+      try {
+        parsed = JSON.parse(response.text);
+      } catch {
+        throw new ApiError(502, "AI returned an unreadable outline. Please try again.");
+      }
+      return sanitizeOutline(parsed);
+    },
   });
-
-  let parsed;
-  try {
-    parsed = JSON.parse(response.text);
-  } catch {
-    throw new ApiError(502, "AI returned an unreadable outline. Please try again.");
-  }
-  return sanitizeOutline(parsed);
 }

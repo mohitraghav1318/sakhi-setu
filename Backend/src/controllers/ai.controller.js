@@ -57,6 +57,7 @@ export const generateCourseOutlineHandler = asyncHandler(async (req, res) => {
     language,
     lessonCount: count,
     ...(context !== undefined && { context }),
+    userId: req.user.id,
   });
 
   return res.status(200).json({ success: true, data: outline });

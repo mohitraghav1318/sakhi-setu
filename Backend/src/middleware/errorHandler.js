@@ -28,10 +28,20 @@ const errorHandler = (err, req, res, next) => {
     isServerError && !isApiError && process.env.NODE_ENV === "production";
   const message = hideMessage ? GENERIC_MESSAGE : err?.message || GENERIC_MESSAGE;
 
+  // AI window limit (services/ai/usage.js): seconds until the user may try
+  // again, as a Retry-After header and in the body (browsers cannot read
+  // Retry-After cross-origin unless CORS exposes it). Absent otherwise.
+  const retryAfterSec =
+    isApiError && Number.isInteger(err.retryAfterSec) && err.retryAfterSec > 0
+      ? err.retryAfterSec
+      : null;
+  if (retryAfterSec) res.set("Retry-After", String(retryAfterSec));
+
   return res.status(statusCode).json({
     success: false,
     message,
     errors: isApiError ? err.errors || [] : [],
+    ...(retryAfterSec && { retryAfterSec }),
   });
 };
 

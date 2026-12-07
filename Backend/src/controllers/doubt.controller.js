@@ -73,6 +73,7 @@ export const askDoubt = asyncHandler(async (req, res) => {
     question: trimmedQuestion,
     language,
     history: cleanHistory,
+    userId: req.user.id,
   });
 
   return res.status(200).json({

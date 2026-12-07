@@ -98,5 +98,8 @@
   "titleLength5": "Title must be between 5 and 100 characters.",
   "titleText": "Title must be text.",
   "removeByDelete": "To remove a product, delete it instead.",
-  "imageLimit": "A product can have at most {max} images. This product has {has}, so you can add {remaining} more."
+  "imageLimit": "A product can have at most {max} images. This product has {has}, so you can add {remaining} more.",
+  "aiBurst": "Too many AI requests. Please wait a second and try again.",
+  "aiWindowLimit": "Too many AI requests. Please wait a few minutes and try again.",
+  "aiWindowLimitMinutes": "AI is busy right now. Please try again in {minutes} min."
 }

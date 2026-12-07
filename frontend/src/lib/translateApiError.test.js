@@ -52,3 +52,16 @@ test("translateApiError maps message and every errors[] item", () => {
   assert.equal(translateApiError("plain text", t), "plain text");
   assert.equal(translateApiError(null, t), null);
 });
+
+test("AI window-limit 429 shows minutes (ceil of retryAfterSec / 60)", () => {
+  const err = new Error("Too many AI requests. Please wait a few minutes and try again.");
+  err.status = 429;
+  err.errors = [];
+  err.retryAfterSec = 181;
+  assert.equal(translateApiError(err, makeT(hi)).message, "AI अभी व्यस्त है — 4 मिनट बाद फिर कोशिश करें।");
+  assert.equal(translateApiError(err, makeT(en)).message, "AI is busy right now. Please try again in 4 min.");
+  err.retryAfterSec = 20;
+  assert.match(translateApiError(err, makeT(hi)).message, /— 1 मिनट/);
+  delete err.retryAfterSec; // no number -> plain mapped message
+  assert.equal(translateApiError(err, makeT(hi)).message, hi.aiWindowLimit);
+});

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { translateApiError } from "@/lib/translateApiError";
 import { askDoubt } from "../../../data/doubtBot";
 
 let nextId = 1;
@@ -18,6 +19,7 @@ function toHistoryPayload(messages) {
 
 export function useDoubtBot(courseId) {
   const t = useTranslations("courses");
+  const tApi = useTranslations("apiErrors");
   const locale = useLocale();
   const [isOpen, setIsOpen] = useState(false);
   const [question, setQuestion] = useState("");
@@ -61,7 +63,7 @@ export function useDoubtBot(courseId) {
         },
       ]);
     } catch (err) {
-      setError(err.message || t("doubtBot.error"));
+      setError(translateApiError(err, tApi)?.message || t("doubtBot.error"));
       setFailedQuery({ question: trimmed, language: currentLanguage });
     } finally {
       setIsAsking(false);

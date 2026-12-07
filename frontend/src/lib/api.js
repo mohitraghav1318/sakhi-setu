@@ -1,11 +1,13 @@
 const API_URL = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/$/, "");
 
 // Builds the Error thrown for a non-2xx response. `message` is unchanged for
-// existing callers; `status` and `errors` (the validation list, or []) are extra.
+// existing callers; `status` and `errors` (the validation list, or []) are extra,
+// and `retryAfterSec` is set only on the AI window-limit 429.
 function toApiError(res, data) {
   const error = new Error(data?.message || "Something went wrong. Please try again.");
   error.status = res.status;
   error.errors = Array.isArray(data?.errors) ? data.errors : [];
+  if (Number.isFinite(data?.retryAfterSec)) error.retryAfterSec = data.retryAfterSec;
   return error;
 }
 

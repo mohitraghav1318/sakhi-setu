@@ -57,6 +57,7 @@ model User {
   comments         Comment[]
   sellerProfile    SellerProfile?
   buyRequests      BuyRequest[]
+  aiUsages         AiUsage[]
 }
 
 model Course {
@@ -255,4 +256,29 @@ model ErrorLog {
   createdAt DateTime @default(now())
 
   @@index([createdAt])
+}
+
+// One row per callModel() call that reached Gemini (docs/design/ai-layer.md §6).
+// No prompt/answer text is stored.
+model AiUsage {
+  id           Int       @id @default(autoincrement())
+  userId       Int?
+  user         User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  feature      AiFeature
+  model        String
+  inputTokens  Int?
+  outputTokens Int?
+  latencyMs    Int
+  success      Boolean
+  errorCode    String?
+  createdAt    DateTime  @default(now())
+
+  @@index([userId, feature, createdAt])
+}
+
+enum AiFeature {
+  COURSE_OUTLINE
+  DOUBT_BOT
+  LISTING_DRAFT
+  BUY_REQUEST_PARSE
 }
