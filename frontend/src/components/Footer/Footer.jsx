@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { languages } from "@/components/LanguageSwitcher/data/languages";
 import { useLanguageSwitcher } from "@/components/LanguageSwitcher/hooks/useLanguageSwitcher";
 import { SUPPORT_EMAIL } from "@/features/Home/data/home.data";
+import LogoMark from "@/components/LogoMark/LogoMark";
 import styles from "./Footer.module.scss";
 
 const LANG_NAMES = { hi: "हिंदी", en: "English" };
@@ -49,7 +50,7 @@ export default function Footer() {
         <div className={styles.top}>
           <div className={styles.brandCol}>
             <Link href="/" className={styles.brand}>
-              <span className={styles.logoMark} aria-hidden="true">स</span>
+              <LogoMark size={40} variant="onDark" />
               <span className={styles.brandName}>{tCommon("appName")}</span>
             </Link>
             <p className={styles.tagline}>{t("tagline")}</p>

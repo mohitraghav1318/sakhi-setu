@@ -34,21 +34,6 @@ $mobile: 859px;
   flex: none;
 }
 
-.logoMark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: var(--color-indigo);
-  color: var(--color-marigold);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 22px;
-  line-height: 1;
-}
-
 .brandName {
   font-family: var(--font-display);
   font-weight: 700;

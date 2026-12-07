@@ -7,6 +7,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { languages } from "@/components/LanguageSwitcher/data/languages";
 import { useLanguageSwitcher } from "@/components/LanguageSwitcher/hooks/useLanguageSwitcher";
+import LogoMark from "@/components/LogoMark/LogoMark";
 import styles from "./Navbar.module.scss";
 
 // Builds the role-aware link list once, so desktop and mobile always match.
@@ -65,7 +66,7 @@ export default function Navbar() {
     <header className={styles.header}>
       <nav className={styles.bar} aria-label={t("nav.main")}>
         <Link href="/" className={styles.brand} onClick={closeMenu}>
-          <span className={styles.logoMark} aria-hidden="true">स</span>
+          <LogoMark size={40} />
           <span className={styles.brandName}>{t("appName")}</span>
         </Link>
 

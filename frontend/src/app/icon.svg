@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect x="4" y="4" width="112" height="112" rx="28" fill="#24446b"/>
+  <text x="60" y="76" text-anchor="middle" font-family="Mukta, 'Noto Sans Devanagari', sans-serif" font-weight="800" font-size="66" fill="#e2a33d">स</text>
+  <path d="M30 98 Q60 80 90 98" stroke="#faf3e6" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg>

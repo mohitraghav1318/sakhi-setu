@@ -1,0 +1,33 @@
+// Colors are set here (not as SVG attributes) so they can use the theme variables.
+.mark {
+  display: block;
+  flex: none;
+}
+
+.tile {
+  fill: var(--color-indigo);
+}
+
+.letter {
+  fill: var(--color-marigold);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 66px;
+}
+
+.arc {
+  fill: none;
+  stroke: var(--color-bg);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.onDark {
+  .tile {
+    fill: var(--color-marigold);
+  }
+
+  .letter {
+    fill: var(--color-indigo);
+  }
+}
