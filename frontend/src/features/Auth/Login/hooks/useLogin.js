@@ -13,6 +13,7 @@ const initialForm = { email: "", password: "" };
 export function useLogin({ redirectTo } = {}) {
   const router = useRouter();
   const { refreshUser } = useAuth();
+  const t = useTranslations("login");
   const tApi = useTranslations("apiErrors");
   const [form, setForm] = useState(initialForm);
   const [fieldErrors, setFieldErrors] = useState({});
@@ -27,8 +28,8 @@ export function useLogin({ redirectTo } = {}) {
 
   function validate() {
     const errors = {};
-    if (!form.email.trim()) errors.email = "Email is required";
-    if (!form.password) errors.password = "Password is required";
+    if (!form.email.trim()) errors.email = t("errors.emailRequired");
+    if (!form.password) errors.password = t("errors.passwordRequired");
     return errors;
   }
 

@@ -14,6 +14,7 @@ export default function SearchableSelect({
   error,
   required = false,
   disabled = false,
+  size = "md",
 }) {
   const {
     isOpen,
@@ -36,7 +37,7 @@ export default function SearchableSelect({
   const errorId = `${name}-error`;
 
   return (
-    <div className={styles.field} ref={containerRef}>
+    <div className={`${styles.field} ${size === "lg" ? styles.lg : ""}`} ref={containerRef}>
       {label && (
         <label htmlFor={selectId} className={styles.label}>
           {label}

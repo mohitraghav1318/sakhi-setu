@@ -1,0 +1,126 @@
+// Shared form-column pieces for auth pages (docs/design/login-v1.md).
+@use "../../Home/styles/home" as *;
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(36px, 4vw, 54px);
+  line-height: 1.18;
+  color: var(--color-indigo-deep);
+}
+
+.lead {
+  margin: 0;
+  font-size: clamp(17px, 1.4vw, 19px);
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 32px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+
+  @media (max-width: $mobile) {
+    padding: 20px;
+    gap: 16px;
+  }
+}
+
+.submit {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-indigo);
+  color: var(--color-white);
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--color-indigo-deep);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  @media (max-width: $mobile) {
+    height: 52px;
+    font-size: 18px;
+  }
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-on-indigo-muted);
+  border-top-color: var(--color-white);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.footerText {
+  margin: 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-subtle);
+  text-align: center;
+  font-size: 17px;
+  color: var(--color-ink-soft);
+
+  @media (max-width: $mobile) {
+    padding-top: 16px;
+    font-size: 16px;
+  }
+}
+
+.underlineLink {
+  font-weight: 700;
+  color: var(--color-indigo);
+  text-decoration: underline;
+  text-decoration-color: var(--color-marigold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+
+  &:hover {
+    color: var(--color-alta);
+  }
+}
+
+.safeNote {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-leaf);
+
+  svg {
+    flex: none;
+  }
+}

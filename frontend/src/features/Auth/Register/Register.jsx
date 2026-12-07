@@ -2,17 +2,24 @@
 
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { ShoppingBag, Sprout } from "lucide-react";
+import { ArrowRight, Lock, ShoppingBag, Sprout } from "lucide-react";
+
 import { Link } from "@/i18n/navigation";
-import AuthLayout from "@/components/AuthLayout/AuthLayout";
-import Card from "@/components/Card/Card";
 import Input from "@/components/Input/Input";
 import SearchableSelect from "@/components/SearchableSelect/SearchableSelect";
-import Button from "@/components/Button/Button";
 import FormMessage from "@/components/FormMessage/FormMessage";
-import styles from "./Register.module.scss";
+import Highlight from "@/features/Home/components/Highlight/Highlight";
+import AuthSplit from "../components/AuthSplit/AuthSplit";
+import PasswordInput from "../components/PasswordInput/PasswordInput";
 import { OCCUPATION_KEYS, STATE_KEYS } from "./data/register.data";
 import { useRegister } from "./hooks/useRegister";
+
+import form from "../styles/authForm.module.scss";
+import styles from "./Register.module.scss";
+
+// Register page — same layout as login (docs/design/login-v1.md, "Register" section).
+const MEMBER_PERKS = ["courses", "shop", "buyers"];
+const BUYER_PERKS = ["direct", "request", "noMiddleman"];
 
 export default function Register() {
   const t = useTranslations("register");
@@ -26,7 +33,7 @@ export default function Register() {
     role,
     setRole,
     isBuyer,
-    form,
+    form: values,
     fieldErrors,
     formError,
     isSubmitting,
@@ -35,28 +42,39 @@ export default function Register() {
     handleSubmit,
   } = useRegister({ redirectTo, initialRole });
 
-  const stateOptions = STATE_KEYS.map((key) => ({
-    value: key,
-    label: tStates(key),
-  }));
-
-  const occupationOptions = OCCUPATION_KEYS.map((key) => ({
-    value: key,
-    label: tOccupations(key),
-  }));
+  const stateOptions = STATE_KEYS.map((key) => ({ value: key, label: tStates(key) }));
+  const occupationOptions = OCCUPATION_KEYS.map((key) => ({ value: key, label: tOccupations(key) }));
 
   const roleCards = [
     { value: "SHG_MEMBER", icon: Sprout, title: t("roles.memberTitle"), text: t("roles.memberText") },
     { value: "BUYER", icon: ShoppingBag, title: t("roles.buyerTitle"), text: t("roles.buyerText") },
   ];
 
-  return (
-    <AuthLayout heading={t("heading")} subheading={t("subheading")}>
-      <Card>
-        <form className={styles.form} onSubmit={handleSubmit} noValidate>
-          <h1 className={styles.title}>{t("title")}</h1>
+  const side = {
+    title: isBuyer ? t("side.buyerTitle") : t("side.memberTitle"),
+    perks: isBuyer
+      ? BUYER_PERKS.map((key) => t(`side.buyerPerks.${key}`))
+      : MEMBER_PERKS.map((key) => t(`side.memberPerks.${key}`)),
+    photo: { src: "/images/home/kulhad-making.jpg", alt: t("side.photoAlt") },
+  };
 
-          {/* 0. Who are you? */}
+  return (
+    <AuthSplit side={side} wide>
+      <div className={form.intro}>
+        <Highlight
+          as="h1"
+          className={form.heading}
+          before={t("heading.before")}
+          highlight={t("heading.highlight")}
+          after={t("heading.after")}
+        />
+        <p className={form.lead}>{t("lead")}</p>
+      </div>
+
+      <form className={form.card} onSubmit={handleSubmit} noValidate>
+        {/* 0. Who are you? */}
+        <fieldset className={styles.roleGroup}>
+          <legend className={styles.roleLegend}>{t("roles.label")}</legend>
           <div className={styles.roles} role="radiogroup" aria-label={t("roles.label")}>
             {roleCards.map(({ value, icon: Icon, title, text }) => {
               const selected = role === value;
@@ -71,7 +89,7 @@ export default function Register() {
                   data-testid={`role-${value}`}
                 >
                   <span className={styles.roleIcon} aria-hidden="true">
-                    <Icon size={26} />
+                    <Icon size={22} />
                   </span>
                   <span className={styles.roleTitle}>{title}</span>
                   <span className={styles.roleText}>{text}</span>
@@ -79,128 +97,138 @@ export default function Register() {
               );
             })}
           </div>
+        </fieldset>
 
-          <FormMessage type="error" message={formError} />
+        <FormMessage type="error" message={formError} />
 
-          {/* 1. Name */}
+        <Input
+          size="lg"
+          name="name"
+          label={t("labels.name")}
+          placeholder={t("placeholders.name")}
+          autoComplete="name"
+          required
+          value={values.name}
+          onChange={handleChange}
+          error={fieldErrors.name}
+        />
+
+        <Input
+          size="lg"
+          name="email"
+          type="email"
+          inputMode="email"
+          label={t("labels.email")}
+          placeholder={t("placeholders.email")}
+          autoComplete="email"
+          required
+          value={values.email}
+          onChange={handleChange}
+          error={fieldErrors.email}
+        />
+
+        <PasswordInput
+          name="password"
+          label={t("labels.password")}
+          placeholder={t("placeholders.password")}
+          autoComplete="new-password"
+          required
+          value={values.password}
+          onChange={handleChange}
+          error={fieldErrors.password}
+        />
+
+        {/* Phone: required for buyers, optional for SHG members */}
+        <Input
+          size="lg"
+          name="phone"
+          type="tel"
+          inputMode="numeric"
+          prefix="+91"
+          label={isBuyer ? t("labels.phone") : t("labels.phoneOptional")}
+          placeholder={t("placeholders.phone")}
+          autoComplete="tel-national"
+          required={isBuyer}
+          value={values.phone}
+          onChange={handleChange}
+          hint={isBuyer ? t("hints.phoneBuyer") : t("hints.phoneMember")}
+          error={fieldErrors.phone}
+        />
+
+        {!isBuyer && (
           <Input
-            name="name"
-            label={t("labels.name")}
-            type="text"
-            placeholder={t("placeholders.name")}
-            autoComplete="name"
+            size="lg"
+            name="shgName"
+            label={t("labels.shgName")}
+            placeholder={t("placeholders.shgName")}
             required
-            value={form.name}
+            value={values.shgName}
             onChange={handleChange}
-            error={fieldErrors.name}
+            error={fieldErrors.shgName}
           />
+        )}
 
-          {/* 2. Email */}
+        <div className={styles.pair}>
           <Input
-            name="email"
-            label={t("labels.email")}
-            type="email"
-            placeholder={t("placeholders.email")}
-            autoComplete="email"
-            required
-            value={form.email}
-            onChange={handleChange}
-            error={fieldErrors.email}
-          />
-
-          {/* 3. Password */}
-          <Input
-            name="password"
-            label={t("labels.password")}
-            type="password"
-            placeholder={t("placeholders.password")}
-            autoComplete="new-password"
-            required
-            value={form.password}
-            onChange={handleChange}
-            error={fieldErrors.password}
-          />
-
-          {/* 4. Phone (required for buyers, optional for SHG members) */}
-          <Input
-            name="phone"
-            label={isBuyer ? t("labels.phone") : t("labels.phoneOptional")}
-            type="tel"
-            inputMode="numeric"
-            prefix="+91"
-            placeholder={t("placeholders.phone")}
-            autoComplete="tel-national"
-            required={isBuyer}
-            value={form.phone}
-            onChange={handleChange}
-            hint={isBuyer ? t("hints.phoneBuyer") : t("hints.phoneMember")}
-            error={fieldErrors.phone}
-          />
-
-          {/* 5. SHG Name (SHG members only) */}
-          {!isBuyer && (
-            <Input
-              name="shgName"
-              label={t("labels.shgName")}
-              type="text"
-              placeholder={t("placeholders.shgName")}
-              required
-              value={form.shgName}
-              onChange={handleChange}
-              error={fieldErrors.shgName}
-            />
-          )}
-
-          {/* 6. District */}
-          <Input
+            size="lg"
             name="district"
             label={t("labels.district")}
-            type="text"
             placeholder={t("placeholders.district")}
             required
-            value={form.district}
+            value={values.district}
             onChange={handleChange}
             error={fieldErrors.district}
           />
-
-          {/* 7. State */}
           <SearchableSelect
+            size="lg"
             name="state"
             label={t("labels.state")}
             placeholder={t("placeholders.state")}
             required
-            value={form.state}
+            value={values.state}
             onChange={(val) => handleValueChange("state", val)}
             options={stateOptions}
             error={fieldErrors.state}
           />
+        </div>
 
-          {/* 8. Occupation (SHG members only) */}
-          {!isBuyer && (
-            <SearchableSelect
-              name="occupation"
-              label={t("labels.occupation")}
-              placeholder={t("placeholders.occupation")}
-              required
-              value={form.occupation}
-              onChange={(val) => handleValueChange("occupation", val)}
-              options={occupationOptions}
-              error={fieldErrors.occupation}
-            />
+        {!isBuyer && (
+          <SearchableSelect
+            size="lg"
+            name="occupation"
+            label={t("labels.occupation")}
+            placeholder={t("placeholders.occupation")}
+            required
+            value={values.occupation}
+            onChange={(val) => handleValueChange("occupation", val)}
+            options={occupationOptions}
+            error={fieldErrors.occupation}
+          />
+        )}
+
+        <button type="submit" className={form.submit} disabled={isSubmitting}>
+          {isSubmitting ? (
+            <span className={form.spinner} aria-hidden="true" />
+          ) : (
+            <>
+              {isBuyer ? t("submitLabelBuyer") : t("submitLabel")}
+              <ArrowRight size={20} aria-hidden="true" />
+            </>
           )}
+        </button>
 
-          <Button type="submit" isLoading={isSubmitting} fullWidth>
-            {isBuyer ? t("submitLabelBuyer") : t("submitLabel")}
-          </Button>
+        <p className={form.footerText}>
+          {t("footer.text")}{" "}
+          <Link href={redirectTo ? `/login?redirect=${encodeURIComponent(redirectTo)}` : "/login"} className={form.underlineLink}>
+            {t("footer.linkLabel")}
+          </Link>
+        </p>
+      </form>
 
-          <p className={styles.footerText}>
-            {t("footer.text")}{" "}
-            <Link href={redirectTo ? `/login?redirect=${encodeURIComponent(redirectTo)}` : "/login"} className={styles.footerLink}>
-              {t("footer.linkLabel")}
-            </Link>
-          </p>
-        </form>
-      </Card>
-    </AuthLayout>
+      <p className={form.safeNote}>
+        <Lock size={18} aria-hidden="true" />
+        {t("safeNote")}
+      </p>
+    </AuthSplit>
   );
 }

@@ -1,105 +1,104 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import Link from "next/link";
-
-import AuthLayout from "@/components/AuthLayout/AuthLayout";
-import Card from "@/components/Card/Card";
-import Input from "@/components/Input/Input";
-import Button from "@/components/Button/Button";
-import FormMessage from "@/components/FormMessage/FormMessage";
-
 import { useTranslations } from "next-intl";
+import { ArrowRight, Lock } from "lucide-react";
+
+import { Link } from "@/i18n/navigation";
+import Input from "@/components/Input/Input";
+import FormMessage from "@/components/FormMessage/FormMessage";
+import Highlight from "@/features/Home/components/Highlight/Highlight";
+import AuthSplit from "../components/AuthSplit/AuthSplit";
+import PasswordInput from "../components/PasswordInput/PasswordInput";
 import { useLogin } from "./hooks/useLogin";
 
+import form from "../styles/authForm.module.scss";
 import styles from "./Login.module.scss";
+
+// Login page — docs/design/login-v1.md.
+const PERKS = ["courses", "shop", "requests"];
 
 export default function Login() {
   const t = useTranslations("login");
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get("redirect") || undefined;
 
-  const {
-    form,
-    fieldErrors,
-    formError,
-    isSubmitting,
-    handleChange,
-    handleSubmit,
-  } = useLogin({ redirectTo });
+  const { form: values, fieldErrors, formError, isSubmitting, handleChange, handleSubmit } = useLogin({ redirectTo });
 
-  const fields = [
-    {
-      name: "email",
-      type: "email",
-    },
-    {
-      name: "password",
-      type: "password",
-    },
-  ];
+  const side = {
+    title: t("side.title"),
+    perks: PERKS.map((key) => t(`side.perks.${key}`)),
+    photo: { src: "/images/home/hero-embroidery.jpg", alt: t("side.photoAlt") },
+    card: { item: t("side.cardItem"), shop: t("side.cardShop") },
+  };
 
   return (
-    <AuthLayout
-      heading={t("heading")}
-      subheading={t("subheading")}
-    >
-      <Card>
-        <form
-          className={styles.form}
-          onSubmit={handleSubmit}
-          noValidate
-        >
-          <h1 className={styles.title}>
-            {t("title")}
-          </h1>
+    <AuthSplit side={side}>
+      <div className={form.intro}>
+        <Highlight
+          as="h1"
+          className={form.heading}
+          before={t("heading.before")}
+          highlight={t("heading.highlight")}
+          after={t("heading.after")}
+        />
+        <p className={form.lead}>{t("lead")}</p>
+      </div>
 
-          <FormMessage
-            type="error"
-            message={formError}
+      <form className={form.card} onSubmit={handleSubmit} noValidate>
+        <FormMessage type="error" message={formError} />
+
+        <Input
+          size="lg"
+          name="email"
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          label={t("labels.email")}
+          placeholder={t("placeholders.email")}
+          value={values.email}
+          onChange={handleChange}
+          error={fieldErrors.email}
+        />
+
+        <div className={styles.passwordBlock}>
+          <PasswordInput
+            name="password"
+            autoComplete="current-password"
+            label={t("labels.password")}
+            placeholder={t("placeholders.password")}
+            value={values.password}
+            onChange={handleChange}
+            error={fieldErrors.password}
           />
+          <Link href="/forgot-password" className={styles.forgotLink}>
+            {t("forgotPassword")}
+          </Link>
+        </div>
 
-          {fields.map((field) => (
-            <Input
-              key={field.name}
-              name={field.name}
-              label={t(`labels.${field.name}`)}
-              type={field.type}
-              placeholder={t(`placeholders.${field.name}`)}
-              value={form[field.name]}
-              onChange={handleChange}
-              error={fieldErrors[field.name]}
-            />
-          ))}
+        <button type="submit" className={form.submit} disabled={isSubmitting}>
+          {isSubmitting ? (
+            <span className={form.spinner} aria-hidden="true" />
+          ) : (
+            <>
+              {t("submitLabel")}
+              <ArrowRight size={20} aria-hidden="true" />
+            </>
+          )}
+        </button>
 
-          <Button
-            type="submit"
-            isLoading={isSubmitting}
-            fullWidth
-          >
-            {t("submitLabel")}
-          </Button>
+        <p className={form.footerText}>
+          {t("footer.text")}{" "}
+          <Link href={redirectTo ? `/register?redirect=${encodeURIComponent(redirectTo)}` : "/register"} className={form.underlineLink}>
+            {t("footer.linkLabel")}
+          </Link>
+        </p>
+      </form>
 
-          <p className={styles.forgotPasswordText}>
-            <Link
-              href={t("forgotPassword.linkHref")}
-              className={styles.footerLink}
-            >
-              {t("forgotPassword.text")}
-            </Link>
-          </p>
-
-          <p className={styles.footerText}>
-            {t("footer.text")}{" "}
-            <Link
-              href={t("footer.linkHref")}
-              className={styles.footerLink}
-            >
-              {t("footer.linkLabel")}
-            </Link>
-          </p>
-        </form>
-      </Card>
-    </AuthLayout>
+      <p className={form.safeNote}>
+        <Lock size={18} aria-hidden="true" />
+        {t("safeNote")}
+      </p>
+    </AuthSplit>
   );
 }

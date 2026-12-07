@@ -1,28 +1,23 @@
-.form {
+// Login-only bits; layout and shared form styles live in
+// ../components/AuthSplit and ../styles/authForm.module.scss.
+
+.passwordBlock {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: 6px;
 }
 
-.title {
-  font-size: 1.5rem;
-  color: var(--color-indigo-deep);
-  margin-bottom: 0.25rem;
-}
-
-.footerText {
-  font-size: 0.9rem;
-  text-align: center;
-  opacity: 0.85;
-  margin-top: 0.5rem;
-}
-
-.footerLink {
-  color: var(--color-indigo);
+.forgotLink {
+  align-self: flex-end;
+  padding: 6px 0;
+  font-size: 16px;
   font-weight: 600;
-}
+  color: var(--color-indigo);
+  text-decoration: underline;
+  text-decoration-color: var(--color-marigold);
+  text-underline-offset: 4px;
 
-.forgotPasswordText {
-  text-align: right;
-  margin-top: -0.5rem;
+  &:hover {
+    color: var(--color-alta);
+  }
 }

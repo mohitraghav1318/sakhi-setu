@@ -1,87 +1,107 @@
-.form {
+// Register-only bits; layout + shared form styles: ../components/AuthSplit, ../styles/authForm.module.scss.
+@use "../../Home/styles/home" as *;
+
+.roleGroup {
+  margin: 0;
+  padding: 0;
+  border: 0;
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: 10px;
 }
 
-.title {
-  font-size: 1.5rem;
-  color: var(--color-indigo-deep);
-  margin-bottom: 0.25rem;
-}
-
-.footerText {
-  font-size: 0.9rem;
-  text-align: center;
-  opacity: 0.85;
-  margin-top: 0.5rem;
-}
-
-.footerLink {
-  color: var(--color-indigo);
+.roleLegend {
+  padding: 0;
+  margin-bottom: 10px;
+  font-size: 17px;
   font-weight: 600;
+  color: var(--color-indigo-deep);
 }
 
-// Role choice cards at the top of the form.
+// Same look as the landing Learn/Sell/Buy tabs: active = indigo, inactive = white + border.
 .roles {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.6rem;
+  gap: 12px;
 }
 
 .roleCard {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
-  min-height: 140px;
-  padding: 0.9rem 0.6rem;
-  border: 2px solid var(--color-border);
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 64px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--color-border-strong);
   border-radius: var(--radius-md);
   background: var(--color-surface);
   color: var(--color-ink);
-  text-align: center;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
 
   &:hover {
     border-color: var(--color-indigo);
   }
 
   &:focus-visible {
-    outline: 3px solid rgba(36, 68, 107, 0.35);
+    outline: 3px solid var(--color-marigold);
     outline-offset: 2px;
   }
 }
 
 .roleCardActive {
-  border-color: var(--color-marigold);
-  background: color-mix(in srgb, var(--color-marigold) 12%, var(--color-surface));
-  box-shadow: var(--shadow-sm);
+  border-color: var(--color-indigo);
+  background: var(--color-indigo);
+  color: var(--color-white);
 
   .roleIcon {
     background: var(--color-marigold);
+    color: var(--color-indigo-deep);
+  }
+
+  .roleTitle,
+  .roleText {
+    color: var(--color-white);
+  }
+
+  .roleText {
+    color: var(--color-on-indigo-muted);
   }
 }
 
 .roleIcon {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--color-bg);
-  color: var(--color-indigo-deep);
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  background: var(--color-marigold-tint);
+  color: var(--color-marigold-ink);
 }
 
 .roleTitle {
-  font-size: 1rem;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
   line-height: 1.25;
   color: var(--color-indigo-deep);
 }
 
 .roleText {
-  font-size: 0.82rem;
-  line-height: 1.35;
-  opacity: 0.8;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--color-ink-soft);
+}
+
+// District + State side by side on desktop.
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+
+  @media (max-width: $mobile) {
+    grid-template-columns: 1fr;
+  }
 }

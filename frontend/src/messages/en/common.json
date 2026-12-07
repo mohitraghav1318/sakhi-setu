@@ -22,5 +22,7 @@
     "chooseLanguage": "Choose language",
     "main": "Main menu",
     "account": "My account"
-  }
+  },
+  "showPassword": "Show password",
+  "hidePassword": "Hide password"
 }

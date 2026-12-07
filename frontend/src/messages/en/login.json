@@ -1,23 +1,38 @@
 {
-  "heading": "Welcome back",
-  "subheading": "Log in to continue your journey",
-  "title": "Log In",
+  "heading": {
+    "before": "Welcome",
+    "highlight": "back",
+    "after": ""
+  },
+  "lead": "Log in to see your courses, your shop and buyer requests.",
   "labels": {
     "email": "Email",
     "password": "Password"
   },
   "placeholders": {
-    "email": "Enter your email",
+    "email": "Your email, e.g. sita@gmail.com",
     "password": "Enter your password"
   },
-  "submitLabel": "Log In",
-  "forgotPassword": {
-    "linkHref": "/forgot-password",
-    "text": "Forgot your password?"
-  },
+  "submitLabel": "Log in",
+  "forgotPassword": "Forgot password?",
   "footer": {
-    "text": "Don't have an account?",
-    "linkHref": "/register",
-    "linkLabel": "Sign up"
+    "text": "New here?",
+    "linkLabel": "Create a free account"
+  },
+  "safeNote": "Your details are safe. We never share them with anyone.",
+  "errors": {
+    "emailRequired": "Please enter your email",
+    "passwordRequired": "Please enter your password"
+  },
+  "side": {
+    "photoAlt": "Colourful hand embroidery",
+    "cardItem": "Mango pickle",
+    "cardShop": "Sakhi Achaar Ghar, Meerut",
+    "title": "Once you log in, you can",
+    "perks": {
+      "courses": "Continue a course where you left off",
+      "shop": "Add new items to your shop",
+      "requests": "See new requests from buyers"
+    }
   }
 }

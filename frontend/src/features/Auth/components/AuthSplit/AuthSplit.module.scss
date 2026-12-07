@@ -1,0 +1,171 @@
+@use "../../../Home/styles/home" as *;
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: var(--color-bg);
+  color: var(--color-ink);
+
+  @media (max-width: $mobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.formSide {
+  display: flex;
+  justify-content: flex-end;
+  padding: 48px 64px 72px var(--gutter);
+
+  @media (max-width: $mobile) {
+    justify-content: stretch;
+    padding: 16px 20px 28px;
+  }
+}
+
+.formColumn {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  @media (max-width: $mobile) {
+    max-width: none;
+    gap: 20px;
+  }
+}
+
+.formColumnWide {
+  max-width: 540px;
+}
+
+.side {
+  padding: 48px var(--gutter) 72px 64px;
+  background: var(--color-indigo);
+
+  @media (max-width: $mobile) {
+    padding: 24px 20px 32px;
+  }
+}
+
+// Stays in view while a long form (register) scrolls.
+.sideColumn {
+  position: sticky;
+  top: 48px;
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  @media (max-width: $mobile) {
+    position: static;
+  }
+}
+
+.photoWrap {
+  position: relative;
+  height: 420px;
+  margin-bottom: 14px;
+
+  @media (max-width: $mobile) {
+    display: none;
+  }
+}
+
+.photo {
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-photo);
+}
+
+.floatCard {
+  position: absolute;
+  left: -28px;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px 12px 12px;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-float);
+}
+
+.floatThumb {
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.floatText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.floatItem {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.floatShop {
+  font-size: 15px;
+  color: var(--color-ink-soft);
+}
+
+.chip {
+  margin-left: 8px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-leaf-tint);
+  color: var(--color-leaf-ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sideTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.25;
+  color: var(--color-white);
+
+  @media (max-width: $mobile) {
+    font-size: 22px;
+  }
+}
+
+.perks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.perk {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  color: var(--color-on-indigo-muted);
+
+  @media (max-width: $mobile) {
+    font-size: 16px;
+  }
+}
+
+.perkIcon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  background: var(--color-marigold);
+  color: var(--color-indigo-deep);
+}

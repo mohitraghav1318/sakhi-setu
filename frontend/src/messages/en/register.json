@@ -1,7 +1,9 @@
 {
-  "heading": "Start your journey",
-  "subheading": "Join thousands of women learning, connecting, and helping each other — completely free.",
-  "title": "Create your account",
+  "heading": {
+    "before": "Join",
+    "highlight": "free",
+    "after": "today"
+  },
   "labels": {
     "name": "Full name",
     "email": "Email address",
@@ -54,5 +56,22 @@
     "phoneBuyer": "SHG women will call or WhatsApp you on this number.",
     "phoneMember": "You can add it later too."
   },
-  "submitLabelBuyer": "Create buyer account"
+  "submitLabelBuyer": "Create buyer account",
+  "lead": "Learn, sell and buy, all in one place, in your own language.",
+  "safeNote": "Your details are safe. We never share them with anyone.",
+  "side": {
+    "photoAlt": "A woman shaping clay kulhads",
+    "memberTitle": "With a free account you get",
+    "buyerTitle": "With a buyer account you can",
+    "memberPerks": {
+      "courses": "All video courses in Hindi, completely free",
+      "shop": "Your own online shop to sell from home",
+      "buyers": "Buyers call or WhatsApp you directly"
+    },
+    "buyerPerks": {
+      "direct": "Buy straight from the women who make it",
+      "request": "Post what you need, SHG members contact you",
+      "noMiddleman": "No middleman, you decide price and delivery"
+    }
+  }
 }

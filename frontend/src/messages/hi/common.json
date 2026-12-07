@@ -22,5 +22,7 @@
     "chooseLanguage": "भाषा चुनें",
     "main": "मुख्य मेनू",
     "account": "मेरा खाता"
-  }
+  },
+  "showPassword": "पासवर्ड दिखाएं",
+  "hidePassword": "पासवर्ड छुपाएं"
 }

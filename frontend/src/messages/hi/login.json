@@ -1,23 +1,38 @@
 {
-  "heading": "वापसी पर स्वागत है",
-  "subheading": "अपनी यात्रा जारी रखने के लिए लॉग इन करें",
-  "title": "लॉग इन करें",
+  "heading": {
+    "before": "वापसी पर",
+    "highlight": "स्वागत",
+    "after": "है"
+  },
+  "lead": "अपने कोर्स, अपनी दुकान और खरीद अनुरोध देखने के लिए लॉगिन कीजिए।",
   "labels": {
     "email": "ईमेल",
     "password": "पासवर्ड"
   },
   "placeholders": {
-    "email": "अपना ईमेल दर्ज करें",
-    "password": "अपना पासवर्ड दर्ज करें"
+    "email": "आपका ईमेल, जैसे sita@gmail.com",
+    "password": "अपना पासवर्ड डालें"
   },
-  "submitLabel": "लॉग इन करें",
-  "forgotPassword": {
-    "linkHref": "/forgot-password",
-    "text": "पासवर्ड भूल गए?"
-  },
+  "submitLabel": "लॉगिन करें",
+  "forgotPassword": "पासवर्ड भूल गए?",
   "footer": {
     "text": "खाता नहीं है?",
-    "linkHref": "/register",
-    "linkLabel": "साइन अप करें"
+    "linkLabel": "मुफ़्त खाता बनाएं"
+  },
+  "safeNote": "आपकी जानकारी सुरक्षित है। हम इसे किसी से साझा नहीं करते।",
+  "errors": {
+    "emailRequired": "कृपया अपना ईमेल डालें",
+    "passwordRequired": "कृपया अपना पासवर्ड डालें"
+  },
+  "side": {
+    "photoAlt": "रंग-बिरंगी हाथ की कढ़ाई",
+    "cardItem": "आम का अचार",
+    "cardShop": "सखी अचार घर, मेरठ",
+    "title": "लॉगिन करके आप कर सकती हैं",
+    "perks": {
+      "courses": "जहाँ छोड़ा था, वहीं से कोर्स आगे देखें",
+      "shop": "अपनी दुकान में नया सामान जोड़ें",
+      "requests": "खरीदारों के नए अनुरोध देखें"
+    }
   }
 }
