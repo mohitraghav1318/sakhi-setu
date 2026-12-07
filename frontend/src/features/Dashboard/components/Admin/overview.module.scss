@@ -1,0 +1,64 @@
+@use "@/features/Home/styles/home" as *;
+
+// Shared section shell for the admin dashboard overview sections.
+.section {
+  @include container;
+  padding-top: 72px;
+
+  @media (max-width: $mobile) {
+    padding-top: 56px;
+  }
+}
+
+.head {
+  @include section-head;
+  margin-bottom: 28px;
+}
+
+.headText {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.title {
+  @include h2;
+  font-size: clamp(32px, 3.4vw, 42px);
+}
+
+.lead {
+  margin: 0;
+  font-size: clamp(17px, 1.3vw, 19px);
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+}
+
+.allLink {
+  @include underline-link;
+}
+
+.message {
+  margin: 0;
+  font-size: 17px;
+  color: var(--color-ink-soft);
+}
+
+.indigo {
+  background: var(--color-indigo-tint);
+  color: var(--color-indigo);
+}
+
+.marigold {
+  background: var(--color-marigold-tint);
+  color: var(--color-marigold-ink);
+}
+
+.leaf {
+  background: var(--color-leaf-tint);
+  color: var(--color-leaf-ink);
+}
+
+.alta {
+  background: var(--color-alta-tint);
+  color: var(--color-alta);
+}

@@ -1,0 +1,126 @@
+.badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-alta);
+}
+
+.storeIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  background: var(--color-alta);
+  color: var(--color-white);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-photo);
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-indigo-deep);
+}
+
+.message {
+  margin: 0;
+  color: var(--color-ink-soft);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  border-top: 1px solid var(--color-subtle);
+  color: var(--color-ink);
+
+  &:hover .rowTitle,
+  &:hover .arrow {
+    color: var(--color-alta);
+  }
+}
+
+.count {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  height: 44px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.marigold {
+  background: var(--color-marigold-tint);
+  color: var(--color-marigold-ink);
+}
+
+.alta {
+  background: var(--color-alta-tint);
+  color: var(--color-alta);
+}
+
+.indigo {
+  background: var(--color-indigo-tint);
+  color: var(--color-indigo);
+}
+
+.subtle {
+  background: var(--color-subtle);
+  color: var(--color-indigo-deep);
+}
+
+.rowText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rowTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-indigo-deep);
+}
+
+.rowDesc {
+  font-size: 15px;
+  color: var(--color-ink-soft);
+}
+
+.arrow {
+  font-weight: 700;
+  color: var(--color-indigo);
+}

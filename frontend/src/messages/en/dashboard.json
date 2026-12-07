@@ -1,7 +1,5 @@
 {
   "welcome": "Welcome back, {name}",
-  "subtitle": "Access your SHG information, track your courses, and connect with your community",
-  "activeMember": "Active SHG Member",
   "profile": {
     "title": "Your Profile",
     "subtitle": "Keep your Self-Help Group details updated to get personalized recommendations",
@@ -95,6 +93,79 @@
         "title": "Need help?",
         "text": "Ask any doubt inside a course discussion, or ask the AI helper. Replies come in Hindi.",
         "cta": "Ask the AI helper"
+      }
+    }
+  },
+  "admin": {
+    "badge": "Administrator",
+    "title1": "Platform",
+    "highlight": "overview",
+    "title2": "",
+    "lead": "See how courses and the marketplace are doing, and act on what needs you first.",
+    "manageCourses": "Manage courses",
+    "marketplace": "Marketplace admin",
+    "editProfile": "Edit profile",
+    "error": "We can't show the numbers right now. Please try again in a while.",
+    "attention": {
+      "title": "Needs attention",
+      "inquiries": {
+        "title": "New buyer messages",
+        "desc": "Not yet answered by sellers"
+      },
+      "suspended": {
+        "title": "Suspended shops",
+        "desc": "Review or bring them back"
+      },
+      "hidden": {
+        "title": "Hidden products",
+        "desc": "Not shown in the marketplace"
+      },
+      "outOfStock": {
+        "title": "Out of stock",
+        "desc": "Active but not available"
+      }
+    },
+    "courses": {
+      "title1": "Courses and",
+      "highlight": "learners",
+      "title2": "",
+      "lead": "Who is learning, and which courses they pick.",
+      "manage": "Manage courses",
+      "error": "We can't show course numbers right now.",
+      "tiles": {
+        "courses": "Active courses",
+        "enrollments": "Total enrollments",
+        "learners": "Unique learners"
+      },
+      "breakdown": {
+        "title": "Enrollments by course",
+        "note": "Most joined first",
+        "empty": "No courses yet.",
+        "learners": "{count, plural, =1 {1 learner} other {# learners}}"
+      }
+    },
+    "market": {
+      "title1": "The",
+      "highlight": "marketplace",
+      "title2": "",
+      "lead": "Shops, products and what buyers are asking for.",
+      "open": "Open marketplace admin",
+      "error": "We can't show marketplace numbers right now.",
+      "sellers": {
+        "label": "Active shops",
+        "sub": "{count} suspended"
+      },
+      "products": {
+        "label": "Products live",
+        "sub": "{hidden} hidden · {outOfStock} out of stock"
+      },
+      "requests": {
+        "label": "Open buy requests",
+        "sub": "{count} buyers registered"
+      },
+      "inquiries": {
+        "label": "Buyer messages",
+        "sub": "{count} in the last 7 days"
       }
     }
   }
