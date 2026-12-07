@@ -1,5 +1,5 @@
 import ApiError from "../utils/ApiError.js";
-import { generateTextAnswer } from "./aiCourse.service.js";
+import { generateTextAnswer } from "./ai/aiClient.js";
 
 const MAX_LESSONS = 3;
 const MAX_EXCERPT_CHARS = 900;
@@ -184,7 +184,11 @@ export async function answerTutor({ course, excerpts, matchedNotes, question, la
   });
   // Generous token budget: the configured model spends part of it on
   // internal reasoning, the rest must cover the full visible answer.
-  const answer = await generateTextAnswer(prompt, { maxOutputTokens: 2048, temperature: 0.4 });
+  const answer = await generateTextAnswer(prompt, {
+    maxOutputTokens: 2048,
+    temperature: 0.4,
+    feature: "DOUBT_BOT",
+  });
   if (answer.length > MAX_ANSWER_CHARS * 4) {
     throw new ApiError(502, "AI returned an unusable answer. Please try again.");
   }

@@ -10,7 +10,7 @@ The SHG Marketplace (seller profiles, products, inquiries, BUYER role, buy reque
 
 - `Backend/src/server.js` starts the API; `src/app.js` mounts routers and middleware. Request flow is routes → controllers → services → Prisma (`src/config/db.js`).
 - `frontend/src/app/[locale]/...` is the App Router tree; feature UI and hooks live in `src/features/<Feature>/`.
-- `docs/` is ignored by the root `.gitignore` (untracked) and some reports are stale; verify claims against code/config, not docs.
+- `docs/` is git-tracked (only `docs/**/*-screens/` screenshots are ignored). Some older reports are stale; verify claims against code/config, not docs.
 - Reports: features → `docs/reports/<feature-name>.md`, bugs → `docs/debug/<issue-name>.md`.
 - `frontend/AGENTS.md` is generated/rewritten by `next dev`. Its warning matters: Next.js 16.3.1 differs from older training data — consult `frontend/node_modules/next/dist/docs/` before frontend changes.
 

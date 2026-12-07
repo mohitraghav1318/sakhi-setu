@@ -37,7 +37,8 @@ Backend/src/services/ai/
 ```
 
 - [x] **1.1 Design doc** `docs/design/ai-layer.md` (accepted 8 Dec).
-- [ ] **1.2 `aiClient.js` wrapper**; move the existing DoubtBot onto it.
+- [x] **1.2 `aiClient.js` wrapper**; DoubtBot moved onto it (8 Dec, report `docs/reports/stage1-ai-client.md`).
+- [ ] **1.2b Fix AI client bugs found in 1.2:** timeout doesn't abort the Gemini request (keeps burning quota) and the timer is never cleared; daily-quota 429 is retried (wasted call); duplicate branches in `mapGeminiError`.
 - [ ] **1.3 `AiUsage` Prisma model** + logging. *Why:* cost/quota visibility and a real metric ("AI helped create N listings").
 - [ ] **1.4 Per-user AI abuse limits:** 1 request/sec burst guard (in-memory) + N requests per rolling 10-minute window (DB-based, survives restarts). No daily caps, no paid tier. *Why:* stop abuse of the shared free Gemini quota without rationing real users.
 - [ ] **1.5 Output validation + fallbacks** (bad JSON → friendly Hindi error, never a crash).

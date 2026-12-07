@@ -129,7 +129,7 @@ Reuse the existing mapping, moved into `aiClient.js`:
 1. Create `services/ai/aiClient.js` by **moving** client/retry/timeout/error code out of `aiCourse.service.js` (no behaviour change).
 2. Point `aiCourse.service.js` and `doubtBot.service.js` at it. Existing `doubtBot.test.js` must still pass.
 3. Add `AiUsage` + enum (`migrate dev --create-only`, read SQL, apply).
-4. Add `usage.js` (logUsage in `finally`, checkDailyLimit) and wire into both features.
+4. Add `usage.js` (logUsage in `finally`, checkWindowLimit) and wire into both features.
 5. Move prompts into `prompts/`.
 
 Each step is small and shippable on its own.
