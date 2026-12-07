@@ -66,6 +66,15 @@ These three chain together. Do them in order and don't start Stage 3 until all t
 - [ ] **3.3 Lesson progress + Learning Path.** `LessonProgress` model + occupation-based "next lessons for you". Restyle DoubtBot / CourseDescription / community here.
 - [ ] **3.4 Voice input** (Web Speech API, `hi-IN`) on the Listing Assistant and search. Frontend only.
 
+## Pending manual tests (Mohit, batch later)
+
+Mohit tests in batches when it's really needed; agents prove with unit tests + local checks meanwhile.
+- [ ] Stage 1 limits: ask DoubtBot 11 quick questions → 11th shows Hindi "X मिनट बाद"; `AiUsage` has 10 rows (Prisma Studio).
+- [ ] Admin course outline still works through the new AI client.
+- [ ] PWA: after next deploy, Android Chrome shows "Install app".
+- [ ] Render deploy log shows `add_error_log` + `add_ai_usage` migrations applied.
+- [ ] Register flow after the auth guard (from 7 Dec).
+
 ## Remaining UI polish (pick up alongside nearby tasks)
 
 - [ ] Shop page
