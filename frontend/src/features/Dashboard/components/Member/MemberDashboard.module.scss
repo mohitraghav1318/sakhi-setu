@@ -1,0 +1,20 @@
+@use "@/features/Home/styles/home" as *;
+
+.page {
+  width: 100%;
+  background: var(--color-bg);
+}
+
+.bottomRow {
+  @include container;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  padding-top: 72px;
+  padding-bottom: 96px;
+
+  @media (max-width: $mobile) {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+}

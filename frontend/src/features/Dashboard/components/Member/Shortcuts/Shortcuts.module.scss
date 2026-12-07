@@ -1,0 +1,136 @@
+@use "@/features/Home/styles/home" as *;
+
+.aside {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-indigo-deep);
+}
+
+.list {
+  @include card;
+  overflow: hidden;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--color-subtle);
+  color: var(--color-ink);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  &:hover .rowTitle,
+  &:hover .arrow {
+    color: var(--color-alta);
+  }
+}
+
+.icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+}
+
+.indigo {
+  background: var(--color-indigo-tint);
+  color: var(--color-indigo);
+}
+
+.marigold {
+  background: var(--color-marigold-tint);
+  color: var(--color-marigold-ink);
+}
+
+.leaf {
+  background: var(--color-leaf-tint);
+  color: var(--color-leaf-ink);
+}
+
+.subtle {
+  background: var(--color-subtle);
+  color: var(--color-indigo-deep);
+}
+
+.rowText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rowTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-indigo-deep);
+}
+
+.rowDesc {
+  font-size: 15px;
+  color: var(--color-ink-soft);
+}
+
+.arrow {
+  font-weight: 700;
+  color: var(--color-indigo);
+}
+
+.help {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  border-radius: var(--radius-md);
+  background: var(--color-indigo-deep);
+  color: var(--color-footer-text);
+}
+
+.helpTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-white);
+}
+
+.helpText {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.helpBtn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-indigo-deep);
+
+  &:hover {
+    color: var(--color-alta);
+  }
+}

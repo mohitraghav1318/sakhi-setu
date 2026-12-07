@@ -12,37 +12,6 @@
     "editButton": "Edit Profile",
     "notSet": "Not specified"
   },
-  "stats": {
-    "title": "Overview",
-    "enrolledCourses": "Enrolled Courses",
-    "shgGroup": "SHG Group",
-    "location": "Location",
-    "occupation": "Occupation"
-  },
-  "quickActions": {
-    "title": "Quick Shortcuts",
-    "exploreCourses": "Explore Courses",
-    "exploreCoursesDesc": "Browse new skill-building programs for women entrepreneurs",
-    "community": "Community Hub",
-    "communityDesc": "Share experiences and ask questions to fellow members",
-    "updateProfile": "Update Profile",
-    "updateProfileDesc": "Modify your group, location, or occupation details"
-  },
-  "courses": {
-    "title": "My Enrolled Courses",
-    "eyebrow": "Empowerment & Learning",
-    "loading": "Loading your courses...",
-    "error": "Unable to load your courses right now. Please try again.",
-    "enrolledCount": "{count, plural, =1 {# course active} other {# courses active}}",
-    "empty": "You haven't enrolled in any courses yet. Explore our free courses to start learning new skills!",
-    "explore": "Explore Courses",
-    "openCourse": "Continue Learning"
-  },
-  "community": {
-    "title": "Community",
-    "comingSoon": "Community features are coming soon!",
-    "explore": "Explore Community"
-  },
   "errorState": {
     "title": "We couldn't load your dashboard",
     "description": "Please check your network connection and try again.",
@@ -58,5 +27,75 @@
     "cancel": "Cancel",
     "save": "Save Changes",
     "saving": "Saving..."
+  },
+  "member": {
+    "greeting": "Namaste,",
+    "lead": "Pick up your course where you left it, check messages from buyers, and see what buyers need right now.",
+    "continue": "Continue learning",
+    "explore": "Explore courses",
+    "editProfile": "Edit profile",
+    "shop": {
+      "label": "My shop",
+      "live": "Shop is live",
+      "suspended": "Shop suspended",
+      "products": "products listed",
+      "messages": "new messages",
+      "open": "Open my shop",
+      "add": "Add product",
+      "startTitle": "Open your shop",
+      "startText": "Your products show in the marketplace as soon as you open a shop.",
+      "startCta": "Open a shop"
+    },
+    "courses": {
+      "title1": "My",
+      "highlight": "courses",
+      "title2": "",
+      "lead": "{count, plural, =1 {# course active.} other {# courses active.}} Watch on your phone, at your own time.",
+      "more": "Explore more courses",
+      "meta": "Free · Hindi · Ask AI",
+      "continue": "Continue learning",
+      "empty": "You haven't started a course yet. Browse free courses in Hindi and learn a new skill.",
+      "explore": "Explore courses",
+      "error": "We can't show your courses right now. Please try again in a while."
+    },
+    "buyers": {
+      "title1": "Buyers need",
+      "highlight": "right now",
+      "title2": "",
+      "lead": "Requests that match your district and work.",
+      "all": "All requests",
+      "due": "{days, plural, =0 {By today} =1 {In 1 day} other {In # days}}",
+      "noDeadline": "No deadline",
+      "anywhere": "Anywhere",
+      "qty": "Quantity",
+      "contact": "Contact buyer",
+      "empty": "No new requests right now.",
+      "error": "We can't show requests right now. Please try again in a while."
+    },
+    "shortcuts": {
+      "title": "Shortcuts",
+      "courses": {
+        "title": "Explore courses",
+        "desc": "New free skill courses in Hindi"
+      },
+      "messages": {
+        "title": "My shop messages",
+        "desc": "{count, plural, =1 {1 buyer wrote to you} other {# buyers wrote to you}}",
+        "none": "No new messages"
+      },
+      "board": {
+        "title": "Buy requests board",
+        "desc": "Bulk orders from buyers"
+      },
+      "community": {
+        "title": "Community",
+        "desc": "Talk to other SHG members"
+      },
+      "help": {
+        "title": "Need help?",
+        "text": "Ask any doubt inside a course discussion, or ask the AI helper. Replies come in Hindi.",
+        "cta": "Ask the AI helper"
+      }
+    }
   }
 }

@@ -191,87 +191,6 @@
 }
 
 /* Stats Overview Section */
-.statsSection {
-  width: 100%;
-}
-
-.statsGrid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.25rem;
-  width: 100%;
-}
-
-.statCard {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.25rem 1.35rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-sm);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-
-  &:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(43, 38, 32, 0.08);
-    border-color: rgba(226, 163, 61, 0.35);
-  }
-}
-
-.statIcon {
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  flex: 0 0 auto;
-  border-radius: 0.85rem;
-}
-
-.statIconCourse {
-  background: rgba(226, 163, 61, 0.14);
-  color: #c98011;
-}
-
-.statIconShg {
-  background: rgba(36, 68, 107, 0.12);
-  color: var(--color-indigo);
-}
-
-.statIconLocation {
-  background: rgba(92, 122, 82, 0.14);
-  color: var(--color-leaf);
-}
-
-.statIconOccupation {
-  background: rgba(161, 61, 61, 0.12);
-  color: var(--color-alta);
-}
-
-.statMeta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  min-width: 0;
-}
-
-.statLabel {
-  color: #76716b;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.statValue {
-  color: var(--color-indigo-deep);
-  font-size: 1.05rem;
-  font-weight: 750;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
 
 /* ── Admin Section ── */
 .adminSection {
@@ -476,118 +395,6 @@
 }
 
 /* Quick Action Shortcuts */
-.shortcutsSection {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  width: 100%;
-}
-
-.sectionHeading {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0;
-  font-size: 1.15rem;
-  font-weight: 750;
-  color: var(--color-indigo-deep);
-}
-
-.headingIcon {
-  color: var(--color-marigold);
-}
-
-.shortcutsGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-  width: 100%;
-}
-
-.shortcutCard {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.35rem;
-  border-radius: var(--radius-md);
-  border: 1.5px solid var(--color-border);
-  background: var(--color-surface);
-  text-decoration: none;
-  color: inherit;
-  box-shadow: var(--shadow-sm);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: pointer;
-
-  &:hover {
-    border-color: var(--color-indigo);
-    transform: translateY(-3px);
-    box-shadow: 0 10px 24px rgba(36, 68, 107, 0.12);
-  }
-}
-
-.shortcutCardBtn {
-  width: 100%;
-  font-family: inherit;
-  text-align: left;
-}
-
-.shortcutIcon {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  flex: 0 0 auto;
-  border-radius: 0.75rem;
-}
-
-.shortcutIconCourse {
-  background: rgba(226, 163, 61, 0.14);
-  color: #c98011;
-}
-
-.shortcutIconCommunity {
-  background: rgba(36, 68, 107, 0.12);
-  color: var(--color-indigo);
-}
-
-.shortcutIconProfile {
-  background: rgba(92, 122, 82, 0.14);
-  color: var(--color-leaf);
-}
-
-.shortcutContent {
-  flex: 1;
-  min-width: 0;
-}
-
-.shortcutTitle {
-  margin: 0 0 0.2rem;
-  font-size: 0.98rem;
-  font-weight: 700;
-  color: var(--color-indigo-deep);
-}
-
-.shortcutDesc {
-  margin: 0;
-  font-size: 0.78rem;
-  color: #76716b;
-  line-height: 1.35;
-}
-
-.shortcutArrow {
-  flex: 0 0 auto;
-  color: var(--color-indigo);
-  transition: transform 0.2s ease;
-
-  .shortcutCard:hover & {
-    transform: translateX(4px);
-    color: var(--color-marigold);
-  }
-}
-
-.coursesContainer {
-  width: 100%;
-}
 
 /* Skeleton Loading State */
 .skeletonContainer {
@@ -693,12 +500,6 @@
 
 /* Responsive Breakpoints */
 @media (max-width: 960px) {
-  .statsGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .shortcutsGrid {
-    grid-template-columns: 1fr;
-  }
   .adminStatsGrid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -718,9 +519,6 @@
   .manageCoursesBtn {
     width: 100%;
     justify-content: center;
-  }
-  .statsGrid {
-    grid-template-columns: 1fr;
   }
   .adminStatsGrid {
     grid-template-columns: 1fr;
@@ -744,9 +542,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .heroCard,
-  .statCard,
-  .shortcutCard,
-  .shortcutArrow,
   .editProfileBtn,
   .retryBtn,
   .skeletonHero,

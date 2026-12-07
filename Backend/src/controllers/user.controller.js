@@ -52,6 +52,13 @@ export const listMyEnrollments = asyncHandler(async (req, res) => {
         select: {
           id: true,
           title: true,
+          category: true,
+          // First lesson only, for the dashboard card thumbnail.
+          lessons: {
+            orderBy: { order: "asc" },
+            take: 1,
+            select: { videoId: true, thumbnailUrl: true },
+          },
         },
       },
     },
@@ -63,6 +70,10 @@ export const listMyEnrollments = asyncHandler(async (req, res) => {
       enrollments: enrollments.map(({ course }) => ({
         courseId: course.id,
         title: course.title,
+        category: course.category,
+        thumbnailUrl:
+          course.lessons[0]?.thumbnailUrl ||
+          (course.lessons[0]?.videoId ? `https://i.ytimg.com/vi/${course.lessons[0].videoId}/hqdefault.jpg` : null),
       })),
     },
   });

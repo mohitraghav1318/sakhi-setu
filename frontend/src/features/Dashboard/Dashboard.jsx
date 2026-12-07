@@ -6,8 +6,6 @@ import { Link } from "@/i18n/navigation";
 import {
   BookOpen,
   Users,
-  MapPin,
-  Briefcase,
   Pencil,
   ArrowRight,
   RefreshCw,
@@ -17,22 +15,15 @@ import {
   Store,
 } from "lucide-react";
 import EditProfileForm from "./components/EditProfileForm/EditProfileForm";
-import EnrolledCourses from "./components/EnrolledCourses/EnrolledCourses";
-import MyShopCard from "./components/MyShopCard/MyShopCard";
 import AdminMarketStats from "./components/AdminMarketStats/AdminMarketStats";
 import BuyerOverview from "./components/BuyerOverview/BuyerOverview";
+import MemberDashboard from "./components/Member/MemberDashboard";
 import { useDashboard } from "./hooks/useDashboard";
-import { useDashboardEnrollments } from "./hooks/useDashboardEnrollments";
 import { useAdminStats } from "@/features/AdminCourses/hooks/useAdminStats";
 import styles from "./Dashboard.module.scss";
 
 export default function Dashboard() {
   const { user, isLoading, error, refreshUser, setUser } = useDashboard();
-  const {
-    enrollments,
-    isLoading: areEnrollmentsLoading,
-    error: enrollmentsError,
-  } = useDashboardEnrollments(Boolean(user) && !isLoading && user.role !== "BUYER");
   const {
     stats,
     isLoading: statsLoading,
@@ -42,12 +33,11 @@ export default function Dashboard() {
 
   const isAdmin = user?.role === "ADMIN";
   const isBuyer = user?.role === "BUYER";
+  const isMember = user?.role === "SHG_MEMBER";
 
   const t = useTranslations("dashboard");
   const tBuyer = useTranslations("buyRequests.dashboard");
   const tAdminMarket = useTranslations("adminMarketplace");
-  const tStates = useTranslations("states");
-  const tOccupations = useTranslations("occupations");
 
   function handleProfileUpdated(updatedUser) {
     setUser(updatedUser);
@@ -55,16 +45,28 @@ export default function Dashboard() {
   }
 
   const userInitials = user?.name ? user.name.slice(0, 2).toUpperCase() : "SH";
-  const userStateText = user?.state ? tStates(user.state) : t("profile.notSet");
-  const userOccupationText = user?.occupation ? tOccupations(user.occupation) : t("profile.notSet");
-  const userLocationText =
-    user?.district && user?.state
-      ? `${user.district}, ${userStateText}`
-      : user?.district || userStateText;
 
   const maxEnrollments = stats?.courses?.length
     ? Math.max(...stats.courses.map((c) => c.enrollmentCount), 1)
     : 1;
+
+  const editModal = isEditing && user && (
+    <EditProfileForm
+      user={user}
+      onSuccess={handleProfileUpdated}
+      onCancel={() => setIsEditing(false)}
+    />
+  );
+
+  // SHG members get the redesigned full-width dashboard (docs/design/dashboard-v1.md).
+  if (!isLoading && !error && isMember) {
+    return (
+      <main className={styles.page}>
+        <MemberDashboard user={user} onEditProfile={() => setIsEditing(true)} />
+        {editModal}
+      </main>
+    );
+  }
 
   return (
     <div className={styles.page}>
@@ -238,88 +240,8 @@ export default function Dashboard() {
               {/* Buyer: phone, location and the My Requests card */}
               {isBuyer && <BuyerOverview user={user} />}
 
-              {/* Stats Overview Grid (SHG member cards) */}
-              {!isAdmin && !isBuyer && (
-                <section className={styles.statsSection} aria-label={t("stats.title")}>
-                  <div className={styles.statsGrid}>
-                    {/* Card 1: Enrolled Courses */}
-                    <div className={styles.statCard}>
-                      <div className={`${styles.statIcon} ${styles.statIconCourse}`}>
-                        <BookOpen size={22} aria-hidden="true" />
-                      </div>
-                      <div className={styles.statMeta}>
-                        <span className={styles.statLabel}>{t("stats.enrolledCourses")}</span>
-                        <strong className={styles.statValue}>
-                          {areEnrollmentsLoading ? "..." : enrollments?.length || 0}
-                        </strong>
-                      </div>
-                    </div>
-
-                    {/* Card 2: SHG Association */}
-                    <div className={styles.statCard}>
-                      <div className={`${styles.statIcon} ${styles.statIconShg}`}>
-                        <Users size={22} aria-hidden="true" />
-                      </div>
-                      <div className={styles.statMeta}>
-                        <span className={styles.statLabel}>{t("stats.shgGroup")}</span>
-                        <strong className={styles.statValue} title={user.shgName || t("profile.notSet")}>
-                          {user.shgName || t("profile.notSet")}
-                        </strong>
-                      </div>
-                    </div>
-
-                    {/* Card 3: Location */}
-                    <div className={styles.statCard}>
-                      <div className={`${styles.statIcon} ${styles.statIconLocation}`}>
-                        <MapPin size={22} aria-hidden="true" />
-                      </div>
-                      <div className={styles.statMeta}>
-                        <span className={styles.statLabel}>{t("stats.location")}</span>
-                        <strong className={styles.statValue} title={userLocationText}>
-                          {userLocationText}
-                        </strong>
-                      </div>
-                    </div>
-
-                    {/* Card 4: Occupation */}
-                    <div className={styles.statCard}>
-                      <div className={`${styles.statIcon} ${styles.statIconOccupation}`}>
-                        <Briefcase size={22} aria-hidden="true" />
-                      </div>
-                      <div className={styles.statMeta}>
-                        <span className={styles.statLabel}>{t("stats.occupation")}</span>
-                        <strong className={styles.statValue} title={userOccupationText}>
-                          {userOccupationText}
-                        </strong>
-                      </div>
-                    </div>
-                  </div>
-                </section>
-              )}
-
-              {/* My Shop entry point (SHG members only) */}
-              {user.role === "SHG_MEMBER" && <MyShopCard />}
-
-              {/* Enrolled Courses (SHG members only) */}
-              {!isAdmin && !isBuyer && (
-                <div className={styles.coursesContainer}>
-                  <EnrolledCourses
-                    enrollments={enrollments}
-                    isLoading={areEnrollmentsLoading}
-                    hasError={Boolean(enrollmentsError)}
-                    t={t}
-                  />
-                </div>
-              )}
-
               {/* Edit Profile Modal */}
-              {isEditing && (
-                <EditProfileForm
-                  user={user}
-                  onSuccess={handleProfileUpdated}
-                  onCancel={() => setIsEditing(false)}
-                />
-              )}
+              {editModal}
             </div>
           )
         )}
