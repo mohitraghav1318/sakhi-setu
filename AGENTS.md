@@ -53,3 +53,8 @@ Frontend, from `frontend/`:
 - Uploads never touch disk (multer `memoryStorage`). Notes upload keeps only the extracted text. Product images go to Cloudinary: `src/middleware/uploadImages.js` (`uploadImages` middleware / `parseImageUpload`; field `images`, max 4 files, 2 MB each, jpg/jpeg/png/webp checked by extension **and** mimetype) → `src/services/upload.service.js` (`uploadImage(buffer, { folder = "lms/products" })` → `{ url, publicId }`, resized to max 1200px with `quality: auto`; `deleteImage(publicId)` logs and never throws). Store `publicId` in `ProductImage`.
 - Unknown `/api/*` routes return JSON 404 `{ success: false, message: "Route not found" }`; mount new routers in `app.js` above that handler.
 - The `one_admin_only` partial unique index exists only in migration SQL (`20260905163436_one_admin_only`), not in `schema.prisma`. Check every new migration's SQL to make sure it doesn't drop that index.
+
+## Commits
+
+- Never commit; Mohit commits. End reports with a conventional commit message.
+- Commit messages must NOT include any `Co-Authored-By:` line or other AI attribution.

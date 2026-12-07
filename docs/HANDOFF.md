@@ -33,7 +33,7 @@ A bilingual (Hindi default, English) platform for rural women in Self Help Group
 
 - Mohit wants to work as the **engineer**, not just the developer: design doc first (`docs/design/<feature>.md`), decision records (bottom of `docs/ROADMAP.md`), success metric decided before building.
 - Claude writes ONE agent prompt per reply; the agent pastes Step 0 file contents first, gives runtime proof, writes `docs/reports/<name>.md` (features) or `docs/debug/<name>.md` (bugs), and ends with a conventional commit message. Mohit pastes the report back; Claude reviews (reads the real diff via the connected folder) before the next prompt. Claude can also implement directly when Mohit asks.
-- Agents/Claude **never commit**. Mohit commits — tell him to stage only the relevant paths (not `git add .`) when there are stray files.
+- Agents/Claude **never commit**. Commit messages must have no `Co-Authored-By` / AI attribution line. Mohit commits — tell him to stage only the relevant paths (not `git add .`) when there are stray files.
 - **Branches:** work on `dev` (current branch); merge to `main` only to deploy. `main` = production (Vercel auto-deploys frontend, Render backend). `main` and `dev` are in sync as of 7 Dec.
 - Server hygiene: Mohit's servers run on 3000/5000 — never kill them, never `npm run build` in his `frontend/.next`.
 - Reply style: casual Hinglish, friendly banter, call him Zero. Terminal commands one at a time with explanation.
