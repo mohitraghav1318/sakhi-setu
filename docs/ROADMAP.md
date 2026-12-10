@@ -49,8 +49,21 @@ Backend/src/services/ai/
 
 These three chain together. Do them in order and don't start Stage 3 until all three work end to end.
 
+### 2.0 Onboarding first (added 10 Dec, faculty feedback)
+
+The loop needs real sellers and buyers. Plan: `docs/business/onboarding-plan.md` (seller + buyer channels, pilot metric, payment phases). Do 2.0 before 2.2.
+
+- [x] **2.0a Onboarding plan** `docs/business/onboarding-plan.md` (draft for faculty review).
+- [ ] **2.0b Assisted onboarding:** admin / field partner creates a seller + shop + first products on an SHG's behalf (mobile-friendly). Design doc first.
+- [ ] **2.0c Seller invite link + simple Hindi onboarding steps** (self-onboarding, shareable on WhatsApp).
+- [ ] **2.0d For-buyers page:** bulk/B2B pitch → register / post a Buy Request. Shareable link.
+- [ ] **2.0e UPI ID / QR on shop + product page** (Payment Phase 1: buyer pays seller directly; platform never holds money).
+- [ ] **2.0f Pilot metrics** on the admin dashboard: weekly new shops, products, buyers, inquiries, buy requests.
+  *Metric (pilot, 3 months):* 10 real SHG shops (≥3 products), 20 real buyers, 5 completed deals.
+
+
 - [x] **2.1 AI Listing Assistant** (8 Dec, report `docs/reports/stage2-listing-assistant.md`). `POST /api/ai/listing-draft` (active sellers only, 5 per 10 min) → `{title, description, category|null, unit|null, priceRange|null, photoTips}` in the seller's locale (one language; Product has a single title/description) → pre-fills the MyShop form with "AI सुझाव" chips; seller saves. `Product.aiAssisted` tracks usage. Text only in v1 (`imageUrl` → 400; no pre-product upload exists).
-  - [ ] **2.1b My Shop restyle** to the landing design system (separate task, no logic changes).
+  - [x] **2.1b My Shop restyle** (10 Dec, report `docs/reports/stage2-my-shop-restyle.md`, design `docs/design/my-shop-v1.md`). UI only, no logic changes.
   - Open decisions: count `aiAssisted` on edits too, or only new products? AI 502s also land in `ErrorLog` (watch volume).
 - [ ] **2.2 Buy Request ↔ Seller matching** + restyle *Buy Requests*.
   When a buy request is created, AI extracts `{category, keywords}` **once, at write time** and stores them. Matching = a plain Prisma query. Seller dashboard shows "Requests for you".
@@ -78,11 +91,13 @@ Mohit tests in batches when it's really needed; agents prove with unit tests + l
 ## Remaining UI polish (pick up alongside nearby tasks)
 
 - [ ] Shop page
+- [ ] **Shared `Button` / `Input` → design system** (radius 8, heights), then remove per-page overrides (e.g. `.actions button {}` in MyShop). Proposed in the 2.1b report.
 - [ ] Remaining admin pages
 
 ## Not now (and why)
 
-- **Payments / cart:** GST, refunds, trust, escrow. Stay "discover + contact" until there are real users.
+- **Payments / cart (Phase 2):** GST, refunds, trust, escrow. Stay "discover + contact" (+ direct UPI in 2.0e) until there are real users. Phases: `docs/business/onboarding-plan.md` §6.
+- **Phone-number (OTP) login:** SMS costs money; assisted onboarding covers the pilot.
 - **Embeddings / vector DB:** overkill for ~20 products; revisit at ~1000+.
 - **Native mobile app:** the PWA is enough.
 - **Microservices:** solo developer, so the monolith stays.
@@ -91,8 +106,12 @@ Mohit tests in batches when it's really needed; agents prove with unit tests + l
 ## Decisions
 
 - *(add records here: date — decision — why — alternatives rejected)*
+- **10 Dec 2026 — Onboarding (2.0) before matching (2.2).** Why: faculty feedback; matching/notifications are worthless without real sellers and buyers, and a business plan needs users. Rejected: finishing 2.2–2.3 first.
+- **10 Dec 2026 — Supply first, bulk buyers first.** Why: an empty shelf loses buyers; B2B buyers repeat and fit the Buy Request board. Rejected: B2C-first marketing.
+- **10 Dec 2026 — Payment Phase 1 = direct UPI to the seller; platform never holds money.** Why: zero compliance burden, money reaches the SHG instantly. Rejected for now: platform checkout / split payments (eligibility, GST, refunds).
 
 ## Design docs index
+- 2.0: `docs/business/onboarding-plan.md`
 - Stage 0: `docs/design/stage0-hardening.md`
 - Stage 1: `docs/design/ai-layer.md`
 - 2.1: `docs/design/listing-assistant.md`

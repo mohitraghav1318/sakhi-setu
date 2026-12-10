@@ -90,7 +90,7 @@ All open items (hardening, cleanup, admin password, env audit, lint, InfoScreen 
 
 **Check first in a new thread:** whether Mohit committed the 2.1 work (`git status`; paths listed at the end of `docs/reports/stage2-listing-assistant.md`). Nothing has been manually tested yet — Mohit batches testing; see ROADMAP "Pending manual tests". Don't push him to test unless it's truly needed (e.g. before a deploy).
 
-**NEXT:** follow `docs/ROADMAP.md`: **2.1b My Shop restyle** (UI only) → **2.2 Buy Request ↔ Seller matching** (`docs/design/buy-request-matching.md`; v1 needs no AI — category + district/state; AI keywords at write time) → **2.3 Notifications**. Stage 3 only after the whole Stage 2 loop works.
+**NEXT (updated 10 Dec):** 2.1 and 2.1b are committed. Faculty asked to focus on onboarding buyers and sellers first, so ROADMAP now has **Stage 2.0 Onboarding** (plan: `docs/business/onboarding-plan.md`) before 2.2. Next task: **2.0b Assisted onboarding** (design doc first). Then 2.2 matching → 2.3 notifications.
 
 **Open decisions (ask Mohit when relevant):** `aiAssisted` on edits too or only new products; AI 502s also land in `ErrorLog`; production test users `mkt-test-…` still on Neon (cleanup script now runs against local — needs a safe prod path); `SUPPORT_EMAIL` skipped by Mohit.
 
