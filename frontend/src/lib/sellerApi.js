@@ -55,3 +55,9 @@ export function listMyInquiries(status) {
 export function updateInquiryStatus(inquiryId, status) {
   return apiFetch(`${BASE}/inquiries/${inquiryId}`, { method: "PATCH", body: JSON.stringify({ status }) });
 }
+
+// AI Listing Assistant (Roadmap 2.1). Returns a draft only; nothing is saved.
+// body: { text: 5–500 chars, locale: "hi" | "en" }. Only active sellers may call it.
+export function createListingDraft(body) {
+  return apiFetch("/api/ai/listing-draft", { method: "POST", body: JSON.stringify(body) });
+}

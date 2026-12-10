@@ -6,7 +6,7 @@ import { deleteImage, uploadImage } from "./upload.service.js";
 const IMAGE_SELECT = { id: true, url: true, order: true };
 const PRODUCT_INCLUDE = { images: { orderBy: { order: "asc" }, select: IMAGE_SELECT } };
 
-function toProductData({ title, description, category, price, unit, minOrderQty, isAvailable, status }) {
+function toProductData({ title, description, category, price, unit, minOrderQty, isAvailable, status, aiAssisted }) {
   return {
     title: title !== undefined ? title.trim() : undefined,
     description: description !== undefined ? description.trim() : undefined,
@@ -16,6 +16,7 @@ function toProductData({ title, description, category, price, unit, minOrderQty,
     minOrderQty,
     isAvailable,
     status,
+    aiAssisted,
   };
 }
 

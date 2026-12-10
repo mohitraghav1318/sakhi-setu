@@ -10,8 +10,9 @@ import {
   updateProduct,
   uploadProductImages,
 } from "@/lib/sellerApi";
-import { MY_SHOP_PATH, PRODUCT_LIMITS, editProductPath } from "../../../data/myShop.data";
+import { MY_SHOP_PATH, PRODUCT_LIMITS, UNIT_KEYS, editProductPath } from "../../../data/myShop.data";
 import { useImagePicker } from "../../ImagePicker/hooks/useImagePicker";
+import { applyDraftToValues, draftPhotoTips, draftPriceRange } from "../../../data/aiDraft";
 
 function initialValues(product, user) {
   return {
@@ -40,12 +41,34 @@ export function useProductForm({ mode, product, user, t, tImages }) {
   const [fieldErrors, setFieldErrors] = useState({});
   const [apiError, setApiError] = useState(null);
   const [phase, setPhase] = useState(null); // null | "saving" | "uploading" | "done"
+  // AI Listing Assistant: the last applied draft, and the fields it filled
+  // that the seller has not edited since (they show an "AI सुझाव" chip).
+  const [draft, setDraft] = useState(null);
+  const [aiFields, setAiFields] = useState([]);
 
   const picker = useImagePicker({ existingCount: existingImages.length, t: tImages });
 
   function setField(name, value) {
     setValues((prev) => ({ ...prev, [name]: value }));
     setFieldErrors((prev) => ({ ...prev, [name]: "" }));
+    setAiFields((prev) => (prev.includes(name) ? prev.filter((field) => field !== name) : prev));
+  }
+
+  // Fills title/description/category/unit from a draft (non-null fields
+  // only). Price is never filled; the range is shown as a hint.
+  function applyDraft(nextDraft) {
+    // Functional update: the request takes seconds and the seller may have
+    // typed in other fields (e.g. price) meanwhile; those edits must survive.
+    // Which fields get filled depends only on the draft.
+    const { filled } = applyDraftToValues({}, nextDraft);
+    setValues((prev) => applyDraftToValues(prev, nextDraft).values);
+    setFieldErrors((prev) => {
+      const cleared = { ...prev };
+      for (const field of filled) cleared[field] = "";
+      return cleared;
+    });
+    setAiFields(filled);
+    setDraft(nextDraft);
   }
 
   function validate() {
@@ -79,6 +102,8 @@ export function useProductForm({ mode, product, user, t, tImages }) {
       unit: values.unit,
       minOrderQty: Number(values.minOrderQty),
       isAvailable: values.isAvailable,
+      // Only sent when a draft was applied; never false (the flag is not cleared by a manual edit).
+      ...(draft && { aiAssisted: true }),
     };
   }
 
@@ -151,5 +176,11 @@ export function useProductForm({ mode, product, user, t, tImages }) {
     deleteExistingImage,
     picker,
     handleSubmit,
+    applyDraft,
+    draftApplied: draft !== null,
+    aiFields,
+    priceRange: draftPriceRange(draft),
+    draftUnit: UNIT_KEYS.includes(draft?.unit) ? draft.unit : null,
+    photoTips: draftPhotoTips(draft),
   };
 }

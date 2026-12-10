@@ -1,4 +1,4 @@
-# HANDOFF: Sakhi Setu (formerly LMS / Rural Women Helper) — as of 8 Dec 2026, 00:35
+# HANDOFF: Sakhi Setu (formerly LMS / Rural Women Helper) — as of 8 Dec 2026, 02:40
 
 Read this first in a new thread. Repo: `~/Desktop/mini-project/Rular-Women-Helper` (no root package.json; `Backend/` and `frontend/` are separate npm projects). Mohit (call him **Zero**) is the **only developer**: teammates exist on paper but don't code, so keep everything solo-manageable.
 
@@ -79,13 +79,21 @@ A bilingual (Hindi default, English) platform for rural women in Self Help Group
 
 All open items (hardening, cleanup, admin password, env audit, lint, InfoScreen move, SUPPORT_EMAIL) are now tracked as **Stage 0** tasks in `docs/ROADMAP.md`. Also still open: Mohit to confirm the register flow in the browser; favicon स as outline path (optional); pages fetch client-side (no SEO); middleware → proxy deprecation warning.
 
-## 8. NEXT STEP: follow docs/ROADMAP.md
+## 8. State on 8 Dec 2026 (end of session) and NEXT STEP
 
-Task-based order (no dates):
-- **Stage 0 — Hardening:** admin password ✅, env audit ✅, split dev/prod DB via local Docker Postgres (0.2b, in progress), error logging, tech-debt cleanup, PWA manifest.
-- **Stage 1 — AI foundation:** `Backend/src/services/ai/` (`aiClient.js` wrapper, `prompts/`, `schemas.js` output validation, `usage.js`), `AiUsage` model, per-user AI abuse limits (1/sec burst + N per rolling 10 min, DB-based; no daily caps, users never pay for AI), move DoubtBot onto it. Principle: AI only suggests, the user saves.
-- **Stage 2 — Core loop (in order, finish all three):** AI Listing Assistant (+ My Shop restyle) → Buy Request ↔ Seller matching, keywords extracted once at write time (+ Buy Requests restyle) → Notifications.
-- **Stage 3 — Growth:** Seller Insights (`ProductView`) + browse/product restyle, Costing helper (formula, no AI), LessonProgress + learning path (+ DoubtBot/community restyle), voice input (Web Speech `hi-IN`).
-- **Not now:** payments/cart, embeddings/vector DB, native app, microservices, AI news agent.
+**Done 8 Dec (all on `dev`; deploy = merge to `main`):**
+- Stage 0 complete: admin password changed; env audited; **local DB = Docker Postgres** (`Backend/docker-compose.yml`, `localhost:5433`), Neon = production only; Render build command `npm install --include=dev && npx prisma generate && npx prisma migrate deploy`; `ErrorLog` table (5xx only; 4xx = one console.warn line; generic prod message for non-ApiError 5xx); Backend `"type": "module"`; frontend lint 0 errors; `InfoScreen` → `src/components/InfoScreen/`; PWA (`app/manifest.js`, icons in `public/icons/` from `scripts/generate-pwa-icons.mjs` with a baked Mukta स path; no orientation lock).
+- Stage 1 complete: `Backend/src/services/ai/` — `aiClient.js` (`callModel({ feature, userId, contents, config, validate })`; the ONLY file importing `@google/genai`; timeout aborts the request; daily-quota 429 not retried), `usage.js` (`AiUsage` logging, one row per call in `finally`, DB-time 10-min window via `checkWindowLimit`: DOUBT_BOT 10, LISTING_DRAFT 5, COURSE_OUTLINE 10; 429 carries top-level `retryAfterSec` + `Retry-After`), `prompts/`, `schemas.js`. `aiBurstLimiter` = 1 req/sec per user on AI routes (old per-IP aiLimiter/askLimiter removed). Frontend shows "X मिनट बाद" via `translateApiError`.
+- Stage 2.1 done: AI Listing Assistant — `POST /api/ai/listing-draft` (active SHG sellers only), `AiDraftBox` + `AiSuggestionChip` in MyShop `ProductForm`, `Product.aiAssisted`. Text only (no image input in v1).
+- Migrations added (local only so far; reach Neon on next deploy via `migrate deploy`): `add_error_log`, `add_ai_usage`, `add_product_ai_assisted`.
+- Reports: `docs/reports/stage0-errorlog-cleanup.md`, `stage0-pwa.md`, `stage1-ai-client.md`, `stage1-ai-usage-limits.md`, `stage2-listing-assistant.md`.
+
+**Check first in a new thread:** whether Mohit committed the 2.1 work (`git status`; paths listed at the end of `docs/reports/stage2-listing-assistant.md`). Nothing has been manually tested yet — Mohit batches testing; see ROADMAP "Pending manual tests". Don't push him to test unless it's truly needed (e.g. before a deploy).
+
+**NEXT:** follow `docs/ROADMAP.md`: **2.1b My Shop restyle** (UI only) → **2.2 Buy Request ↔ Seller matching** (`docs/design/buy-request-matching.md`; v1 needs no AI — category + district/state; AI keywords at write time) → **2.3 Notifications**. Stage 3 only after the whole Stage 2 loop works.
+
+**Open decisions (ask Mohit when relevant):** `aiAssisted` on edits too or only new products; AI 502s also land in `ErrorLog`; production test users `mkt-test-…` still on Neon (cleanup script now runs against local — needs a safe prod path); `SUPPORT_EMAIL` skipped by Mohit.
+
+**Working style learned 8 Dec:** Mohit wants to be the engineer — explain *why* before *what*; task-based roadmap (no dates); one roadmap task = one fresh agent session with a self-contained prompt (Step 0 reads, proof, report, commit message with NO AI attribution); Claude reviews the real diff before he commits; refactor and new behaviour never in the same task.
 
 UI polish is done together with the feature that touches each page. No self-testing by Claude (see token rule at top).

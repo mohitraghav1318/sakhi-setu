@@ -18,6 +18,12 @@ export const PRODUCT_LIMITS = {
   priceMax: 1000000,
 };
 
+// Matches Backend validateListingDraftInput (POST /api/ai/listing-draft).
+export const AI_DRAFT_LIMITS = { textMin: 5, textMax: 500 };
+
+// Form fields an AI draft may fill (price never: the range is only a hint).
+export const AI_DRAFT_FIELDS = ["title", "description", "category", "unit"];
+
 // Matches src/middleware/uploadImages.js: extension AND mimetype are checked.
 export const IMAGE_RULES = {
   maxImages: 4,

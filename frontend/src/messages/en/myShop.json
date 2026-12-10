@@ -125,5 +125,22 @@
     "products": "{count} products",
     "open": "Open shop",
     "suspended": "Shop is suspended"
+  },
+  "aiDraft": {
+    "title": "Write with AI",
+    "help": "Write a line or two about your product. AI will suggest a name, description, category and a price range.",
+    "placeholder": "Mango pickle, 500 gram, homemade, in mustard oil",
+    "button": "Make a draft",
+    "again": "Make a new draft",
+    "loading": "Writing...",
+    "loadingHelp": "AI is writing a draft, this takes a few seconds.",
+    "checkNote": "AI has filled the form. Check before saving.",
+    "photoTipsTitle": "Tips for a good photo",
+    "chip": "AI suggestion",
+    "priceHint": "AI suggestion: ₹{min} – ₹{max}",
+    "priceHintUnit": "AI suggestion: ₹{min} – ₹{max} (per {unit})",
+    "errors": {
+      "length": "Write {min} to {max} characters about the product."
+    }
   }
 }

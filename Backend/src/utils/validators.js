@@ -207,7 +207,7 @@ export function validateSellerProfileInput(body = {}, { partial = false } = {}) 
 }
 
 export function validateProductInput(body = {}, { partial = false } = {}) {
-  const { title, description, category, price, unit, minOrderQty, isAvailable, status } = body;
+  const { title, description, category, price, unit, minOrderQty, isAvailable, status, aiAssisted } = body;
   const errors = [];
   const required = (value) => !partial || isPresent(value);
 
@@ -222,12 +222,38 @@ export function validateProductInput(body = {}, { partial = false } = {}) {
   }
   checkInteger(errors, minOrderQty, { label: "Minimum order quantity", min: 1 });
   checkBoolean(errors, isAvailable, "Available");
+  // Optional, never required: the client sends true when the form was filled from an AI draft.
+  checkBoolean(errors, aiAssisted, "AI assisted");
   if (isPresent(status) && !SELLER_PRODUCT_STATUSES.includes(status)) {
     errors.push(
       status === "REMOVED"
         ? "To remove a product, delete it instead."
         : "Status must be ACTIVE or HIDDEN."
     );
+  }
+
+  return errors;
+}
+
+// ---------- AI listing assistant (POST /api/ai/listing-draft) ----------
+
+export const LISTING_DRAFT_LOCALES = ["hi", "en"];
+export const LISTING_DRAFT_TEXT = { min: 5, max: 500 };
+
+export function validateListingDraftInput(body = {}) {
+  const { text, locale, imageUrl } = body ?? {};
+  const errors = [];
+
+  checkText(errors, text, { label: "Product note", ...LISTING_DRAFT_TEXT, required: true });
+  if (!LISTING_DRAFT_LOCALES.includes(locale)) {
+    errors.push("Language must be hi or en.");
+  }
+  // v1 has no photo input: images can only be uploaded to an existing
+  // product, so there is no upload a new listing could point to
+  // (docs/reports/stage2-listing-assistant.md). Rejected, not ignored, so a
+  // client never believes the photo was used.
+  if (isPresent(imageUrl) && imageUrl !== null && imageUrl !== "") {
+    errors.push("Photo input is not supported yet.");
   }
 
   return errors;

@@ -105,6 +105,24 @@ export const API_ERROR_KEYS = {
   "To remove a product, delete it instead.": "removeByDelete",
   "Too many AI requests. Please wait a second and try again.": "aiBurst",
   "Too many AI requests. Please wait a few minutes and try again.": "aiWindowLimit",
+  // AI client (Backend services/ai/aiClient.js) and the AI Listing Assistant.
+  "AI returned an unusable draft. Please try again.": "aiDraftUnusable",
+  "Product note is required.": "aiNoteRequired",
+  "Product note must be between 5 and 500 characters.": "aiNoteLength",
+  "Product note must be text.": "aiNoteText",
+  "Language must be hi or en.": "languageInvalid",
+  "Photo input is not supported yet.": "aiPhotoUnsupported",
+  "AI assisted must be true or false.": "aiAssistedBoolean",
+  "AI assistant is currently disabled.": "aiDisabled",
+  "AI assistant is not configured. Ask the administrator to set GEMINI_API_KEY.": "aiNotConfigured",
+  "AI request timed out. Please try again.": "aiTimeout",
+  "AI is busy right now (rate limited). Please try again shortly.": "aiBusy",
+  "AI model is overloaded right now. Please try again in a moment.": "aiOverloaded",
+  "AI model is unavailable. Ask the administrator to check AI_MODEL.": "aiModelUnavailable",
+  "AI service rejected the request (invalid API key or permissions).": "aiRejectedKey",
+  "AI rejected the request as invalid. Please try different inputs.": "aiRejectedInput",
+  "Could not reach the AI service. Please check connection and try again.": "aiUnreachable",
+  "AI service failed. Please try again.": "aiFailed",
 };
 
 // AI rolling-window limit (Backend services/ai/usage.js): the 429 body has

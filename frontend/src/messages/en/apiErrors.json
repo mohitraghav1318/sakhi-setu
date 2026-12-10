@@ -101,5 +101,22 @@
   "imageLimit": "A product can have at most {max} images. This product has {has}, so you can add {remaining} more.",
   "aiBurst": "Too many AI requests. Please wait a second and try again.",
   "aiWindowLimit": "Too many AI requests. Please wait a few minutes and try again.",
-  "aiWindowLimitMinutes": "AI is busy right now. Please try again in {minutes} min."
+  "aiWindowLimitMinutes": "AI is busy right now. Please try again in {minutes} min.",
+  "aiDraftUnusable": "AI returned an unusable draft. Please try again.",
+  "aiNoteRequired": "Product note is required.",
+  "aiNoteLength": "Product note must be between 5 and 500 characters.",
+  "aiNoteText": "Product note must be text.",
+  "languageInvalid": "Language must be hi or en.",
+  "aiPhotoUnsupported": "Photo input is not supported yet.",
+  "aiAssistedBoolean": "AI assisted must be true or false.",
+  "aiDisabled": "AI assistant is currently disabled.",
+  "aiNotConfigured": "AI assistant is not configured. Ask the administrator to set GEMINI_API_KEY.",
+  "aiTimeout": "AI request timed out. Please try again.",
+  "aiBusy": "AI is busy right now (rate limited). Please try again shortly.",
+  "aiOverloaded": "AI model is overloaded right now. Please try again in a moment.",
+  "aiModelUnavailable": "AI model is unavailable. Ask the administrator to check AI_MODEL.",
+  "aiRejectedKey": "AI service rejected the request (invalid API key or permissions).",
+  "aiRejectedInput": "AI rejected the request as invalid. Please try different inputs.",
+  "aiUnreachable": "Could not reach the AI service. Please check connection and try again.",
+  "aiFailed": "AI service failed. Please try again."
 }

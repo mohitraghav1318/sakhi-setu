@@ -41,7 +41,7 @@ Backend/src/services/ai/
 - [x] **1.2b Fix AI client bugs found in 1.2:** timeout doesn't abort the Gemini request (keeps burning quota) and the timer is never cleared; daily-quota 429 is retried (wasted call); duplicate branches in `mapGeminiError`.
 - [x] **1.3 `AiUsage` Prisma model** + logging. *Why:* cost/quota visibility and a real metric ("AI helped create N listings").
 - [x] **1.4 Per-user AI abuse limits** (8 Dec, report `docs/reports/stage1-ai-usage-limits.md`): 1 request/sec burst guard (in-memory) + N requests per rolling 10-minute window (DB-based, survives restarts). No daily caps, no paid tier. *Why:* stop abuse of the shared free Gemini quota without rationing real users.
-- [ ] **1.5 Output validation + fallbacks** (bad JSON → friendly Hindi error, never a crash).
+- [x] **1.5 Output validation + fallbacks** (bad JSON → friendly Hindi error, never a crash).
 
 **Design principle:** AI only *suggests*; the user reviews and saves. AI never writes to the DB on its own.
 
@@ -49,10 +49,9 @@ Backend/src/services/ai/
 
 These three chain together. Do them in order and don't start Stage 3 until all three work end to end.
 
-- [ ] **2.1 AI Listing Assistant** + restyle *My Shop*.
-  `POST /api/ai/listing-draft` (text, optional photo) → Gemini → validated `{title_hi, title_en, description_hi, description_en, category, priceRange, photoTips}` → pre-fills the product form. Saving uses the existing product API.
-  *Why first:* sellers' biggest blocker is "I don't know how to write it". Highest value, lowest risk.
-  *Metric:* % of AI drafts saved with few edits.
+- [x] **2.1 AI Listing Assistant** (8 Dec, report `docs/reports/stage2-listing-assistant.md`). `POST /api/ai/listing-draft` (active sellers only, 5 per 10 min) → `{title, description, category|null, unit|null, priceRange|null, photoTips}` in the seller's locale (one language; Product has a single title/description) → pre-fills the MyShop form with "AI सुझाव" chips; seller saves. `Product.aiAssisted` tracks usage. Text only in v1 (`imageUrl` → 400; no pre-product upload exists).
+  - [ ] **2.1b My Shop restyle** to the landing design system (separate task, no logic changes).
+  - Open decisions: count `aiAssisted` on edits too, or only new products? AI 502s also land in `ErrorLog` (watch volume).
 - [ ] **2.2 Buy Request ↔ Seller matching** + restyle *Buy Requests*.
   When a buy request is created, AI extracts `{category, keywords}` **once, at write time** and stores them. Matching = a plain Prisma query. Seller dashboard shows "Requests for you".
   *Why write time:* one AI call per request instead of one per page view.
@@ -74,6 +73,7 @@ Mohit tests in batches when it's really needed; agents prove with unit tests + l
 - [ ] PWA: after next deploy, Android Chrome shows "Install app".
 - [ ] Render deploy log shows `add_error_log` + `add_ai_usage` migrations applied.
 - [ ] Register flow after the auth guard (from 7 Dec).
+- [ ] Listing Assistant with REAL Gemini: draft quality for a few Hindi inputs (category/unit/price sane, no invented claims); "AI सुझाव" chips clear on edit; price never auto-filled; 6th draft in 10 min shows the limit message; product saved with `aiAssisted=true`. Full list: `docs/reports/stage2-listing-assistant.md`.
 
 ## Remaining UI polish (pick up alongside nearby tasks)
 

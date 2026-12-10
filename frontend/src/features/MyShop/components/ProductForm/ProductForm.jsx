@@ -9,6 +9,8 @@ import { Link } from "@/i18n/navigation";
 import ToggleSwitch from "../ToggleSwitch/ToggleSwitch";
 import ImagePicker from "../ImagePicker/ImagePicker";
 import ApiErrorMessage from "../ApiErrorMessage/ApiErrorMessage";
+import AiDraftBox from "../AiDraftBox/AiDraftBox";
+import AiSuggestionChip from "../AiSuggestionChip/AiSuggestionChip";
 import { MY_SHOP_PATH, PRODUCT_LIMITS, UNIT_KEYS } from "../../data/myShop.data";
 import { useProductForm } from "./hooks/useProductForm";
 import styles from "./ProductForm.module.scss";
@@ -19,8 +21,17 @@ export default function ProductForm({ mode, product, user, disabled = false }) {
   const tImages = useTranslations("myShop.images");
   const tUnits = useTranslations("units");
   const tOccupations = useTranslations("occupations");
+  const tAi = useTranslations("myShop.aiDraft");
   const form = useProductForm({ mode, product, user, t, tImages });
-  const { values, setField, fieldErrors, phase, isBusy, picker } = form;
+  const { values, setField, fieldErrors, phase, isBusy, picker, aiFields, priceRange } = form;
+  const isAi = (field) => aiFields.includes(field);
+
+  let priceHint;
+  if (priceRange) {
+    priceHint = form.draftUnit
+      ? tAi("priceHintUnit", { min: priceRange.min, max: priceRange.max, unit: tUnits(form.draftUnit) })
+      : tAi("priceHint", { min: priceRange.min, max: priceRange.max });
+  }
 
   const categoryOptions = OCCUPATION_KEYS.map((key) => ({ value: key, label: tOccupations(key) }));
   const unitOptions = UNIT_KEYS.map((key) => ({ value: key, label: tUnits(key) }));
@@ -32,6 +43,8 @@ export default function ProductForm({ mode, product, user, disabled = false }) {
 
   return (
     <form className={styles.form} onSubmit={form.handleSubmit} noValidate>
+      <AiDraftBox onDraft={form.applyDraft} applied={form.draftApplied} photoTips={form.photoTips} disabled={locked} />
+
       <ImagePicker
         existing={form.existingImages}
         pending={picker.pending}
@@ -43,51 +56,57 @@ export default function ProductForm({ mode, product, user, disabled = false }) {
         disabled={locked}
       />
 
-      <Input
-        label={t("title")}
-        name="title"
-        value={values.title}
-        onChange={(e) => setField("title", e.target.value)}
-        placeholder={t("titlePlaceholder")}
-        maxLength={PRODUCT_LIMITS.titleMax}
-        error={fieldErrors.title}
-        disabled={disabled}
-        required
-      />
-
-      <div className={styles.field}>
-        <label htmlFor="description" className={styles.label}>
-          {t("description")}
-        </label>
-        <textarea
-          id="description"
-          name="description"
-          rows={5}
-          className={`${styles.textarea} ${fieldErrors.description ? styles.textareaError : ""}`}
-          value={values.description}
-          maxLength={PRODUCT_LIMITS.descriptionMax}
-          placeholder={t("descriptionPlaceholder")}
-          onChange={(e) => setField("description", e.target.value)}
+      <AiSuggestionChip show={isAi("title")}>
+        <Input
+          label={t("title")}
+          name="title"
+          value={values.title}
+          onChange={(e) => setField("title", e.target.value)}
+          placeholder={t("titlePlaceholder")}
+          maxLength={PRODUCT_LIMITS.titleMax}
+          error={fieldErrors.title}
           disabled={disabled}
-          aria-invalid={!!fieldErrors.description}
+          required
         />
-        <span className={styles.counter}>
-          {values.description.length} / {PRODUCT_LIMITS.descriptionMax}
-        </span>
-        {fieldErrors.description && <span className={styles.error}>{fieldErrors.description}</span>}
-      </div>
+      </AiSuggestionChip>
 
-      <SearchableSelect
-        name="category"
-        label={t("category")}
-        placeholder={t("categoryPlaceholder")}
-        value={values.category}
-        onChange={(value) => setField("category", value)}
-        options={categoryOptions}
-        error={fieldErrors.category}
-        disabled={disabled}
-        required
-      />
+      <AiSuggestionChip show={isAi("description")}>
+        <div className={styles.field}>
+          <label htmlFor="description" className={styles.label}>
+            {t("description")}
+          </label>
+          <textarea
+            id="description"
+            name="description"
+            rows={5}
+            className={`${styles.textarea} ${fieldErrors.description ? styles.textareaError : ""}`}
+            value={values.description}
+            maxLength={PRODUCT_LIMITS.descriptionMax}
+            placeholder={t("descriptionPlaceholder")}
+            onChange={(e) => setField("description", e.target.value)}
+            disabled={disabled}
+            aria-invalid={!!fieldErrors.description}
+          />
+          <span className={styles.counter}>
+            {values.description.length} / {PRODUCT_LIMITS.descriptionMax}
+          </span>
+          {fieldErrors.description && <span className={styles.error}>{fieldErrors.description}</span>}
+        </div>
+      </AiSuggestionChip>
+
+      <AiSuggestionChip show={isAi("category")}>
+        <SearchableSelect
+          name="category"
+          label={t("category")}
+          placeholder={t("categoryPlaceholder")}
+          value={values.category}
+          onChange={(value) => setField("category", value)}
+          options={categoryOptions}
+          error={fieldErrors.category}
+          disabled={disabled}
+          required
+        />
+      </AiSuggestionChip>
 
       <div className={styles.row}>
         <Input
@@ -101,20 +120,23 @@ export default function ProductForm({ mode, product, user, disabled = false }) {
           placeholder={t("pricePlaceholder")}
           maxLength={7}
           error={fieldErrors.price}
+          hint={priceHint}
           disabled={disabled}
           required
         />
-        <SearchableSelect
-          name="unit"
-          label={t("unit")}
-          placeholder={t("unitPlaceholder")}
-          value={values.unit}
-          onChange={(value) => setField("unit", value)}
-          options={unitOptions}
-          error={fieldErrors.unit}
-          disabled={disabled}
-          required
-        />
+        <AiSuggestionChip show={isAi("unit")}>
+          <SearchableSelect
+            name="unit"
+            label={t("unit")}
+            placeholder={t("unitPlaceholder")}
+            value={values.unit}
+            onChange={(value) => setField("unit", value)}
+            options={unitOptions}
+            error={fieldErrors.unit}
+            disabled={disabled}
+            required
+          />
+        </AiSuggestionChip>
       </div>
 
       <Input
