@@ -2,17 +2,18 @@
   position: relative;
 }
 
+// Non-interactive label (pointer-events: none), so no 44px touch target needed.
 .chip {
   position: absolute;
   top: 0;
   right: 0;
   z-index: 1;
-  padding: 0.1rem 0.55rem;
+  padding: 1px 10px;
   border-radius: var(--radius-pill);
   background: var(--color-indigo-tint);
   color: var(--color-indigo);
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1.4;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
   pointer-events: none;
 }

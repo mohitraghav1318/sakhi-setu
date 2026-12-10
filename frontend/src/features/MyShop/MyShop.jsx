@@ -22,7 +22,6 @@ export default function MyShop() {
           <div className={styles.introIcon} aria-hidden="true">
             <Store size={32} />
           </div>
-          <span className={styles.eyebrow}>{t("eyebrow")}</span>
           <h1 className={styles.title}>{t("title")}</h1>
           <p className={styles.introText}>{t("intro")}</p>
         </div>

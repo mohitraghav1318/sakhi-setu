@@ -1,93 +1,101 @@
+@use "@/features/Home/styles/home" as *;
+
 .card {
+  @include card;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 12px;
   height: 100%;
-  padding: 1rem;
-  background: var(--color-surface);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  border-left: 5px solid var(--color-border);
+  padding: 20px;
 }
 
 .statusNEW {
-  border-left-color: var(--color-marigold);
+  border: 1.5px solid var(--color-marigold);
 }
 
 .statusCONTACTED {
-  border-left-color: var(--color-indigo);
+  border-color: var(--color-border-soft);
 }
 
 .statusCLOSED {
-  border-left-color: var(--color-border);
-  opacity: 0.85;
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-warm);
 }
 
 .head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 10px;
 }
 
 .who {
   display: flex;
   flex-direction: column;
+  gap: 2px;
   min-width: 0;
 }
 
 .name {
-  font-size: 1.1rem;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
   color: var(--color-indigo-deep);
   overflow-wrap: anywhere;
 }
 
 .phone {
-  font-size: 0.95rem;
-  opacity: 0.85;
+  font-size: 16px;
+  color: var(--color-ink-soft);
 }
 
 .badge {
   flex-shrink: 0;
-  padding: 0.2rem 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
   border-radius: var(--radius-pill);
-  font-size: 0.8rem;
+  font-size: 14px;
   font-weight: 700;
 }
 
 .badgeNEW {
-  background: var(--color-marigold);
-  color: var(--color-indigo-deep);
+  background: var(--color-marigold-tint);
+  color: var(--color-marigold-ink);
 }
 
 .badgeCONTACTED {
-  background: color-mix(in srgb, var(--color-indigo) 15%, transparent);
+  background: var(--color-indigo-tint);
   color: var(--color-indigo);
 }
 
 .badgeCLOSED {
-  background: var(--color-bg);
-  color: var(--color-ink);
+  background: var(--color-subtle);
+  color: var(--color-ink-soft);
 }
 
 .time {
   display: flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 6px;
   margin: 0;
-  font-size: 0.85rem;
-  opacity: 0.75;
+  font-size: 15px;
+  color: var(--color-leaf);
+  font-weight: 600;
 }
 
 .product {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 10px;
   margin: 0;
-  padding: 0.45rem;
+  padding: 8px;
   border-radius: var(--radius-sm);
   background: var(--color-bg);
   color: var(--color-ink);
+  font-size: 16px;
   font-weight: 600;
   overflow-wrap: anywhere;
 
@@ -100,9 +108,13 @@
   }
 }
 
+a.product:hover {
+  color: var(--color-indigo);
+}
+
 .productLabel {
   font-weight: 400;
-  opacity: 0.75;
+  color: var(--color-ink-soft);
 }
 
 .noImg {
@@ -118,6 +130,7 @@
 
 .message {
   margin: 0;
+  font-size: 17px;
   line-height: 1.55;
   white-space: pre-line;
   overflow-wrap: anywhere;
@@ -127,18 +140,20 @@
 .contact {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-subtle);
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
+  gap: 6px;
   min-height: 48px;
-  padding: 0 0.6rem;
+  padding: 0 10px;
   border-radius: var(--radius-sm);
-  font-size: 0.95rem;
+  font-size: 16px;
   font-weight: 700;
   text-align: center;
 }
@@ -146,18 +161,31 @@
 .call {
   border: 1.5px solid var(--color-indigo);
   color: var(--color-indigo);
+
+  &:hover {
+    background: var(--color-indigo-tint);
+  }
 }
 
 .whatsapp {
-  background: var(--color-leaf);
-  color: var(--color-surface);
+  border: 1.5px solid var(--color-leaf);
+  background: var(--color-leaf-tint);
+  color: var(--color-leaf-ink);
+
+  &:hover {
+    border-color: var(--color-leaf-ink);
+  }
 }
 
 .action {
   width: 100%;
-  border: 1.5px solid var(--color-border);
+  border: 1.5px solid var(--color-border-strong);
   background: var(--color-surface);
   color: var(--color-ink);
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-indigo);
+  }
 
   &:disabled {
     opacity: 0.5;

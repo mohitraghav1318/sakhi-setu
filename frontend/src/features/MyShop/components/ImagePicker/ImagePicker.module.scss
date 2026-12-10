@@ -1,33 +1,35 @@
+@use "@/features/Home/styles/home" as *;
+
 .picker {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 8px;
 }
 
 .head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 1rem;
+  gap: 16px;
 }
 
 .label {
-  font-size: 0.85rem;
+  font-size: 15px;
   font-weight: 600;
   color: var(--color-ink);
 }
 
 .count {
-  font-size: 0.85rem;
+  font-size: 15px;
   font-weight: 700;
   color: var(--color-indigo);
 }
 
 .help {
   margin: 0;
-  font-size: 0.8rem;
-  color: var(--color-ink);
-  opacity: 0.7;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-ink-soft);
 }
 
 .grid {
@@ -35,11 +37,11 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
 
-  @media (min-width: 480px) {
-    grid-template-columns: repeat(4, 1fr);
+  @media (max-width: $mobile) {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -48,8 +50,8 @@
   aspect-ratio: 1;
   border-radius: var(--radius-sm);
   overflow: hidden;
-  background: var(--color-bg);
-  border: 1.5px solid var(--color-border);
+  background: var(--color-subtle);
+  border: 1.5px solid var(--color-border-strong);
 }
 
 .img {
@@ -61,16 +63,20 @@
 
 .remove {
   position: absolute;
-  top: 0.35rem;
-  right: 0.35rem;
+  top: 6px;
+  right: 6px;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
   background: var(--color-surface);
   color: var(--color-alta);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
+
+  &:hover:not(:disabled) {
+    background: var(--color-alta-tint);
+  }
 
   &:disabled {
     opacity: 0.6;
@@ -80,13 +86,13 @@
 
 .newTag {
   position: absolute;
-  left: 0.35rem;
-  bottom: 0.35rem;
-  padding: 0.1rem 0.5rem;
+  left: 6px;
+  bottom: 6px;
+  padding: 1px 10px;
   border-radius: var(--radius-pill);
   background: var(--color-leaf);
-  color: var(--color-surface);
-  font-size: 0.75rem;
+  color: var(--color-white);
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -97,11 +103,13 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
+  gap: 6px;
+  padding: 8px;
   border-radius: var(--radius-sm);
   border: 2px dashed var(--color-indigo);
-  background: color-mix(in srgb, var(--color-indigo) 5%, var(--color-surface));
+  background: var(--color-indigo-tint);
   color: var(--color-indigo);
+  font-size: 15px;
   font-weight: 700;
   text-align: center;
   cursor: pointer;
@@ -125,9 +133,10 @@
 
 .errorList {
   margin: 0;
-  padding-left: 1.1rem;
+  padding-left: 18px;
 }
 
+// Functional "deleting" feedback, not decoration.
 .spin {
   animation: spin 0.9s linear infinite;
 }

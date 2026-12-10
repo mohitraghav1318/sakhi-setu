@@ -1,58 +1,67 @@
+@use "@/features/Home/styles/home" as *;
+
 .page {
   min-height: 100vh;
-  padding: 1rem 1rem 4rem;
+  padding: 48px 0 96px;
   background: var(--color-bg);
 
-  @media (min-width: 640px) {
-    padding: 2rem 1.5rem 4rem;
+  @media (max-width: $mobile) {
+    padding: 24px 0 56px;
   }
 }
 
 .container {
+  @include container;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  max-width: 640px;
-  margin: 0 auto;
+  gap: 16px;
+  max-width: calc(760px + 2 * var(--gutter));
+
+  @media (max-width: $mobile) {
+    max-width: none;
+  }
 }
 
 .back {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
+  @include underline-link;
   align-self: flex-start;
-  min-height: 44px;
-  color: var(--color-indigo);
-  font-weight: 600;
+  font-size: 17px;
 }
 
 .panel {
+  @include card;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  background: var(--color-surface);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  padding: 1.5rem 1.1rem;
+  gap: 20px;
+  padding: 32px;
 
-  @media (min-width: 640px) {
-    padding: 2rem;
+  @media (max-width: $mobile) {
+    padding: 24px 20px;
   }
 }
 
 .title {
   margin: 0;
-  font-size: 1.4rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.2;
   color: var(--color-indigo-deep);
 }
 
 .suspended {
   display: flex;
-  gap: 0.6rem;
+  gap: 10px;
   align-items: flex-start;
-  padding: 0.85rem 1rem;
+  padding: 14px 16px;
   border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--color-alta) 10%, var(--color-surface));
+  background: var(--color-alta-tint);
   color: var(--color-alta);
   font-weight: 600;
+  line-height: 1.5;
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
 }

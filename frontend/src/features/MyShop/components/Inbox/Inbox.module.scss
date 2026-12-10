@@ -1,32 +1,48 @@
+@use "@/features/Home/styles/home" as *;
+
 .inbox {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 20px;
 }
 
 .filters {
   display: flex;
-  gap: 0.5rem;
-  overflow-x: auto;
-  padding-bottom: 0.25rem;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  @media (max-width: $mobile) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
 }
 
 .chip {
   flex-shrink: 0;
   min-height: 44px;
-  padding: 0 1rem;
+  padding: 0 18px;
   border-radius: var(--radius-pill);
-  border: 1.5px solid var(--color-border);
+  border: 1.5px solid var(--color-border-strong);
   background: var(--color-surface);
   color: var(--color-ink);
+  font-size: 16px;
   font-weight: 600;
   white-space: nowrap;
+
+  &:hover {
+    border-color: var(--color-indigo);
+  }
 }
 
 .chipActive {
-  background: var(--color-indigo);
-  border-color: var(--color-indigo);
-  color: var(--color-surface);
+  background: var(--color-indigo-deep);
+  border-color: var(--color-indigo-deep);
+  color: var(--color-white);
+
+  &:hover {
+    border-color: var(--color-indigo-deep);
+  }
 }
 
 .list {
@@ -34,69 +50,65 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
 
-  @media (min-width: 640px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  @media (min-width: 1000px) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  @media (max-width: $mobile) {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 }
 
 .emptyFiltered {
+  @include card;
   margin: 0;
-  padding: 1.5rem 1rem;
+  padding: 24px;
   text-align: center;
-  background: var(--color-surface);
-  border-radius: var(--radius-md);
+  font-size: 17px;
+  color: var(--color-ink-soft);
 }
 
 .empty {
+  @include card;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
-  padding: 2.5rem 1.25rem;
+  gap: 12px;
+  padding: 40px 24px;
   text-align: center;
-  background: var(--color-surface);
-  border: 2px dashed var(--color-border);
-  border-radius: var(--radius-md);
 }
 
 .emptyIcon {
   display: grid;
   place-items: center;
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--color-marigold) 20%, transparent);
-  color: var(--color-marigold);
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-pill);
+  background: var(--color-marigold-tint);
+  color: var(--color-marigold-ink);
 }
 
 .emptyTitle {
   margin: 0;
-  font-size: 1.15rem;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
   color: var(--color-indigo-deep);
 }
 
 .emptyText {
-  margin: 0 0 0.5rem;
-  opacity: 0.85;
+  margin: 0;
+  max-width: 32em;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--color-ink-soft);
 }
 
 .copyBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  width: 100%;
-  max-width: 320px;
-  min-height: 56px;
-  border-radius: var(--radius-md);
-  background: var(--color-marigold);
-  color: var(--color-indigo-deep);
-  font-size: 1.05rem;
-  font-weight: 800;
+  @include btn-primary;
+  margin-top: 8px;
+
+  @media (max-width: $mobile) {
+    width: 100%;
+  }
 }

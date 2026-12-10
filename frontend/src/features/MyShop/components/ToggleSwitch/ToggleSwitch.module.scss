@@ -3,11 +3,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 16px;
   min-height: 56px;
-  padding: 0.85rem 1rem;
+  padding: 14px 16px;
   border-radius: var(--radius-sm);
-  border: 1.5px solid var(--color-border);
+  border: 1.5px solid var(--color-border-strong);
   background: var(--color-surface);
   cursor: pointer;
 }
@@ -20,19 +20,19 @@
 .text {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 4px;
 }
 
 .label {
+  font-size: 17px;
   font-weight: 700;
   color: var(--color-ink);
 }
 
 .help {
-  font-size: 0.85rem;
-  line-height: 1.4;
-  color: var(--color-ink);
-  opacity: 0.75;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--color-ink-soft);
 }
 
 .input {
@@ -42,13 +42,14 @@
   height: 1px;
 }
 
+// The thumb slide is a functional state change, not decoration.
 .track {
   position: relative;
   flex-shrink: 0;
   width: 52px;
   height: 30px;
   border-radius: var(--radius-pill);
-  background: var(--color-border);
+  background: var(--color-border-strong);
   transition: background 0.15s ease;
 }
 
@@ -58,7 +59,7 @@
   left: 3px;
   width: 24px;
   height: 24px;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   background: var(--color-surface);
   box-shadow: var(--shadow-sm);
   transition: transform 0.15s ease;
