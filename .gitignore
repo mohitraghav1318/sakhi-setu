@@ -1,3 +1,4 @@
 docs/**/*-screens/
 node_modules/
 .next
+Claude outputs/
